@@ -8,16 +8,18 @@
 
 ## 功能
 
+- **今日**：依間隔複習排出到期的題目，再接著上次的主題出新題，每天固定份量
+- **一鍵記錄**：在 LeetCode 寫完回來，選「自己寫出來／看了提示／沒寫出來」，自動安排下次複習；每題可寫一則筆記
 - **刷題**：12 個主題、2369 題，可依官方難度與常見題單（Hot 100、LeetCode 75、面試 150、Blind 75、NeetCode 150）篩選
 - **課程**：50 堂技巧課，從暴力解推到優化，附可逐步播放的演示與 Python 模板
 - **文章**：15 章、115 篇資料結構與演算法說明，附數學式、程式碼與演示
-- **進度**：完成率、每日趨勢、連續天數；登入的授權帳號可跨裝置同步
+- **進度**：完成率、每日題數、連續天數；登入的授權帳號可跨裝置同步
 - **搜尋**：`Ctrl / ⌘ + K` 同時搜尋文章與題目（題號、中英文題名）
 - **PWA**：可安裝到桌面或手機主畫面，看過的頁面離線可用
 
 ## 技術
 
-Next.js 16（App Router）、React 19、TypeScript（strict）、MUI、PostgreSQL（Neon）＋ Prisma、NextAuth、Vitest、Playwright、GitHub Actions、Vercel
+Next.js 16（App Router）、React 19、TypeScript（strict）、MUI、PostgreSQL（Neon）＋ Prisma 7、NextAuth、Zod、ts-fsrs、Vitest、Playwright、GitHub Actions、Vercel
 
 ## 架構
 
@@ -28,16 +30,18 @@ flowchart LR
   Build --> CDN[Vercel CDN]
   Index --> CDN
   CDN --> UI[瀏覽器]
-  UI <--> LS[(localStorage<br/>只存完成紀錄)]
-  UI <-->|登入後，帶版本號| API["/api/sync"]
+  UI <--> LS[(localStorage<br/>作答日誌)]
+  UI <-->|登入後，只傳變動| API["/api/journal"]
   API <--> DB[(PostgreSQL)]
 ```
 
 ### 設計取捨
 
 - **本地優先**：不登入就能完整使用。進度先寫進瀏覽器，登入後才與雲端對帳，網路中斷不影響打卡。
-- **只存完成紀錄，不存題庫**：每次勾選只寫入幾 KB；題庫更新題名或加題後，舊使用者的進度照樣對得上。
-- **樂觀鎖處理多裝置衝突**：上傳時帶上次看到的版本。雲端已被別台裝置改過時不覆寫，改由使用者選擇合併、採用本地或採用雲端（`src/lib/progress.ts` 的 `decideSync`、`src/app/api/sync/route.ts`）。
+- **只存作答紀錄，不存狀態**：完成與否、複習日期、連續天數都由紀錄推算。更換複習演算法或更新題庫時，不需要轉換使用者的資料。
+- **紀錄只新增、不修改**：取消只是標記作廢，所以合併兩台裝置就是取聯集，與順序和次數無關（以隨機產生的資料驗證交換律、結合律與冪等律），不需要詢問使用者保留哪一邊。
+- **複習用 FSRS，但每天限量**：一題常要半小時，逾期再多也只列 3 題，做完可以自己再要。
+- **寫題與測試留給 LeetCode**：它有完整測資。Stack 只負責決定做什麼、記住什麼。
 - **題庫延後載入**：題庫約 800 KB，首頁只需要每個主題的完成數，因此另外產生一份小檔案，進入刷題頁才下載題庫。
 - **內容在伺服器端轉成 HTML**：Markdown、數學式與語法上色都在建置時完成，瀏覽器不需要下載這些套件。
 - **日期以使用者時區計算**：臺灣早上 8 點前完成的題目算當天，連續天數才不會中斷。
@@ -46,12 +50,13 @@ flowchart LR
 
 | 指令 | 內容 |
 |---|---|
-| `npm run test:unit` | 進度合併、同步判斷、日期與連續天數、題庫資料完整性 |
+| `npm run test:unit` | 日誌合併、複習排程、今日清單、舊資料轉換、日期、題庫資料完整性 |
+| `npm run test:db` | 對真的 PostgreSQL 測試同步、使用者隔離、並行寫入（需要 `TEST_DATABASE_URL`） |
 | `npm run test:patterns` | 課程與文章裡的程式碼對照暴力解，以及演示步驟（需要 Python 3） |
-| `npm run test:e2e` | 打卡、篩選、搜尋、雲端同步與衝突、SEO 與安全標頭（先執行 `npm run build`） |
+| `npm run test:e2e` | 記錄、複習、筆記、篩選、搜尋、SEO 與安全標頭；有 `TEST_DATABASE_URL` 時加測兩台裝置同步（先執行 `npm run build`） |
 | `npm run typecheck`、`npm run lint` | 型別與程式碼規範 |
 
-每次 push 到 `main` 與每個 pull request 都會由 GitHub Actions 執行。瀏覽器測試以模擬的登入與 API 回應執行，不會連到正式資料庫。
+每次 push 到 `main` 與每個 pull request 都會由 GitHub Actions 執行。CI 使用臨時的 PostgreSQL，不會連到正式資料庫。
 
 ## 快速開始
 
@@ -80,7 +85,7 @@ npm run dev
 | `CERTIFICATE_EMAILS` | 可使用雲端同步的帳號，以逗號分隔 |
 | `NEXT_PUBLIC_GISCUS_REPO` 等 | 文章留言（Giscus），未設定時不顯示 |
 
-第一次設定資料庫後執行 `npx prisma db push`。
+第一次設定資料庫後執行 `DATABASE_URL=… npx prisma db push`。部署到 Vercel 時會自動執行；如果變更會刪除資料，部署會失敗而不會默默刪除。
 
 ## 專案結構
 
@@ -89,12 +94,13 @@ articles/            文章（每個資料夾一章，Config.md 為章節設定�
 prisma/              資料庫結構
 scripts/             產生搜尋索引、演示資料與圖示
 src/app/             頁面、API、sitemap、分享圖
-src/components/      介面元件
+src/components/      共用介面元件
+src/features/        依功能分組：journal（作答日誌與同步）、review（複習與今日）、practice（記錄與筆記）、catalog（題庫進度）
 src/contexts/        分頁、側邊欄與進度狀態
 src/data/            題庫、題單、難度、課程
-src/hooks/           本地儲存、登入、雲端同步
-src/lib/             進度合併、儲存格式、日期、文章讀取
-tests/               unit（Vitest）、e2e（Playwright）、patterns 與 articles（內容驗證）
+src/hooks/           登入狀態
+src/lib/             日期、統計、文章讀取
+tests/               unit 與 db（Vitest）、e2e（Playwright）、patterns 與 articles（內容驗證）
 ```
 
 ### 新增文章

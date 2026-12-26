@@ -3,7 +3,6 @@ import Link from 'next/link';
 import '@/components/patterns/patterns.css';
 import { getNode, getPattern, learningPath, patternTopics } from '@/data/patterns';
 import { RECOGNIZER_HREF } from '@/data/patterns/nav';
-import { progressKey } from '@/lib/patterns/progress';
 import { resolveProblems } from '@/lib/patterns/server';
 import PathMap, { type PathStageView } from '@/components/patterns/PathMap';
 
@@ -31,7 +30,7 @@ export default function PatternsPage() {
           id: pattern.id,
           title: getPattern(pattern.id)?.title ?? pattern.id,
           oneLiner: pattern.oneLiner,
-          keys: resolveProblems(pattern).map((r) => progressKey(r.topicId, r.id)),
+          keys: resolveProblems(pattern).map((r) => r.id),
         })),
       };
     }),

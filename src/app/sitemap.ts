@@ -11,6 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const file = path.join(process.cwd(), 'public', 'article-tree.json');
   const tree = JSON.parse(fs.readFileSync(file, 'utf-8')) as TreeNode[];
   const articles = tree.flatMap((folder) => folder.children ?? []);
-  const pages = ['/', '/patterns', '/patterns/recognizer', '/articles', ...allPatterns.map((p) => `/patterns/${p.id}`)];
+  const pages = ['/', '/today', '/patterns', '/patterns/recognizer', '/articles', ...allPatterns.map((p) => `/patterns/${p.id}`)];
   return [...pages, ...articles.map((a) => a.path)].map((p) => ({ url: `${SITE_URL}${p}` }));
 }

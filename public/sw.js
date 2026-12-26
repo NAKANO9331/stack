@@ -8,10 +8,10 @@
  *
  * 更新網站時修改 VERSION，舊快取會在啟用時清掉。
  */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
-const PRECACHE = ['/', '/article-tree.json', '/search-index.json', '/favicon.svg', '/icons/icon-192.png'];
+const PRECACHE = ['/', '/today', '/article-tree.json', '/search-index.json', '/favicon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

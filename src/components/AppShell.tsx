@@ -1,16 +1,16 @@
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, Fab } from '@mui/material';
 import { Menu as MenuIcon } from '@mui/icons-material';
 import { usePathname } from 'next/navigation';
 import { useLayout } from '../contexts/LayoutContext';
-import { useProgressSync } from '../hooks/useProgressSync';
+import { useJournalSync } from '../features/journal/useJournalSync';
+import PracticeOverlays from '../features/practice/PracticeOverlays';
 import { getModule, resolveModule } from '../lib/modules';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import ProgressViews from './ProgressViews';
-import SyncConflictModal from './SyncConflictModal';
 import { topics } from '../data/topics';
 
 interface AppShellProps {
@@ -31,24 +31,11 @@ const AppShell: React.FC<AppShellProps> = ({ children }) => {
     setSidebarCollapsed,
     setMobileDrawerOpen,
     topicProgress,
-    setTopicProgress,
     articleTree,
     isClient,
-    progressReady,
   } = useLayout();
 
-  const { isSyncing, conflicts, resolveConflicts } = useProgressSync(
-    topicProgress,
-    setTopicProgress,
-    progressReady
-  );
-  // 「稍後決定」只隱藏目前這批衝突；未解決前這些主題不會上傳
-  const [dismissed, setDismissed] = useState<typeof conflicts | null>(null);
-  const cloudUpdatedAt = conflicts.reduce<string | null>(
-    (latest, c) =>
-      c.cloudUpdatedAt && (!latest || c.cloudUpdatedAt > latest) ? c.cloudUpdatedAt : latest,
-    null
-  );
+  const { isSyncing } = useJournalSync();
 
   // 首頁只顯示球體，不顯示頂欄與側邊欄
   const pathname = usePathname();
@@ -56,21 +43,10 @@ const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const moduleId = resolveModule(pathname, activeTab);
   const hasSidebar = !!moduleId && getModule(moduleId).sidebar;
 
-  const conflictModal = conflicts.length > 0 && conflicts !== dismissed && (
-    <SyncConflictModal
-      localData={conflicts.map((c) => c.local)}
-      cloudData={conflicts.map((c) => c.cloud)}
-      cloudUpdatedAt={cloudUpdatedAt}
-      onResolve={resolveConflicts}
-      onCancel={() => setDismissed(conflicts)}
-    />
-  );
-
   if (immersive) {
     return (
       <Box sx={{ height: '100vh' }}>
         {children}
-        {conflictModal}
       </Box>
     );
   }
@@ -147,8 +123,7 @@ const AppShell: React.FC<AppShellProps> = ({ children }) => {
         </Box>
       </Box>
 
-      {/* Conflict Resolution Modal */}
-      {conflictModal}
+      <PracticeOverlays />
     </Box>
   );
 };

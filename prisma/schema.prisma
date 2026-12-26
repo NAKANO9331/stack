@@ -2,12 +2,12 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 // User model for authentication
@@ -20,6 +20,8 @@ model User {
   accounts      Account[]
   sessions      Session[]
   progress      UserProgress[]
+  attempts      Attempt[]
+  notes         Note[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
@@ -55,7 +57,7 @@ model Session {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-// User Progress model for storing LeetCode progress
+// 舊版進度（每個主題一整包 JSON）。只在第一次同步時讀取並轉成 Attempt，不再寫入；保留作為備份
 model UserProgress {
   id           String   @id @default(cuid())
   userId       String
@@ -79,4 +81,43 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+enum AttemptResult {
+  solved // 自己寫出來
+  hinted // 看了提示
+  failed // 沒寫出來
+}
+
+// 作答紀錄：只新增，不修改內容；取消時設為 voided。
+// 因此多台裝置的紀錄可以直接合併，不會互相覆蓋。
+model Attempt {
+  userId    String
+  // 由裝置產生的 UUID；從舊進度轉換的是 import:<題目 id>，在每台裝置上都相同
+  id        String
+  problemId String
+  result    AttemptResult
+  at        DateTime
+  voided    Boolean       @default(false)
+  // 伺服器最後一次寫入的時間，其他裝置據此取得新的變動
+  syncedAt  DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, id])
+  @@index([userId, syncedAt])
+}
+
+// 每題一則筆記，較晚修改的為準；清空筆記時保留空字串，其他裝置才知道已清空
+model Note {
+  userId    String
+  problemId String
+  text      String
+  updatedAt DateTime
+  syncedAt  DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, problemId])
+  @@index([userId, syncedAt])
 }

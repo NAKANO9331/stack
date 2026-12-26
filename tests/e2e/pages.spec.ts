@@ -35,5 +35,5 @@ test('安全標頭與不存在的頁面', async ({ request }) => {
   expect(res.headers()).toMatchObject({ 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY' });
   expect(res.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
   expect((await request.get('/articles/08/nope')).status()).toBe(404);
-  expect((await request.get('/api/sync')).status()).not.toBe(200);
+  expect((await request.post('/api/journal', { data: {} })).status()).not.toBe(200);
 });

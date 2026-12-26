@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Box, List, ListItemButton, Tooltip, Typography } from '@mui/material';
-import { Topic, splitTopicTitle } from '@/data/topics';
+import { Topic } from '@/data/topics';
 import { numeric } from '@/theme';
 import type { TopicProgress } from '@/types';
 import { topicStats } from '@/lib/progress';
@@ -17,8 +17,8 @@ interface PracticeNavProps {
 /** 刷題模組的次級導覽：全部完成度 ＋ 各主題（編號、名稱、完成題數與進度條） */
 export default function PracticeNav({ topics, topicProgress, activeTab, onSelect }: PracticeNavProps) {
   const stats = topics.map((t) => topicStats(topicProgress.find((p) => p.topicId === t.id)));
-  const done = stats.reduce((s, x) => s + x.completed, 0);
-  const total = stats.reduce((s, x) => s + x.total, 0);
+  // 同一題可能屬於多個主題，總數只算一次
+  const { completed: done, total } = topicStats({ topicId: 0, chapters: topicProgress.flatMap((t) => t.chapters), problems: [] });
 
   return (
     <Box component="nav" aria-label="刷題主題" sx={{ py: 1 }}>
@@ -43,7 +43,7 @@ export default function PracticeNav({ topics, topicProgress, activeTab, onSelect
               onClick={() => onSelect(topic.id)}
               sx={{ py: 0.75, px: 1.25, flexDirection: 'column', alignItems: 'stretch' }}
             >
-              <Tooltip title={topic.title} placement="right" arrow enterDelay={600}>
+              <Tooltip title={topic.name} placement="right" arrow enterDelay={600}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Typography component="span" sx={{ ...numeric, fontSize: '0.7rem', width: 18, color: active ? 'primary.main' : 'text.secondary' }}>
                     {String(topic.id).padStart(2, '0')}
@@ -53,7 +53,7 @@ export default function PracticeNav({ topics, topicProgress, activeTab, onSelect
                     noWrap
                     sx={{ flexGrow: 1, fontWeight: active ? 600 : 500, color: active ? 'primary.main' : 'text.primary' }}
                   >
-                    {splitTopicTitle(topic.title).name}
+                    {topic.name}
                   </Typography>
                   {n > 0 && (
                     <Typography component="span" sx={{ ...numeric, fontSize: '0.68rem', color: completed > 0 ? 'success.main' : 'text.secondary' }}>

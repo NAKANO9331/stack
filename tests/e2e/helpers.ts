@@ -1,16 +1,8 @@
 import { expect, type Page } from '@playwright/test';
 
-/** 未登入；測試環境沒有資料庫，session 由這裡模擬 */
+/** 未登入；直接回應空的 session，不需要資料庫 */
 export async function asGuest(page: Page) {
   await page.route('**/api/auth/session', (route) => route.fulfill({ json: {} }));
-}
-
-export async function asMember(page: Page) {
-  await page.route('**/api/auth/session', (route) =>
-    route.fulfill({
-      json: { user: { id: 'u1', name: '測試', email: 'test@example.com', canSync: true }, expires: '2099-01-01T00:00:00Z' },
-    })
-  );
 }
 
 /** 收集主控台錯誤（含 CSP 擋下的請求、hydration 不一致） */
@@ -21,9 +13,28 @@ export function collectErrors(page: Page): string[] {
   return errors;
 }
 
-export const checkbox = (page: Page, title: string) => page.getByRole('checkbox', { name: new RegExp(`^${title}：`) }).first();
+/** 題目那一行 */
+export const row = (page: Page, id: string) => page.locator(`#problem-${id}`).first();
+/** 題目前面的圓圈；名稱會反映目前狀態 */
+export const mark = (page: Page, id: string) => row(page, id).getByRole('button').first();
 
 export async function openTopic(page: Page, id: number) {
   await page.goto(`/?tab=${id}`);
-  await expect(page.getByRole('checkbox').first()).toBeVisible();
+  await expect(page.locator('[id^="problem-lc"]').first()).toBeVisible();
+}
+
+/** 直接放入作答紀錄，模擬先前使用過 */
+export async function seedAttempts(page: Page, attempts: { problemId: string; result: string; daysAgo: number }[], notes: { problemId: string; text: string }[] = []) {
+  await page.addInitScript(
+    ({ attempts, notes }) => {
+      if (localStorage.getItem('stack-journal')) return;
+      const at = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+      localStorage.setItem('stack-journal', JSON.stringify({
+        attempts: attempts.map((a, i) => ({ id: `seed-${i}`, problemId: a.problemId, result: a.result, at: at(a.daysAgo), voided: false })),
+        notes: notes.map((n) => ({ ...n, updatedAt: at(1) })),
+        owner: null, cursor: null, outbox: { attempts: [], notes: [] },
+      }));
+    },
+    { attempts, notes }
+  );
 }

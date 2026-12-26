@@ -59,3 +59,6 @@ next-env.d.ts
 # editors
 .vscode/
 .idea/
+
+# 由 prisma generate 產生
+/src/generated/

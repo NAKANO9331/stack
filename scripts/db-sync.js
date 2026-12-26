@@ -6,6 +6,7 @@
 const { execSync } = require('child_process');
 
 // Neon 的連線池網址不適合做結構變更，有直連網址時優先使用
+// 實際連線網址由 prisma.config.ts 決定
 const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 
 if (!url) {
@@ -13,7 +14,6 @@ if (!url) {
   process.exit(0);
 }
 
-execSync('npx prisma db push --skip-generate', {
+execSync('npx prisma db push', {
   stdio: 'inherit',
-  env: { ...process.env, DATABASE_URL: url },
 });

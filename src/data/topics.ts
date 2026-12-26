@@ -1,82 +1,20 @@
 export interface Topic {
   id: number;
-  title: string;
-  url: string;
+  name: string;
 }
 
+/** 刷題主題；id 對應題庫 allTopicsData 的順序（從 1 開始），不可更動 */
 export const topics: Topic[] = [
-  {
-    id: 1,
-    title: "Sliding Window & Two Pointers (Fixed/Variable Length/Single Sequence/Dual Sequence/Three Pointers/Group Cycling)",
-    url: "https://leetcode.com/problemset/?topicSlugs=two-pointers,sliding-window"
-  },
-  {
-    id: 2,
-    title: "Binary Search (Binary Answer/Minimize Maximum/Maximize Minimum/Kth Smallest)",
-    url: "https://leetcode.com/problemset/?topicSlugs=binary-search"
-  },
-  {
-    id: 3,
-    title: "Monotonic Stack (Basics/Rectangle Area/Contribution Method/Smallest Lexicographical Order)",
-    url: "https://leetcode.com/problemset/?topicSlugs=stack,monotonic-stack"
-  },
-  {
-    id: 4,
-    title: "Grid Graph (DFS/BFS/Comprehensive Applications)",
-    url: "https://leetcode.com/problemset/?topicSlugs=depth-first-search,breadth-first-search,matrix"
-  },
-  {
-    id: 5,
-    title: "Bit Manipulation (Basics/Properties/Bit Extraction/Trial Fill/Identity/Thinking)",
-    url: "https://leetcode.com/problemset/?topicSlugs=bit-manipulation"
-  },
-  {
-    id: 6,
-    title: "Graph Algorithms (DFS/BFS/Topological Sort/Cycle Tree/Shortest Path/MST/Network Flow)",
-    url: "https://leetcode.com/problemset/?topicSlugs=graph,topological-sort,shortest-path"
-  },
-  {
-    id: 7,
-    title: "Dynamic Programming (Introduction/Knapsack/Partition/State Machine/Interval/Bitmask/Number/Data Structure Optimization/Tree/Game Theory/Probability)",
-    url: "https://leetcode.com/problemset/?topicSlugs=dynamic-programming"
-  },
-  {
-    id: 8,
-    title: "Common Data Structures (Prefix Sum/Difference Array/Stack/Queue/Heap/Trie/Union Find/Fenwick Tree/Segment Tree)",
-    url: "https://leetcode.com/problemset/?topicSlugs=data-structures,union-find,trie,segment-tree"
-  },
-  {
-    id: 9,
-    title: "Mathematical Algorithms (Number Theory/Combinatorics/Probability/Game Theory/Computational Geometry/Randomized Algorithms)",
-    url: "https://leetcode.com/problemset/?topicSlugs=math,geometry,game-theory"
-  },
-  {
-    id: 10,
-    title: "Greedy & Thinking (Basic Greedy Strategy/Regret/Interval/Lexicographical Order/Math/Thinking/Brain Teasers/Construction)",
-    url: "https://leetcode.com/problemset/?topicSlugs=greedy"
-  },
-  {
-    id: 11,
-    title: "Linked List, Binary Tree & Backtracking (Front-Back Pointers/Fast-Slow Pointers/DFS/BFS/Diameter/LCA/General Tree/Backtracking/Meet in the Middle)",
-    url: "https://leetcode.com/problemset/?topicSlugs=linked-list,tree,binary-tree,backtracking"
-  },
-  {
-    id: 12,
-    title: "String (KMP/Z Function/Manacher/String Hashing/AC Automaton/Suffix Array/Subsequence Automaton)",
-    url: "https://leetcode.com/problemset/?topicSlugs=string,string-matching"
-  }
+  { id: 1, name: '滑動視窗與雙指標' },
+  { id: 2, name: '二分搜尋' },
+  { id: 3, name: '單調堆疊' },
+  { id: 4, name: '網格圖' },
+  { id: 5, name: '位元運算' },
+  { id: 6, name: '圖論' },
+  { id: 7, name: '動態規劃' },
+  { id: 8, name: '常用資料結構' },
+  { id: 9, name: '數學' },
+  { id: 10, name: '貪心與思維' },
+  { id: 11, name: '鏈結串列、二元樹與回溯' },
+  { id: 12, name: '字串' },
 ];
-/** 把「Binary Search (Binary Answer/Kth Smallest)」拆成名稱與標籤，側邊欄與標題使用短名稱 */
-export function splitTopicTitle(title: string): { name: string; tags: string[] } {
-  const i = title.indexOf(' (');
-  if (i < 0) return { name: title, tags: [] };
-  return {
-    name: title.slice(0, i),
-    tags: title
-      .slice(i + 2)
-      .replace(/\)$/, '')
-      .split('/')
-      .map((t) => t.trim())
-      .filter(Boolean),
-  };
-}

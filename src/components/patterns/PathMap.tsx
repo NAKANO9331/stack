@@ -1,15 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo } from 'react';
 import { useLayout } from '@/contexts/LayoutContext';
-import { completedKeys } from '@/lib/patterns/progress';
+import { useProblemRecords } from '@/features/journal/useJournal';
 
 export interface PathLessonView {
   id: string;
   title: string;
   oneLiner: string;
-  /** 這一課題單裡每題的進度鍵（`${topicId}:${題目 id}`） */
+  /** 這一課題單裡每題的題目 id */
   keys: string[];
 }
 
@@ -37,19 +36,19 @@ export interface PathStageView {
  * 進度與刷題頁共用同一份（LayoutContext），這裡只讀不寫。
  */
 export default function PathMap({ stages }: { stages: PathStageView[] }) {
-  const { topicProgress, progressReady } = useLayout();
-  const done = useMemo(() => completedKeys(topicProgress), [topicProgress]);
+  const { isClient } = useLayout();
+  const records = useProblemRecords();
 
-  const finishedOf = (lesson: PathLessonView) => lesson.keys.filter((k) => done.has(k)).length;
+  const finishedOf = (lesson: PathLessonView) => lesson.keys.filter((k) => records.get(k)?.completed).length;
 
   // 接下來學：路線順序裡第一個還沒全部完成的課；全部完成就沒有
   const all = stages.flatMap((s) => s.nodes.flatMap((n) => n.lessons));
-  const nextLesson = progressReady ? all.find((l) => l.keys.length > 0 && finishedOf(l) < l.keys.length) : undefined;
-  const started = progressReady && all.some((l) => finishedOf(l) > 0);
+  const nextLesson = isClient ? all.find((l) => l.keys.length > 0 && finishedOf(l) < l.keys.length) : undefined;
+  const started = isClient && all.some((l) => finishedOf(l) > 0);
 
   return (
     <div className="pt-path">
-      {progressReady && (
+      {isClient && (
         <div className="pt-path-next" role="status">
           {nextLesson ? (
             <>
@@ -91,7 +90,7 @@ export default function PathMap({ stages }: { stages: PathStageView[] }) {
                                 <span className="pt-lesson-no">{i + 1}</span>
                                 <span className="pt-lesson-title">{lesson.title}</span>
                                 <span className="pt-lesson-prog">
-                                  {progressReady ? `${fin} / ${lesson.keys.length}` : `${lesson.keys.length} 題`}
+                                  {isClient ? `${fin} / ${lesson.keys.length}` : `${lesson.keys.length} 題`}
                                 </span>
                               </Link>
                             </li>

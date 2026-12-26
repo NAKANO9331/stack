@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import '@/components/patterns/patterns.css';
 import { getNode, getNodeOfTopic, getStageOfTopic, patternTopics } from '@/data/patterns';
 import { topicHref } from '@/data/patterns/nav';
-import { progressKey } from '@/lib/patterns/progress';
 import { resolveProblems } from '@/lib/patterns/server';
 import CompareTable from '@/components/patterns/CompareTable';
 import TopicLessonList, { type TopicLessonView } from '@/components/patterns/TopicLessonList';
@@ -45,7 +44,7 @@ export default async function TopicPage({ params }: PageProps) {
       title: p.title,
       oneLiner: p.oneLiner,
       counts: { example: count('example'), practice: count('practice'), challenge: count('challenge') },
-      keys: resolveProblems(p).map((r) => progressKey(r.topicId, r.id)),
+      keys: resolveProblems(p).map((r) => r.id),
     };
   });
 

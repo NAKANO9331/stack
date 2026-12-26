@@ -1,56 +1,16 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { TopicProgress } from '../types';
-import { useLocalStorage } from '../hooks/useLocalStorage';
 import { topics } from '../data/topics';
-import { applyProgress } from '../lib/progress';
-import { useAuth } from '../hooks/useAuth';
-import { build, compress, emptyStore, ProgressStore, STORE_KEY, summarize, type Catalog, type TopicSummary } from '../lib/progressStore';
+import { useProblemRecords } from '../features/journal/useJournal';
+import { buildProgress, currentTopic, summarizeTopics, type Catalog, type TopicMembers, type TopicSummary } from '../features/catalog/progress';
 import { ArticleNode } from '../lib/articles';
 
-const LEGACY_V3_KEY = "leetcode-tracker-progress-v3";
-const OLD_STORAGE_KEY = "leetcode-tracker-progress";
-const MIGRATED_KEY = "leetcode-tracker-migrated";
-
-/** 題庫約 800 KB，只在需要題目內容時才載入；首頁與文章頁都用不到 */
+/** 題庫約 800 KB，只在需要題目內容時才載入；首頁、課程與文章都用不到 */
 export function loadCatalog(): Promise<Catalog> {
   return import('../data/allTopicsData').then((m) => m.allTopicsData);
-}
-
-/** 還有舊版進度沒搬過來時，需要題庫才能轉換 */
-function hasLegacyProgress(): boolean {
-  return (
-    (!localStorage.getItem(STORE_KEY) && !!localStorage.getItem(LEGACY_V3_KEY)) ||
-    (!!localStorage.getItem(OLD_STORAGE_KEY) && !localStorage.getItem(MIGRATED_KEY))
-  );
-}
-
-/** 舊版格式轉成新的儲存格式；舊資料保留不刪，作為備份 */
-function migrateStorage(catalog: Catalog): ProgressStore | null {
-  try {
-    let store: ProgressStore | null = null;
-    const v3 = localStorage.getItem(LEGACY_V3_KEY);
-    if (!localStorage.getItem(STORE_KEY) && v3) {
-      store = compress(JSON.parse(v3), catalog);
-    }
-    const old = localStorage.getItem(OLD_STORAGE_KEY);
-    if (old && !localStorage.getItem(MIGRATED_KEY)) {
-      const current = store ?? JSON.parse(localStorage.getItem(STORE_KEY) ?? 'null') ?? emptyStore;
-      const oldData: TopicProgress[] = JSON.parse(old);
-      const merged = build(catalog, current).map((tp) => {
-        const source = oldData.find((o) => o.topicId === tp.topicId);
-        return source ? applyProgress(tp, source, 'union') : tp;
-      });
-      store = compress(merged, catalog);
-      localStorage.setItem(MIGRATED_KEY, '1');
-    }
-    return store;
-  } catch (e) {
-    console.error('Failed to migrate old progress:', e);
-    return null;
-  }
 }
 
 interface LayoutContextType {
@@ -75,9 +35,10 @@ interface LayoutContextType {
 
   // Progress data
   topicProgress: TopicProgress[];
-  setTopicProgress: (update: TopicProgress[] | ((prev: TopicProgress[]) => TopicProgress[])) => void;
   /** 各主題完成數；不需要題庫，首頁直接可用 */
   topicSummaries: TopicSummary[];
+  /** 最近作答的主題 */
+  currentTopicId: number;
   /** 題庫與本地進度都已載入 */
   progressReady: boolean;
 
@@ -105,7 +66,7 @@ interface LayoutProviderProps {
 
 export const LayoutProvider: React.FC<LayoutProviderProps> = ({ children }) => {
   const pathname = usePathname();
-  const { canSync } = useAuth();
+  const records = useProblemRecords();
   const [activeTab, setActiveTab] = useState<string | number>("home");
   const [practiceTab, setPracticeTab] = useState<number>(topics[0]?.id ?? 1);
   const [progressView, setProgressView] = useState<'dashboard' | 'analytics'>('dashboard');
@@ -117,32 +78,21 @@ export const LayoutProvider: React.FC<LayoutProviderProps> = ({ children }) => {
   const [isClient, setIsClient] = useState(false);
 
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [store, setStore] = useLocalStorage<ProgressStore>(STORE_KEY, emptyStore);
+  const [members, setMembers] = useState<TopicMembers>({});
 
   const topicProgress = useMemo(
-    () => (catalog ? build(catalog, store) : []),
-    [catalog, store]
+    () => (catalog ? buildProgress(catalog, records) : []),
+    [catalog, records]
   );
 
-  const setTopicProgress = useCallback(
-    (update: TopicProgress[] | ((prev: TopicProgress[]) => TopicProgress[])) => {
-      if (!catalog) return;
-      setStore((prev) => {
-        const next = typeof update === 'function' ? update(build(catalog, prev)) : update;
-        return compress(next, catalog);
-      });
-    },
-    [catalog, setStore]
-  );
+  const topicSummaries = useMemo(() => summarizeTopics(members, records), [members, records]);
+  const currentTopicId = useMemo(() => currentTopic(members, records), [members, records]);
+  useEffect(() => {
+    import('../data/topicMembers.json').then((m) => setMembers(m.default)).catch((err) => console.error('Failed to load topic members:', err));
+  }, []);
 
-  const topicSummaries = useMemo(() => summarize(store), [store]);
-
-  // 刷題、進度、技巧課程會用到題目內容；登入後對帳與舊資料轉換也需要題庫
   const needsCatalog =
-    isClient &&
-    (canSync ||
-      (pathname === '/' ? activeTab !== 'home' : pathname.startsWith('/patterns')) ||
-      hasLegacyProgress());
+    isClient && (pathname === '/' ? activeTab !== 'home' : pathname === '/today');
   useEffect(() => {
     if (!needsCatalog || catalog) return;
     let cancelled = false;
@@ -153,12 +103,6 @@ export const LayoutProvider: React.FC<LayoutProviderProps> = ({ children }) => {
       cancelled = true;
     };
   }, [needsCatalog, catalog]);
-
-  useEffect(() => {
-    if (!catalog || !isClient) return;
-    const migrated = migrateStorage(catalog);
-    if (migrated) setStore(migrated);
-  }, [catalog, isClient, setStore]);
 
   // 記住各模組上次停留的地方
   useEffect(() => {
@@ -244,8 +188,8 @@ export const LayoutProvider: React.FC<LayoutProviderProps> = ({ children }) => {
       expandedItems,
       setExpandedItems,
       topicProgress,
-      setTopicProgress,
       topicSummaries,
+      currentTopicId,
       progressReady,
       articleTree,
       setArticleTree,
@@ -260,8 +204,8 @@ export const LayoutProvider: React.FC<LayoutProviderProps> = ({ children }) => {
       mobileDrawerOpen,
       expandedItems,
       topicProgress,
-      setTopicProgress,
       topicSummaries,
+      currentTopicId,
       progressReady,
       articleTree,
       isClient,

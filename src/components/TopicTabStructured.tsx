@@ -1,47 +1,41 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { Box, Typography, LinearProgress, Chip } from '@mui/material';
-import {
-  VisibilityOff as VisibilityOffIcon,
-  WorkspacePremium as PremiumIcon,
-} from '@mui/icons-material';
-import { Topic, splitTopicTitle } from '../data/topics';
-import { Problem, Chapter } from '../types';
+import { Box, Button, Checkbox, Divider, LinearProgress, ListItemText, Menu, MenuItem, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { ExpandMore } from '@mui/icons-material';
+import { type Topic } from '../data/topics';
+import type { Chapter, Problem } from '../types';
 import ChapterView from './ChapterView';
 import { topicStats } from '../lib/progress';
 import { numeric } from '../theme';
-import { PROBLEM_LISTS, matchesListFilter, problemLists, type ProblemListId } from '@/lib/problemLists';
-import { PROBLEM_LEVELS, matchesLevelFilter, problemLevel, type ProblemLevel } from '@/lib/problemCategories';
+import { PROBLEM_LISTS, matchesListFilter, type ProblemListId } from '@/lib/problemLists';
+import { PROBLEM_LEVELS, problemLevel, type ProblemLevel } from '@/lib/problemCategories';
 import { onProblemFocus, takePendingProblemFocus } from '@/lib/problemFocus';
 
-/** 在集合中加入或移除一項，回傳新的集合 */
+interface Filters {
+  level: ProblemLevel | null;
+  lists: ReadonlySet<ProblemListId>;
+  hideCompleted: boolean;
+  hidePremium: boolean;
+}
+const NO_FILTERS: Filters = { level: null, lists: new Set(), hideCompleted: false, hidePremium: false };
+
+const matches = (p: Problem, f: Filters) =>
+  !(f.hidePremium && p.isPremium) &&
+  !(f.hideCompleted && p.completed) &&
+  (f.level === null || problemLevel(p.number) === f.level) &&
+  matchesListFilter(p.number, f.lists);
+
 function toggled<T>(set: ReadonlySet<T>, item: T): ReadonlySet<T> {
   const next = new Set(set);
-  if (next.has(item)) next.delete(item);
-  else next.add(item);
+  if (!next.delete(item)) next.add(item);
   return next;
 }
 
-interface TopicTabStructuredProps {
-  topic: Topic;
-  chapters: Chapter[];
-  onToggleProblem: (problemId: string) => void;
-  onAddProblem: (problem: Problem) => void;
-  onAddChapter: (chapter: Chapter) => void;
-  onAddSubsection: (chapterId: string, subsection: { id: string; title: string; problems: Problem[] }) => void;
-}
-
-const TopicTabStructured: React.FC<TopicTabStructuredProps> = ({
-  topic,
-  chapters,
-  onToggleProblem,
-}) => {
-  const [hidePremium, setHidePremium] = useState(false);
-  const [hideCompleted, setHideCompleted] = useState(false);
-  const [listFilter, setListFilter] = useState<ReadonlySet<ProblemListId>>(() => new Set());
-
-  const [levelFilter, setLevelFilter] = useState<ReadonlySet<ProblemLevel>>(() => new Set());
+export default function TopicTabStructured({ topic, chapters }: { topic: Topic; chapters: Chapter[] }) {
+  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const change = (next: Partial<Filters>) => setFilters((f) => ({ ...f, ...next }));
 
   // 搜尋框要求捲動到某一題：清掉會把它藏起來的篩選，捲過去並短暫標示
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -54,10 +48,7 @@ const TopicTabStructured: React.FC<TopicTabStructuredProps> = ({
     if (!focusId) return;
     const here = chapters.some((ch) => ch.subsections.some((s) => s.problems.some((p) => p.id === focusId)));
     if (!here) return;
-    setHidePremium(false);
-    setHideCompleted(false);
-    setListFilter(new Set());
-    setLevelFilter(new Set());
+    setFilters(NO_FILTERS);
     const timer = window.setTimeout(() => {
       const el = document.getElementById(`problem-${focusId}`);
       if (el) {
@@ -72,236 +63,87 @@ const TopicTabStructured: React.FC<TopicTabStructuredProps> = ({
     return () => window.clearTimeout(timer);
   }, [focusId, chapters]);
 
-  // 這個主題裡，每個題單、每個難度各有幾題（同一題出現在多個章節只算一次）
-  const counts = useMemo(() => {
-    const seen = new Map<string, Set<string>>();
-    const add = (key: string, id: string) => {
-      if (!seen.has(key)) seen.set(key, new Set());
-      seen.get(key)!.add(id);
-    };
-    for (const chapter of chapters)
-      for (const sub of chapter.subsections)
-        for (const p of sub.problems) {
-          for (const id of problemLists(p.number)) add(id, p.id);
-          const level = problemLevel(p.number);
-          if (level) add(level, p.id);
-        }
-    return new Map([...seen].map(([key, set]) => [key, set.size]));
-  }, [chapters]);
+  const visible = useMemo(
+    () =>
+      chapters
+        .map((chapter) => ({
+          stats: topicStats({ topicId: topic.id, chapters: [chapter], problems: [] }),
+          chapter: {
+            ...chapter,
+            subsections: chapter.subsections
+              .map((s) => {
+                // 同一小節裡重複的題目只列一次
+                const seen = new Set<string>();
+                return { ...s, problems: s.problems.filter((p) => matches(p, filters) && !seen.has(p.id) && !!seen.add(p.id)) };
+              })
+              .filter((s) => s.problems.length > 0),
+          },
+        }))
+        .filter(({ chapter }) => chapter.subsections.length > 0),
+    [topic.id, chapters, filters]
+  );
 
-  // 套用所有篩選後還剩幾題；0 題時顯示提示，而不是一片空白
-  const visibleCount = useMemo(() => {
-    const ids = new Set<string>();
-    for (const chapter of chapters)
-      for (const sub of chapter.subsections)
-        for (const p of sub.problems) {
-          if (hidePremium && p.isPremium) continue;
-          if (hideCompleted && p.completed) continue;
-          if (!matchesListFilter(p.number, listFilter)) continue;
-          if (!matchesLevelFilter(p.number, levelFilter)) continue;
-          ids.add(p.id);
-        }
-    return ids.size;
-  }, [chapters, hidePremium, hideCompleted, listFilter, levelFilter]);
-
-  const filterRows = [
-    {
-      label: '難度',
-      items: PROBLEM_LEVELS.map((l) => ({ id: l.id, label: l.label, name: `LeetCode 難度：${l.label}`, color: l.color })),
-      selected: levelFilter as ReadonlySet<string>,
-      toggle: (id: string) => setLevelFilter((prev) => toggled(prev, id as ProblemLevel)),
-      clear: () => setLevelFilter(new Set()),
-    },
-    {
-      label: '題單',
-      items: PROBLEM_LISTS.map((l) => ({ id: l.id, label: l.label, name: l.name, color: l.color })),
-      selected: listFilter as ReadonlySet<string>,
-      toggle: (id: string) => setListFilter((prev) => toggled(prev, id as ProblemListId)),
-      clear: () => setListFilter(new Set()),
-    },
-  ];
-
-  // 同一題出現在多個章節只算一次
   const { completed, total, percentage } = useMemo(
     () => topicStats({ topicId: topic.id, chapters, problems: [] }),
     [topic.id, chapters]
   );
-  const { name, tags } = splitTopicTitle(topic.title);
-
-  const filters = [
-    { label: '隱藏 Premium', icon: <PremiumIcon />, active: hidePremium, toggle: () => setHidePremium((v) => !v) },
-    { label: '隱藏已完成', icon: <VisibilityOffIcon />, active: hideCompleted, toggle: () => setHideCompleted((v) => !v) },
-  ];
+  const active = filters.lists.size + Number(filters.hideCompleted) + Number(filters.hidePremium);
 
   return (
-    <Box sx={{ px: { xs: 2, md: 4 }, py: { xs: 3, md: 4 }, maxWidth: 1280, mx: 'auto' }}>
-      {/* Topic Header */}
-      <Box
-        component="header"
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 320px' },
-          gap: 3,
-          alignItems: 'end',
-          mb: 4,
-        }}
-      >
-        <Box>
-          <Typography variant="overline" sx={{ color: 'primary.main', display: 'block', mb: 0.5 }}>
-            主題 {String(topic.id).padStart(2, '0')}
-          </Typography>
-          <Typography variant="h4" component="h1" sx={{ fontSize: { xs: '1.6rem', md: '2.1rem' }, mb: 1.5 }}>
-            {name}
-          </Typography>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
-            {tags.map((tag) => (
-              <Chip
-                key={tag}
-                label={tag}
-                size="small"
-                sx={{ color: 'text.secondary', bgcolor: 'var(--bg-subtle)', fontWeight: 500 }}
-              />
-            ))}
-          </Box>
+    <Box sx={{ px: { xs: 2, md: 4 }, py: { xs: 3, md: 5 }, maxWidth: 880, mx: 'auto' }}>
+      <Box component="header" sx={{ mb: 3 }}>
+        <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 2, mb: 1.5 }}>
+          <Typography variant="h4" component="h1" sx={{ fontSize: { xs: '1.6rem', md: '2rem' } }}>{topic.name}</Typography>
+          <Typography sx={{ ml: 'auto', ...numeric, color: 'text.secondary', whiteSpace: 'nowrap' }}>{completed} / {total}</Typography>
         </Box>
-
-        {/* Progress */}
-        <Box
-          sx={{
-            p: 2.5,
-            borderRadius: '18px',
-            bgcolor: 'var(--bg-subtle)',
-          }}
-        >
-          <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', mb: 1.5 }}>
-            <Typography sx={{ ...numeric, fontSize: '1.75rem', fontWeight: 600, lineHeight: 1 }}>
-              {completed}
-              <Box component="span" sx={{ color: 'text.secondary', fontSize: '1rem', ml: 0.75 }}>
-                / {total}
-              </Box>
-            </Typography>
-            <Typography sx={{ ...numeric, color: 'primary.main', fontWeight: 600 }}>
-              {percentage.toFixed(1)}%
-            </Typography>
-          </Box>
-          <LinearProgress
-            variant="determinate"
-            value={percentage}
-            aria-label={`已完成 ${completed} / ${total} 題`}
-          />
-        </Box>
+        <LinearProgress variant="determinate" value={percentage} aria-label={`已完成 ${completed} / ${total} 題`} sx={{ height: 4 }} />
       </Box>
 
-      {/* Filter Controls */}
-      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 1.5 }}>
-        {filters.map((f) => (
-          <Chip
-            key={f.label}
-            icon={f.icon}
-            label={f.label}
-            onClick={f.toggle}
-            aria-pressed={f.active}
-            variant={f.active ? 'filled' : 'outlined'}
-            color={f.active ? 'primary' : 'default'}
-            sx={{
-              height: 32,
-              px: 0.5,
-              ...(f.active ? {} : { borderColor: 'divider', color: 'text.secondary' }),
-              '& .MuiChip-icon': { fontSize: 16 },
-            }}
-          />
-        ))}
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 4 }}>
+        <ToggleButtonGroup
+          exclusive
+          size="small"
+          value={filters.level ?? 'all'}
+          onChange={(_e, v: ProblemLevel | 'all' | null) => v && change({ level: v === 'all' ? null : v })}
+          aria-label="依難度篩選"
+        >
+          <ToggleButton value="all" sx={{ px: 2 }}>全部</ToggleButton>
+          {PROBLEM_LEVELS.map((l) => <ToggleButton key={l.id} value={l.id} sx={{ px: 2 }}>{l.label}</ToggleButton>)}
+        </ToggleButtonGroup>
+        <Button size="small" endIcon={<ExpandMore />} aria-haspopup="menu" onClick={(e) => setAnchor(e.currentTarget)} sx={{ color: active ? 'primary.main' : 'text.secondary' }}>
+          篩選{active > 0 && ` ${active}`}
+        </Button>
+        <Menu anchorEl={anchor} open={!!anchor} onClose={() => setAnchor(null)} slotProps={{ list: { dense: true, 'aria-label': '篩選' } }}>
+          {[
+            ...PROBLEM_LISTS.map((l) => ({
+              label: l.name, on: filters.lists.has(l.id), toggle: () => change({ lists: toggled(filters.lists, l.id) }),
+            })),
+            null,
+            { label: '隱藏已完成', on: filters.hideCompleted, toggle: () => change({ hideCompleted: !filters.hideCompleted }) },
+            { label: '隱藏付費題', on: filters.hidePremium, toggle: () => change({ hidePremium: !filters.hidePremium }) },
+          ].map((item, i) =>
+            item === null ? <Divider key={i} /> : (
+              <MenuItem key={item.label} role="menuitemcheckbox" aria-checked={item.on} onClick={item.toggle}>
+                <Checkbox edge="start" size="small" checked={item.on} tabIndex={-1} disableRipple slotProps={{ input: { 'aria-hidden': true } }} sx={{ py: 0.25 }} />
+                <ListItemText>{item.label}</ListItemText>
+              </MenuItem>
+            )
+          )}
+        </Menu>
+        {(active > 0 || filters.level) && (
+          <Button size="small" onClick={() => setFilters(NO_FILTERS)} sx={{ color: 'text.secondary' }}>清除</Button>
+        )}
       </Box>
 
-      {/* 難度與題單篩選：同一列可多選（符合任一個即可），兩列之間要同時符合 */}
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mb: 4 }}>
-        {filterRows.map((row) => (
-          <Box
-            key={row.label}
-            role="group"
-            aria-label={`依${row.label}篩選`}
-            sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}
-          >
-            <Typography component="span" sx={{ fontSize: '0.8rem', color: 'text.secondary', width: 32, flexShrink: 0 }}>
-              {row.label}
-            </Typography>
-            {row.items.map((item) => {
-              const count = counts.get(item.id) ?? 0;
-              const active = row.selected.has(item.id);
-              return (
-                <Chip
-                  key={item.id}
-                  label={
-                    <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75 }}>
-                      <Box component="span" sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: item.color }} />
-                      {item.label}
-                      <Box component="span" sx={{ ...numeric, opacity: 0.7 }}>{count}</Box>
-                    </Box>
-                  }
-                  title={item.name}
-                  onClick={() => row.toggle(item.id)}
-                  disabled={count === 0 && !active}
-                  aria-pressed={active}
-                  variant={active ? 'filled' : 'outlined'}
-                  color={active ? 'primary' : 'default'}
-                  sx={{ height: 32, px: 0.25, ...(active ? {} : { borderColor: 'divider', color: 'text.secondary' }) }}
-                />
-              );
-            })}
-            {row.selected.size > 0 && (
-              <Chip
-                label="清除"
-                size="small"
-                onClick={row.clear}
-                sx={{ height: 28, color: 'text.secondary', bgcolor: 'transparent' }}
-              />
-            )}
-          </Box>
-        ))}
-      </Box>
-
-      {/* Chapters Container */}
-      {chapters.length === 0 ? (
-        <Box
-          sx={{
-            p: 6,
-            textAlign: 'center',
-            border: '1px dashed',
-            borderColor: 'divider',
-            borderRadius: '18px',
-          }}
-        >
-          <Typography color="text.secondary">這個主題還沒有題目</Typography>
-        </Box>
-      ) : visibleCount === 0 ? (
-        <Box
-          sx={{
-            p: 6,
-            textAlign: 'center',
-            border: '1px dashed',
-            borderColor: 'divider',
-            borderRadius: '18px',
-          }}
-        >
-          <Typography color="text.secondary">沒有符合篩選條件的題目</Typography>
-        </Box>
+      {visible.length === 0 ? (
+        <Typography color="text.secondary" sx={{ py: 6, textAlign: 'center' }}>沒有符合條件的題目</Typography>
       ) : (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          {chapters.map(chapter => (
-            <ChapterView
-              key={chapter.id}
-              chapter={chapter}
-              onToggleProblem={onToggleProblem}
-              hidePremium={hidePremium}
-              hideCompleted={hideCompleted}
-              listFilter={listFilter}
-              levelFilter={levelFilter}
-            />
+          {visible.map(({ chapter, stats }) => (
+            <ChapterView key={chapter.id} chapter={chapter} completed={stats.completed} total={stats.total} />
           ))}
         </Box>
       )}
     </Box>
   );
-};
-
-export default TopicTabStructured;
+}

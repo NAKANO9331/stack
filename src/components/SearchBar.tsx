@@ -33,7 +33,7 @@ import type { ProblemIndex, SearchProblem } from '@/types/problemSearch';
 import { useLayout } from '@/contexts/LayoutContext';
 import { requestProblemFocus } from '@/lib/problemFocus';
 import { levelMeta } from '@/lib/problemCategories';
-import { topics, splitTopicTitle } from '@/data/topics';
+import { topics } from '@/data/topics';
 import ProblemListTags from './ProblemListTags';
 
 /** 文章與題目共用一個結果清單，方便用方向鍵一路往下選 */
@@ -52,7 +52,7 @@ function parseNumberQuery(q: string): string | null {
 
 const topicName = (id: number) => {
   const topic = topics.find((t) => t.id === id);
-  return topic ? splitTopicTitle(topic.title).name : `主題 ${id}`;
+  return topic ? topic.name : `主題 ${id}`;
 };
 
 interface SearchBarProps {

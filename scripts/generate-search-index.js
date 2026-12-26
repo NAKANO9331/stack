@@ -241,11 +241,11 @@ function generateProblemIndex() {
         }
   });
 
-  // 首頁只需要各主題的題數，獨立成小檔案，避免載入整個題庫
-  const totals = Object.fromEntries(
-    topics.map((chapters, i) => [i + 1, new Set(chapters.flatMap((c) => c.subsections.flatMap((s) => s.problems.map((p) => p.id)))).size])
+  // 首頁只需要各主題有哪些題號，獨立成小檔案，避免載入整個題庫
+  const members = Object.fromEntries(
+    topics.map((chapters, i) => [i + 1, [...new Set(chapters.flatMap((c) => c.subsections.flatMap((s) => s.problems.map((p) => p.number))))]])
   );
-  fs.writeFileSync(path.join(dataDir, 'topicTotals.json'), JSON.stringify(totals, null, 2) + '\n', 'utf-8');
+  fs.writeFileSync(path.join(dataDir, 'topicMembers.json'), JSON.stringify(members) + '\n', 'utf-8');
 
   const problems = [...byNumber.values()].sort((a, b) => a.n - b.n);
   fs.writeFileSync(outPath, JSON.stringify({ chapters: chapterTitles, problems }), 'utf-8');

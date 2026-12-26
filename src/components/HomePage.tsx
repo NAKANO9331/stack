@@ -4,7 +4,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { useRouter } from 'next/navigation';
 import { Box, ButtonBase } from '@mui/material';
 import { loadCatalog, useLayout } from '../contexts/LayoutContext';
-import { topics, splitTopicTitle } from '../data/topics';
+import { topics } from '../data/topics';
 import WordSphere from './WordSphere';
 import UserMenu from './UserMenu';
 
@@ -56,32 +56,35 @@ interface Entry {
  */
 const HomePage: React.FC = () => {
   const router = useRouter();
-  const { topicSummaries, setActiveTab, progressView } = useLayout();
+  const { topicSummaries, currentTopicId, setActiveTab, progressView } = useLayout();
   const [hovered, setHovered] = useState<string | null>(null);
   const [entering, setEntering] = useState<string | null>(null);
   const [hoverTopic, setHoverTopic] = useState<number | null>(null);
   const timer = useRef<number>(0);
-
-  // 「刷題」直接回到最近完成題目所在的主題
-  const continueTopic = useMemo(
-    () => topicSummaries.reduce((a, b) => (b.lastAt > a.lastAt ? b : a)).topicId,
-    [topicSummaries]
-  );
 
   const goTab = (tab: string | number) => {
     setActiveTab(tab);
     window.history.replaceState(null, '', `/?tab=${tab}`);
   };
 
-  // 與頂欄的三個模組一致：學習／刷題／進度
+  // 與頂欄的模組一致
   const entries: Entry[] = [
+    {
+      key: 'today',
+      label: '今日',
+      enter: () => router.push('/today'),
+      prefetch: () => {
+        router.prefetch('/today');
+        return loadCatalog();
+      },
+    },
     {
       key: 'learn',
       label: '學習',
       enter: () => router.push('/patterns'),
       prefetch: () => router.prefetch('/patterns'),
     },
-    { key: 'practice', label: '刷題', enter: () => goTab(continueTopic), prefetch: loadCatalog },
+    { key: 'practice', label: '刷題', enter: () => goTab(currentTopicId), prefetch: loadCatalog },
     { key: 'progress', label: '進度', enter: () => goTab(progressView), prefetch: loadCatalog },
   ];
 
@@ -108,7 +111,7 @@ const HomePage: React.FC = () => {
     if (!topic) return null;
     const stats = topicSummaries.find((s) => s.topicId === hoverTopic);
     if (!stats) return null;
-    return { name: splitTopicTitle(topic.title).name, stats };
+    return { name: topic.name, stats };
   }, [hoverTopic, topicSummaries]);
   // 淡出時保留最後一次的文字，避免內容先消失
   const lastCaption = useRef(caption);
@@ -166,7 +169,7 @@ const HomePage: React.FC = () => {
         {topics.map((topic) => (
           <li key={topic.id}>
             <button type="button" onClick={() => enterTopic(topic.id)}>
-              {splitTopicTitle(topic.title).name}
+              {topic.name}
             </button>
           </li>
         ))}

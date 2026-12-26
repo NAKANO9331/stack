@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from 'react';
-import { Box, ButtonBase, LinearProgress, Paper, Typography } from '@mui/material';
+import { Box, ButtonBase } from '@mui/material';
 import { TopicProgress } from '../types';
 import { allProblems } from '../lib/progress';
 import { PROBLEM_CATEGORIES, inCategory, type ProblemCategory } from '@/lib/problemCategories';
@@ -44,65 +44,37 @@ export default function CategoryProgress({ topicProgress, selected, onSelect }: 
   }, [topicProgress]);
 
   return (
-    <Paper elevation={0} sx={{ p: 3, mb: 4, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
-      <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1.5, mb: 2, flexWrap: 'wrap' }}>
-        <Typography variant="h6" sx={{ fontWeight: 600 }}>分類進度</Typography>
-        <Typography variant="body2" color="text.secondary">
-          點一個分類，下方的統計、主題進度與最近完成都只算這一類
-        </Typography>
-      </Box>
-      <Box
-        role="radiogroup"
-        aria-label="選擇要檢視的分類"
-        sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', md: 'repeat(5, minmax(0, 1fr))' }, gap: 1.5 }}
-      >
-        {stats.map((s) => {
-          const active = s.id === selected;
-          const pct = s.total > 0 ? (s.completed / s.total) * 100 : 0;
-          return (
-            <ButtonBase
-              key={s.id ?? 'all'}
-              role="radio"
-              aria-checked={active}
-              title={s.name}
-              disabled={s.total === 0}
-              onClick={() => onSelect(s.id)}
-              sx={{
-                display: 'block',
-                textAlign: 'left',
-                p: 1.5,
-                borderRadius: 1.5,
-                border: '1px solid',
-                borderColor: active ? 'primary.main' : 'divider',
-                bgcolor: active ? 'rgba(0, 113, 227, 0.06)' : 'background.paper',
-                transition: 'border-color .15s, background-color .15s',
-                '&:hover': { borderColor: active ? 'primary.main' : 'var(--line-strong)' },
-              }}
-            >
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 1 }}>
-                <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: s.color, flexShrink: 0 }} />
-                <Typography sx={{ fontSize: '0.85rem', fontWeight: 600 }} noWrap>{s.label}</Typography>
-              </Box>
-              <Typography sx={{ ...numeric, fontSize: '1.1rem', fontWeight: 600, lineHeight: 1.2 }}>
-                {s.completed}
-                <Box component="span" sx={{ color: 'text.secondary', fontSize: '0.8rem', ml: 0.5 }}>/ {s.total}</Box>
-              </Typography>
-              <LinearProgress
-                variant="determinate"
-                value={pct}
-                aria-label={`${s.label}：已完成 ${s.completed} / ${s.total} 題`}
-                sx={{
-                  mt: 1,
-                  height: 4,
-                  borderRadius: 1,
-                  backgroundColor: 'var(--bg-subtle)',
-                  '& .MuiLinearProgress-bar': { backgroundColor: s.color },
-                }}
-              />
-            </ButtonBase>
-          );
-        })}
-      </Box>
-    </Paper>
+    <Box
+      role="radiogroup"
+      aria-label="選擇要檢視的分類"
+      sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 2.5 }}
+    >
+      {stats.map((s) => {
+        const active = s.id === selected;
+        return (
+          <ButtonBase
+            key={s.id ?? 'all'}
+            role="radio"
+            aria-checked={active}
+            title={s.name}
+            disabled={s.total === 0}
+            onClick={() => onSelect(s.id)}
+            sx={{
+              gap: 1,
+              px: 1.75,
+              py: 0.75,
+              borderRadius: 980,
+              fontSize: '0.85rem',
+              bgcolor: active ? 'text.primary' : 'var(--bg-subtle)',
+              color: active ? 'background.paper' : 'text.primary',
+              '&:hover': { bgcolor: active ? 'text.primary' : 'var(--line)' },
+            }}
+          >
+            {s.label}
+            <Box component="span" sx={{ ...numeric, opacity: 0.65 }}>{s.completed}/{s.total}</Box>
+          </ButtonBase>
+        );
+      })}
+    </Box>
   );
 }
