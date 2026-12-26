@@ -1,6 +1,6 @@
 /**
  * 側邊欄與各頁共用的精簡導覽資料（階段 → 主題 → 課程）。
- * 由 scripts/gen-pattern-nav.js 從課程資料產生；只含名稱與 id，client 元件可以放心引用，
+ * 由 scripts/generate/gen-pattern-nav.js 從課程資料產生；只含名稱與 id，client 元件可以放心引用，
  * 不會把整包課程內容打進 bundle。
  */
 import navData from './nav.json';

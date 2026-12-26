@@ -37,7 +37,7 @@ function problemIndex() {
   return byNumber;
 }
 
-/** 把技巧裡的題號對應到題庫；題庫裡找不到的題目會被略過（scripts/validate-patterns.js 會先擋下） */
+/** 把技巧裡的題號對應到題庫；題庫裡找不到的題目會被略過（scripts/check/validate-patterns.js 會先擋下） */
 export function resolveProblems(pattern: Pattern): ResolvedProblem[] {
   const index = problemIndex();
   const out: ResolvedProblem[] = [];

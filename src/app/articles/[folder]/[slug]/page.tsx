@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAllArticlePaths, getArticle, getGlobalArticleNavigation } from '@/lib/articles';
-import ArticleContent from '@/components/ArticleContent';
+import ArticleContent from '@/components/articles/ArticleContent';
 
 interface ArticlePageProps {
   params: Promise<{

@@ -41,7 +41,7 @@ export function buildProgress(catalog: Catalog, records: Records): TopicProgress
   }));
 }
 
-/** 每個主題有哪些題號（scripts/generate-search-index.js 產生），不需要載入整個題庫 */
+/** 每個主題有哪些題號（scripts/build/generate-search-index.js 產生），不需要載入整個題庫 */
 export type TopicMembers = Record<string, number[]>;
 
 export interface TopicSummary {

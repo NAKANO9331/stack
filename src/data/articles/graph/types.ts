@@ -1,4 +1,4 @@
-/** 圖演算法演示的資料格式；由 scripts/gen_graph_viz.py 產生，不要手改 JSON。 */
+/** 圖演算法演示的資料格式；由 scripts/generate/gen_graph_viz.py 產生，不要手改 JSON。 */
 
 export interface GraphNode {
   id: string;

@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import AuthProvider from "@/components/AuthProvider";
-import ThemeRegistry from "@/components/ThemeRegistry";
+import AuthProvider from "@/components/layout/AuthProvider";
+import ThemeRegistry from "@/components/layout/ThemeRegistry";
 import { LayoutProvider } from "@/contexts/LayoutContext";
-import AppShell from "@/components/AppShell";
-import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import AppShell from "@/components/layout/AppShell";
+import ServiceWorkerRegister from "@/components/layout/ServiceWorkerRegister";
 import { iconUrl } from "@/lib/icons";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 

@@ -43,7 +43,7 @@ import treeDfs from './tree-dfs.json';
 import treeBfs from './tree-bfs.json';
 
 /**
- * 逐步軌跡演示的資料。每個 JSON 由 scripts/gen_traces.py 產生（不要手改）；
+ * 逐步軌跡演示的資料。每個 JSON 由 scripts/generate/gen_traces.py 產生（不要手改）；
  * 新增一個軌跡時，在這裡登記，並讓課程的 `viz` 指向它的 id。
  */
 export const traces: Record<string, TraceScenario> = {

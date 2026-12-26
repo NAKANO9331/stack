@@ -24,7 +24,7 @@ from collections import Counter, deque
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 ART = os.environ.get('ARTICLES_DIR') or os.path.join(ROOT, 'articles', '08')
-sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'generate'))
 INF = float('inf')
 RNG = random.Random(8080)
 

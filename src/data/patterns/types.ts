@@ -146,7 +146,7 @@ export interface CodeSampleData {
   cpp: string | null;
 }
 
-// ---- 通用逐步軌跡演示（traces/<id>.json，由 scripts/gen_traces.py 產生並驗證） ----
+// ---- 通用逐步軌跡演示（traces/<id>.json，由 scripts/generate/gen_traces.py 產生並驗證） ----
 
 export type TraceTone = 'blue' | 'orange' | 'green' | 'red' | 'dark' | 'gray';
 

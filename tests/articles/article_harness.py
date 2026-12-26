@@ -22,7 +22,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 ARTICLES = os.environ.get('ARTICLES_ROOT') or os.path.join(ROOT, 'articles')
-sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'generate'))
 INF = float('inf')
 GXX = shutil.which('g++')
 

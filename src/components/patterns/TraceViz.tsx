@@ -10,7 +10,7 @@ const STEP_DELAY_MS = 1200;
 const CELL_CLASS = { a: 'in-window', b: 'is-best', x: 'pt-sv-no', hot: 'is-mid' } as const;
 
 /**
- * 資料驅動的逐步演示：步驟事先由 Python 產生並驗證（scripts/gen_traces.py、tests/patterns/test_traces.py），
+ * 資料驅動的逐步演示：步驟事先由 Python 產生並驗證（scripts/generate/gen_traces.py、tests/patterns/test_traces.py），
  * 這裡只負責播放：格子、指標標籤、補充資訊（如堆疊的內容）與高亮的程式碼行。
  */
 export default function TraceViz({ scenario: id, code }: { scenario: string; code: CodeLine[] }) {

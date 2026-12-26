@@ -20,7 +20,7 @@ import bstInorder from './bst-inorder.json';
 import treeLca from './tree-lca.json';
 
 /**
- * 文章裡 <graph-viz data-id="…"> 用的演示資料。每個 JSON 由 scripts/gen_graph_viz.py 產生
+ * 文章裡 <graph-viz data-id="…"> 用的演示資料。每個 JSON 由 scripts/generate/gen_graph_viz.py 產生
  * （--check 確認沒過期），正確性由 tests/articles/test_graph_viz.py 驗證。
  */
 export const graphScenarios: Record<string, GraphScenario> = {

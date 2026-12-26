@@ -15,7 +15,7 @@
 /test-results/
 /playwright-report/
 
-# 建置前由 scripts/generate-search-index.js 產生
+# 建置前由 scripts/build/generate-search-index.js 產生
 /public/search-index.json
 /public/article-tree.json
 /public/problem-index.json
@@ -39,11 +39,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # database
 *.db
 *.sqlite
-/prisma/dev.db
 
 # vercel
 .vercel
@@ -52,9 +52,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# docs
-/tickets
-**/.*.md
+# python
+__pycache__/
+*.pyc
 
 # editors
 .vscode/

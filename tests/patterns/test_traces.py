@@ -1,6 +1,6 @@
 """逐步軌跡演示的測試：
 
-1. traces/*.json 與 scripts/gen_traces.py 目前的產生結果一致（沒人手改過、也沒忘了重新產生）
+1. traces/*.json 與 scripts/generate/gen_traces.py 目前的產生結果一致（沒人手改過、也沒忘了重新產生）
 2. 格式正確：指標、格子樣式、第二列都在範圍內；步驟用到的階段都存在
 3. 軌跡的最終結果，和 code/<技巧>/ 裡真正的範例程式在同一筆輸入上算出的一樣
 4. 模板的每個 `# @標記` 都至少有一個步驟用到（演示時每一行都有機會亮起來）
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CODE = ROOT / "src" / "data" / "patterns" / "code"
 TRACES = ROOT / "src" / "data" / "patterns" / "traces"
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts" / "generate"))
 import gen_traces  # noqa: E402
 
 

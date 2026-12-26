@@ -1,4 +1,4 @@
-// 由 scripts/gen_array_viz.py 產生，不要手改。
+// 由 scripts/generate/gen_array_viz.py 產生，不要手改。
 import type { ArrayScenario } from './types';
 import acAutomaton from './ac-automaton.json';
 import astarGrid from './astar-grid.json';

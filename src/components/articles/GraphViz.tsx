@@ -80,7 +80,7 @@ function labelPosition(n: GraphNode, edges: GraphEdge[], nodes: Map<string, Grap
 }
 
 /**
- * 圖演算法的逐步演示。步驟由 Python 真的執行演算法後存下（scripts/gen_graph_viz.py），
+ * 圖演算法的逐步演示。步驟由 Python 真的執行演算法後存下（scripts/generate/gen_graph_viz.py），
  * 這裡只負責播放：節點／邊的狀態、標籤、佇列／堆疊等資料結構與說明文字。
  */
 export default function GraphViz({ scenario }: { scenario: GraphScenario }) {

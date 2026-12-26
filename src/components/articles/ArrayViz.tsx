@@ -9,7 +9,7 @@ const STEP_DELAY_MS = 1300;
 
 /**
  * 陣列／表格演算法的逐步演示（滑動視窗、雙指標、二分搜尋、單調堆疊、DP 表格…）。
- * 步驟由 Python 真的執行演算法後存下（scripts/gen_array_viz.py），這裡只負責播放。
+ * 步驟由 Python 真的執行演算法後存下（scripts/generate/gen_array_viz.py），這裡只負責播放。
  * 外框、說明文字、面板、控制列沿用圖演示（graphviz.css）的樣式。
  */
 export default function ArrayViz({ scenario }: { scenario: ArrayScenario }) {

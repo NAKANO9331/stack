@@ -1,8 +1,8 @@
 import Markdown from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import 'highlight.js/styles/github.css';
-import '../ArticleContent.css';
-import CopyButton from '../CopyButton';
+import '@/components/articles/ArticleContent.css';
+import CopyButton from '@/components/articles/CopyButton';
 
 const LANG_LABEL = { python: 'Python', cpp: 'C++' } as const;
 

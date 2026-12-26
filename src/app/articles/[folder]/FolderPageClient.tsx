@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import ArticleListContent from '@/components/ArticleListContent';
+import ArticleListContent from '@/components/articles/ArticleListContent';
 import { ArticleSummary } from '@/lib/articles';
 
 interface FolderPageClientProps {

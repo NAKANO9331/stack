@@ -1,7 +1,7 @@
 import type { ProblemListId } from '@/lib/problemLists';
 import type { ProblemLevel } from '@/lib/problemCategories';
 
-/** public/problem-index.json 的一筆（欄位用短名稱以縮小檔案，見 scripts/generate-search-index.js） */
+/** public/problem-index.json 的一筆（欄位用短名稱以縮小檔案，見 scripts/build/generate-search-index.js） */
 export interface ProblemIndexEntry {
   /** 題號 */
   n: number;

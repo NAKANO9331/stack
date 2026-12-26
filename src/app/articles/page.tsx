@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getArticleTree } from '@/lib/articles';
-import '@/components/ArticleContent.css';
+import '@/components/articles/ArticleContent.css';
 
 export const metadata: Metadata = {
   title: '學習・文章',

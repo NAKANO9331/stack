@@ -1,7 +1,7 @@
 """
 陣列／表格演示資料的驗證（python3 tests/articles/test_array_viz.py）。
 
-演示資料是 scripts/gen_array_viz.py 真的執行演算法後存下來的快照；這裡：
+演示資料是 scripts/generate/gen_array_viz.py 真的執行演算法後存下來的快照；這裡：
 1. 檢查每張快照的格式（格子、狀態、指標、面板）。
 2. 每個演示的產生函式都接受參數，用隨機輸入呼叫，和暴力解比對最後的結果。
 """
@@ -11,7 +11,7 @@ import random
 import sys
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'scripts', 'generate'))
 import gen_array_viz  # noqa: E402,F401
 from array_viz import core  # noqa: E402
 

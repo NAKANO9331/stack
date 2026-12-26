@@ -3,7 +3,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Box, Button, Menu, MenuItem, Typography } from '@mui/material';
 import { ExpandMore } from '@mui/icons-material';
-import Loading from '@/components/Loading';
+import Loading from '@/components/layout/Loading';
 import { useLayout } from '@/contexts/LayoutContext';
 import { topics } from '@/data/topics';
 import { useProblemRecords } from '@/features/journal/useJournal';
