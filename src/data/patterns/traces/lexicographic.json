@@ -1,0 +1,596 @@
+{
+ "id": "lexicographic",
+ "problem": "LC 402 · 移掉 K 位數字",
+ "statement": "數字 1432219，移掉 3 位，讓剩下的數最小。",
+ "cells": [
+  "1",
+  "4",
+  "3",
+  "2",
+  "2",
+  "1",
+  "9"
+ ],
+ "legend": "藍色是目前留在堆疊裡的數字，粗框是正在看的數字，紅色是被刪掉的數字。",
+ "phases": {
+  "loop": {
+   "label": "看下一個數字",
+   "tone": "gray"
+  },
+  "check": {
+   "label": "比較堆疊頂端",
+   "tone": "orange"
+  },
+  "pop": {
+   "label": "刪掉堆疊頂端",
+   "tone": "red"
+  },
+  "push": {
+   "label": "推入堆疊",
+   "tone": "blue"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "看第 0 個數字 1。",
+   "state": "k = 3",
+   "answer": "進行中",
+   "aux": "stack = 　還能刪 k = 3"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "堆疊是空的，不用再刪。",
+   "state": "k = 3",
+   "answer": "進行中",
+   "aux": "stack = 　還能刪 k = 3"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "1 推入堆疊。",
+   "state": "k = 3",
+   "answer": "進行中",
+   "aux": "stack = 1　還能刪 k = 3"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "看第 1 個數字 4。",
+   "state": "k = 3",
+   "answer": "進行中",
+   "aux": "stack = 1　還能刪 k = 3"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "堆疊頂端 1 ≤ 4，不用再刪。",
+   "state": "k = 3",
+   "answer": "進行中",
+   "aux": "stack = 1　還能刪 k = 3"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "4 推入堆疊。",
+   "state": "k = 3",
+   "answer": "進行中",
+   "aux": "stack = 14　還能刪 k = 3"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "看第 2 個數字 3。",
+   "state": "k = 3",
+   "answer": "進行中",
+   "aux": "stack = 14　還能刪 k = 3"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "堆疊頂端 4 > 3，而且還能刪（k = 3）：把大的堆疊頂端刪掉，高位會變小。",
+   "state": "k = 3",
+   "answer": "進行中",
+   "aux": "stack = 14　還能刪 k = 3"
+  },
+  {
+   "phase": "pop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "刪掉 4，k 變成 2。",
+   "state": "k = 2",
+   "answer": "進行中",
+   "aux": "stack = 1　還能刪 k = 2"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "堆疊頂端 1 ≤ 3，不用再刪。",
+   "state": "k = 2",
+   "answer": "進行中",
+   "aux": "stack = 1　還能刪 k = 2"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "3 推入堆疊。",
+   "state": "k = 2",
+   "answer": "進行中",
+   "aux": "stack = 13　還能刪 k = 2"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "0": "a",
+    "2": "a",
+    "3": "hot"
+   },
+   "note": "看第 3 個數字 2。",
+   "state": "k = 2",
+   "answer": "進行中",
+   "aux": "stack = 13　還能刪 k = 2"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "0": "a",
+    "2": "a",
+    "3": "hot"
+   },
+   "note": "堆疊頂端 3 > 2，而且還能刪（k = 2）：把大的堆疊頂端刪掉，高位會變小。",
+   "state": "k = 2",
+   "answer": "進行中",
+   "aux": "stack = 13　還能刪 k = 2"
+  },
+  {
+   "phase": "pop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "0": "a",
+    "3": "hot"
+   },
+   "note": "刪掉 3，k 變成 1。",
+   "state": "k = 1",
+   "answer": "進行中",
+   "aux": "stack = 1　還能刪 k = 1"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "0": "a",
+    "3": "hot"
+   },
+   "note": "堆疊頂端 1 ≤ 2，不用再刪。",
+   "state": "k = 1",
+   "answer": "進行中",
+   "aux": "stack = 1　還能刪 k = 1"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "0": "a",
+    "3": "hot"
+   },
+   "note": "2 推入堆疊。",
+   "state": "k = 1",
+   "answer": "進行中",
+   "aux": "stack = 12　還能刪 k = 1"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "0": "a",
+    "3": "a",
+    "4": "hot"
+   },
+   "note": "看第 4 個數字 2。",
+   "state": "k = 1",
+   "answer": "進行中",
+   "aux": "stack = 12　還能刪 k = 1"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "0": "a",
+    "3": "a",
+    "4": "hot"
+   },
+   "note": "堆疊頂端 2 ≤ 2，不用再刪。",
+   "state": "k = 1",
+   "answer": "進行中",
+   "aux": "stack = 12　還能刪 k = 1"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "0": "a",
+    "3": "a",
+    "4": "hot"
+   },
+   "note": "2 推入堆疊。",
+   "state": "k = 1",
+   "answer": "進行中",
+   "aux": "stack = 122　還能刪 k = 1"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "0": "a",
+    "3": "a",
+    "4": "a",
+    "5": "hot"
+   },
+   "note": "看第 5 個數字 1。",
+   "state": "k = 1",
+   "answer": "進行中",
+   "aux": "stack = 122　還能刪 k = 1"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "0": "a",
+    "3": "a",
+    "4": "a",
+    "5": "hot"
+   },
+   "note": "堆疊頂端 2 > 1，而且還能刪（k = 1）：把大的堆疊頂端刪掉，高位會變小。",
+   "state": "k = 1",
+   "answer": "進行中",
+   "aux": "stack = 122　還能刪 k = 1"
+  },
+  {
+   "phase": "pop",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "4": "x",
+    "0": "a",
+    "3": "a",
+    "5": "hot"
+   },
+   "note": "刪掉 2，k 變成 0。",
+   "state": "k = 0",
+   "answer": "進行中",
+   "aux": "stack = 12　還能刪 k = 0"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "4": "x",
+    "0": "a",
+    "3": "a",
+    "5": "hot"
+   },
+   "note": "已經不能再刪了（k = 0），不用再刪。",
+   "state": "k = 0",
+   "answer": "進行中",
+   "aux": "stack = 12　還能刪 k = 0"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "4": "x",
+    "0": "a",
+    "3": "a",
+    "5": "hot"
+   },
+   "note": "1 推入堆疊。",
+   "state": "k = 0",
+   "answer": "進行中",
+   "aux": "stack = 121　還能刪 k = 0"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 6,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "4": "x",
+    "0": "a",
+    "3": "a",
+    "5": "a",
+    "6": "hot"
+   },
+   "note": "看第 6 個數字 9。",
+   "state": "k = 0",
+   "answer": "進行中",
+   "aux": "stack = 121　還能刪 k = 0"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 6,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "4": "x",
+    "0": "a",
+    "3": "a",
+    "5": "a",
+    "6": "hot"
+   },
+   "note": "已經不能再刪了（k = 0），不用再刪。",
+   "state": "k = 0",
+   "answer": "進行中",
+   "aux": "stack = 121　還能刪 k = 0"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 6,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x",
+    "2": "x",
+    "4": "x",
+    "0": "a",
+    "3": "a",
+    "5": "a",
+    "6": "hot"
+   },
+   "note": "9 推入堆疊。",
+   "state": "k = 0",
+   "answer": "進行中",
+   "aux": "stack = 1219　還能刪 k = 0"
+  },
+  {
+   "phase": "done",
+   "marks": [],
+   "cls": {
+    "0": "b",
+    "3": "b",
+    "5": "b",
+    "6": "b"
+   },
+   "note": "回傳 1219。（若 k 還有剩，要從尾巴刪；前導 0 要去掉。）",
+   "state": "結束",
+   "answer": "答案 = 1219",
+   "aux": "stack = 1219　還能刪 k = 0"
+  }
+ ],
+ "result": "1219"
+}

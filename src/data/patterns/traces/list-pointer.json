@@ -1,0 +1,529 @@
+{
+ "id": "list-pointer",
+ "problem": "LC 206 · 反轉鏈結串列",
+ "statement": "鏈結串列 1 → 2 → 3 → 4 → 5。每個節點把箭頭轉向，指回前一個。",
+ "cells": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "legend": "藍色是已經轉向的節點，粗框是目前的 cur。下方文字是目前的鏈結串列結構。",
+ "phases": {
+  "loop": {
+   "label": "cur 還有節點",
+   "tone": "gray"
+  },
+  "save": {
+   "label": "先記住下一個 nxt",
+   "tone": "blue"
+  },
+  "flip": {
+   "label": "箭頭轉向",
+   "tone": "red"
+  },
+  "advance": {
+   "label": "prev、cur 各前進一步",
+   "tone": "orange"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "cur 指向 1，還有節點，繼續。",
+   "state": "prev = None",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：None　　還沒處理（cur 開頭）：1 → 2 → 3 → 4 → 5"
+  },
+  {
+   "phase": "save",
+   "marks": [
+    {
+     "at": 0,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "先記住下一個節點：nxt = 2。",
+   "state": "nxt = 2",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：None　　還沒處理（cur 開頭）：1 → 2 → 3 → 4 → 5"
+  },
+  {
+   "phase": "flip",
+   "marks": [
+    {
+     "at": 0,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "x"
+   },
+   "note": "1 的箭頭轉向，改指回 None。",
+   "state": "箭頭轉向",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：1 → None　　還沒處理（cur 開頭）：2 → 3 → 4 → 5"
+  },
+  {
+   "phase": "advance",
+   "marks": [
+    {
+     "at": 0,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 1,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "hot"
+   },
+   "note": "prev 前進到 1，cur 前進到 2。",
+   "state": "prev = 1",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：1 → None　　還沒處理（cur 開頭）：2 → 3 → 4 → 5"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 1,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "hot"
+   },
+   "note": "cur 指向 2，還有節點，繼續。",
+   "state": "prev = 1",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：1 → None　　還沒處理（cur 開頭）：2 → 3 → 4 → 5"
+  },
+  {
+   "phase": "save",
+   "marks": [
+    {
+     "at": 0,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 1,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "hot"
+   },
+   "note": "先記住下一個節點：nxt = 3。",
+   "state": "nxt = 3",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：1 → None　　還沒處理（cur 開頭）：2 → 3 → 4 → 5"
+  },
+  {
+   "phase": "flip",
+   "marks": [
+    {
+     "at": 0,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 1,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "x"
+   },
+   "note": "2 的箭頭轉向，改指回 1。",
+   "state": "箭頭轉向",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：2 → 1 → None　　還沒處理（cur 開頭）：3 → 4 → 5"
+  },
+  {
+   "phase": "advance",
+   "marks": [
+    {
+     "at": 1,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 2,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "hot"
+   },
+   "note": "prev 前進到 2，cur 前進到 3。",
+   "state": "prev = 2",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：2 → 1 → None　　還沒處理（cur 開頭）：3 → 4 → 5"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 2,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "hot"
+   },
+   "note": "cur 指向 3，還有節點，繼續。",
+   "state": "prev = 2",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：2 → 1 → None　　還沒處理（cur 開頭）：3 → 4 → 5"
+  },
+  {
+   "phase": "save",
+   "marks": [
+    {
+     "at": 1,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 2,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "hot"
+   },
+   "note": "先記住下一個節點：nxt = 4。",
+   "state": "nxt = 4",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：2 → 1 → None　　還沒處理（cur 開頭）：3 → 4 → 5"
+  },
+  {
+   "phase": "flip",
+   "marks": [
+    {
+     "at": 1,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 2,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "x"
+   },
+   "note": "3 的箭頭轉向，改指回 2。",
+   "state": "箭頭轉向",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：3 → 2 → 1 → None　　還沒處理（cur 開頭）：4 → 5"
+  },
+  {
+   "phase": "advance",
+   "marks": [
+    {
+     "at": 2,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 3,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "hot"
+   },
+   "note": "prev 前進到 3，cur 前進到 4。",
+   "state": "prev = 3",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：3 → 2 → 1 → None　　還沒處理（cur 開頭）：4 → 5"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 3,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "hot"
+   },
+   "note": "cur 指向 4，還有節點，繼續。",
+   "state": "prev = 3",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：3 → 2 → 1 → None　　還沒處理（cur 開頭）：4 → 5"
+  },
+  {
+   "phase": "save",
+   "marks": [
+    {
+     "at": 2,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 3,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "hot"
+   },
+   "note": "先記住下一個節點：nxt = 5。",
+   "state": "nxt = 5",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：3 → 2 → 1 → None　　還沒處理（cur 開頭）：4 → 5"
+  },
+  {
+   "phase": "flip",
+   "marks": [
+    {
+     "at": 2,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 3,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "x"
+   },
+   "note": "4 的箭頭轉向，改指回 3。",
+   "state": "箭頭轉向",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：4 → 3 → 2 → 1 → None　　還沒處理（cur 開頭）：5"
+  },
+  {
+   "phase": "advance",
+   "marks": [
+    {
+     "at": 3,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 4,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "b",
+    "4": "hot"
+   },
+   "note": "prev 前進到 4，cur 前進到 5。",
+   "state": "prev = 4",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：4 → 3 → 2 → 1 → None　　還沒處理（cur 開頭）：5"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 4,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "b",
+    "4": "hot"
+   },
+   "note": "cur 指向 5，還有節點，繼續。",
+   "state": "prev = 4",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：4 → 3 → 2 → 1 → None　　還沒處理（cur 開頭）：5"
+  },
+  {
+   "phase": "save",
+   "marks": [
+    {
+     "at": 3,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 4,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "b",
+    "4": "hot"
+   },
+   "note": "先記住下一個節點：nxt = None。",
+   "state": "nxt = None",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：4 → 3 → 2 → 1 → None　　還沒處理（cur 開頭）：5"
+  },
+  {
+   "phase": "flip",
+   "marks": [
+    {
+     "at": 3,
+     "label": "prev",
+     "pos": "bottom"
+    },
+    {
+     "at": 4,
+     "label": "cur",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "b",
+    "4": "x"
+   },
+   "note": "5 的箭頭轉向，改指回 4。",
+   "state": "箭頭轉向",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：5 → 4 → 3 → 2 → 1 → None　　還沒處理（cur 開頭）：None"
+  },
+  {
+   "phase": "advance",
+   "marks": [
+    {
+     "at": 4,
+     "label": "prev",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "b",
+    "4": "b"
+   },
+   "note": "prev 前進到 5，cur 前進到 None。",
+   "state": "prev = 5",
+   "answer": "進行中",
+   "aux": "已反轉（prev 開頭）：5 → 4 → 3 → 2 → 1 → None　　還沒處理（cur 開頭）：None"
+  },
+  {
+   "phase": "done",
+   "marks": [
+    {
+     "at": 4,
+     "label": "head",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "b",
+    "4": "b"
+   },
+   "note": "cur 是 None，prev 就是新的頭：5 → 4 → 3 → 2 → 1。",
+   "state": "結束",
+   "answer": "答案 = [5, 4, 3, 2, 1]",
+   "aux": "新的鏈結串列：5 → 4 → 3 → 2 → 1 → None"
+  }
+ ],
+ "result": [
+  5,
+  4,
+  3,
+  2,
+  1
+ ]
+}

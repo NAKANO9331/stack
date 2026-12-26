@@ -1,0 +1,173 @@
+{
+  "stages": [
+    {
+      "id": "stage-array",
+      "title": "第 1 階段・陣列上的基本功",
+      "summary": "這一階段只用到陣列、迴圈與少量變數，卻是後面幾乎所有技巧的底子：學會「維護一個區間」與「縮小範圍」。",
+      "nodes": [
+        {
+          "id": "sliding-window",
+          "title": "滑動視窗",
+          "topic": "sliding-window",
+          "why": "第一個要學的技巧：用兩個指標維護一個連續區間，把 O(n²) 降到 O(n)。"
+        },
+        {
+          "id": "two-pointers",
+          "title": "雙指標",
+          "after": [
+            "sliding-window"
+          ],
+          "why": "和滑動視窗共用「兩個指標各走各的」的想法，差別在指標是相向或同向移動；有序陣列上的成對、去重、原地修改都靠它。",
+          "topic": "two-pointers"
+        },
+        {
+          "id": "prefix-sum",
+          "title": "前綴和與差分",
+          "topic": "prefix-sum",
+          "after": [
+            "sliding-window"
+          ],
+          "why": "先花 O(n) 預處理，之後每次查區間和（或做區間修改）都是 O(1)；有負數時滑動視窗失效，要靠前綴和 + 雜湊表。"
+        },
+        {
+          "id": "bit-math",
+          "title": "位元運算與數論",
+          "topic": "bit-math",
+          "after": [
+            "prefix-sum"
+          ],
+          "why": "用數字本身的性質取代迴圈：n & (n − 1) 清掉一個 1、異或讓成對的數抵消、輾轉相除、質數篩；前綴異或和前綴和是同一個想法，所以放在前綴和之後。"
+        },
+        {
+          "id": "string-basics",
+          "title": "字串基礎",
+          "topic": "string-basics",
+          "after": [
+            "two-pointers"
+          ],
+          "why": "字串題的共同麻煩是「重複比對」：KMP 失配不從頭比、回文從中心往外長、子字串放進集合、前綴樹共用開頭；會用到雙指標與雜湊表的想法。"
+        }
+      ]
+    },
+    {
+      "id": "stage-search",
+      "title": "第 2 階段・用判斷縮小範圍",
+      "summary": "從「一個一個找」進化到「每次排除一半」：學會把問題改寫成先假後真的判斷。",
+      "nodes": [
+        {
+          "id": "binary-search",
+          "title": "二分搜尋",
+          "topic": "binary-search",
+          "after": [
+            "sliding-window"
+          ],
+          "why": "和滑動視窗一樣在維護一個範圍，只是這次範圍是「答案可能在的地方」；學完滑動視窗再學會更好上手。"
+        }
+      ]
+    },
+    {
+      "id": "stage-structure",
+      "title": "第 3 階段・用資料結構換時間",
+      "summary": "當陣列上的雙指標不夠用，就要靠資料結構記住過去的資訊。",
+      "nodes": [
+        {
+          "id": "linked-tree",
+          "title": "鏈結串列與二元樹",
+          "topic": "linked-tree",
+          "after": [
+            "two-pointers"
+          ],
+          "why": "節點用指標連起來的結構：鏈結串列練「先存 nxt 再改箭頭」，樹練「把問題交給左右子樹」與「一層一層走」；樹的 DFS、BFS 也是圖遍歷的基礎。"
+        },
+        {
+          "id": "monotonic-stack",
+          "title": "單調堆疊",
+          "after": [
+            "two-pointers"
+          ],
+          "why": "用一個堆疊（或雙端佇列）記住「還有機會成為答案」的元素：下一個更大、矩形面積、字典序最小、滑動視窗最值。",
+          "topic": "monotonic-stack"
+        },
+        {
+          "id": "heap",
+          "title": "堆",
+          "after": [
+            "binary-search"
+          ],
+          "why": "需要反覆取最大／最小值時登場（例如 Top K、合併有序序列、排程）。",
+          "topic": "heap"
+        },
+        {
+          "id": "union-find",
+          "title": "並查集",
+          "after": [
+            "heap"
+          ],
+          "why": "把元素分成「不重疊的組」，只做兩件事：查是否同一組、合併兩組；專門處理連通性、分組與環。",
+          "topic": "union-find"
+        }
+      ]
+    },
+    {
+      "id": "stage-graph",
+      "title": "第 4 階段・圖與搜尋",
+      "summary": "把格子、關係、狀態都當成圖，用 DFS、BFS 與最短路徑去走。",
+      "nodes": [
+        {
+          "id": "graph-search",
+          "title": "網格與圖遍歷",
+          "after": [
+            "union-find",
+            "linked-tree"
+          ],
+          "why": "DFS 與 BFS 是回溯、最短路徑與動態規劃的共同基礎。",
+          "topic": "graph-search"
+        },
+        {
+          "id": "shortest-path",
+          "title": "最短路徑",
+          "after": [
+            "graph-search"
+          ],
+          "why": "邊有權重時，BFS 不夠用，要換成 Dijkstra 等演算法。",
+          "topic": "shortest-path"
+        }
+      ]
+    },
+    {
+      "id": "stage-advanced",
+      "title": "第 5 階段・進階策略",
+      "summary": "前面學的是「怎麼找」，這一階段學的是「怎麼拆問題」。",
+      "nodes": [
+        {
+          "id": "greedy",
+          "title": "貪心",
+          "after": [
+            "binary-search"
+          ],
+          "why": "二分答案的判斷函式常常就是貪心，先學會貪心再回頭看，會更有感覺。",
+          "topic": "greedy"
+        },
+        {
+          "id": "backtracking",
+          "title": "回溯",
+          "after": [
+            "graph-search"
+          ],
+          "why": "用 DFS 枚舉所有可能，並在途中剪枝。",
+          "topic": "backtracking"
+        },
+        {
+          "id": "dp",
+          "title": "動態規劃",
+          "after": [
+            "backtracking",
+            "greedy"
+          ],
+          "why": "把「重複出現的子問題」存起來，每個只算一次。先學會一維線性 DP，再學背包與兩個序列的 DP。",
+          "topic": "dp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+ "id": "prefix-hash",
+ "problem": "LC 560 · 和為 K 的子陣列",
+ "statement": "陣列 [1, 1, 1, 2]，數有幾個連續子陣列的和等於 k = 2。",
+ "cells": [
+  1,
+  1,
+  1,
+  2
+ ],
+ "legend": "粗框是目前結尾的位置，藍色是已經處理過的數。下方的 count 是「前綴和 → 出現次數」的雜湊表。",
+ "phases": {
+  "loop": {
+   "label": "往右一格",
+   "tone": "gray"
+  },
+  "prefix": {
+   "label": "更新前綴和",
+   "tone": "orange"
+  },
+  "query": {
+   "label": "查雜湊表",
+   "tone": "green"
+  },
+  "store": {
+   "label": "記進雜湊表",
+   "tone": "blue"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "看 nums[0] = 1。",
+   "state": "s = 0",
+   "answer": "個數 = 0",
+   "aux": "count = {0: 1}"
+  },
+  {
+   "phase": "prefix",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "前綴和 s = 0 + 1 = 1。",
+   "state": "s = 1",
+   "answer": "個數 = 0",
+   "aux": "count = {0: 1}"
+  },
+  {
+   "phase": "query",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "要讓子陣列和 = 2，前面要有前綴和 = s − k = 1 − 2 = -1；雜湊表裡有 0 個，所以多了 0 個子陣列。",
+   "state": "s = 1",
+   "answer": "個數 = 0",
+   "aux": "count = {0: 1}"
+  },
+  {
+   "phase": "store",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "把前綴和 1 記進去（現在出現 1 次），留給後面的人查。",
+   "state": "s = 1",
+   "answer": "個數 = 0",
+   "aux": "count = {0: 1, 1: 1}"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "0": "a"
+   },
+   "note": "看 nums[1] = 1。",
+   "state": "s = 1",
+   "answer": "個數 = 0",
+   "aux": "count = {0: 1, 1: 1}"
+  },
+  {
+   "phase": "prefix",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "0": "a"
+   },
+   "note": "前綴和 s = 1 + 1 = 2。",
+   "state": "s = 2",
+   "answer": "個數 = 0",
+   "aux": "count = {0: 1, 1: 1}"
+  },
+  {
+   "phase": "query",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "0": "a"
+   },
+   "note": "要讓子陣列和 = 2，前面要有前綴和 = s − k = 2 − 2 = 0；雜湊表裡有 1 個，所以多了 1 個子陣列。",
+   "state": "s = 2",
+   "answer": "個數 = 1",
+   "aux": "count = {0: 1, 1: 1}"
+  },
+  {
+   "phase": "store",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "0": "a"
+   },
+   "note": "把前綴和 2 記進去（現在出現 1 次），留給後面的人查。",
+   "state": "s = 2",
+   "answer": "個數 = 1",
+   "aux": "count = {0: 1, 1: 1, 2: 1}"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "hot",
+    "0": "a",
+    "1": "a"
+   },
+   "note": "看 nums[2] = 1。",
+   "state": "s = 2",
+   "answer": "個數 = 1",
+   "aux": "count = {0: 1, 1: 1, 2: 1}"
+  },
+  {
+   "phase": "prefix",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "hot",
+    "0": "a",
+    "1": "a"
+   },
+   "note": "前綴和 s = 2 + 1 = 3。",
+   "state": "s = 3",
+   "answer": "個數 = 1",
+   "aux": "count = {0: 1, 1: 1, 2: 1}"
+  },
+  {
+   "phase": "query",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "hot",
+    "0": "a",
+    "1": "a"
+   },
+   "note": "要讓子陣列和 = 2，前面要有前綴和 = s − k = 3 − 2 = 1；雜湊表裡有 1 個，所以多了 1 個子陣列。",
+   "state": "s = 3",
+   "answer": "個數 = 2",
+   "aux": "count = {0: 1, 1: 1, 2: 1}"
+  },
+  {
+   "phase": "store",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "hot",
+    "0": "a",
+    "1": "a"
+   },
+   "note": "把前綴和 3 記進去（現在出現 1 次），留給後面的人查。",
+   "state": "s = 3",
+   "answer": "個數 = 2",
+   "aux": "count = {0: 1, 1: 1, 2: 1, 3: 1}"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "3": "hot",
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "看 nums[3] = 2。",
+   "state": "s = 3",
+   "answer": "個數 = 2",
+   "aux": "count = {0: 1, 1: 1, 2: 1, 3: 1}"
+  },
+  {
+   "phase": "prefix",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "3": "hot",
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "前綴和 s = 3 + 2 = 5。",
+   "state": "s = 5",
+   "answer": "個數 = 2",
+   "aux": "count = {0: 1, 1: 1, 2: 1, 3: 1}"
+  },
+  {
+   "phase": "query",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "3": "hot",
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "要讓子陣列和 = 2，前面要有前綴和 = s − k = 5 − 2 = 3；雜湊表裡有 1 個，所以多了 1 個子陣列。",
+   "state": "s = 5",
+   "answer": "個數 = 3",
+   "aux": "count = {0: 1, 1: 1, 2: 1, 3: 1}"
+  },
+  {
+   "phase": "store",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "3": "hot",
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "把前綴和 5 記進去（現在出現 1 次），留給後面的人查。",
+   "state": "s = 5",
+   "answer": "個數 = 3",
+   "aux": "count = {0: 1, 1: 1, 2: 1, 3: 1, 5: 1}"
+  },
+  {
+   "phase": "done",
+   "marks": [],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a",
+    "3": "a"
+   },
+   "note": "回傳 3。",
+   "state": "結束",
+   "answer": "個數 = 3",
+   "aux": "count = {0: 1, 1: 1, 2: 1, 3: 1, 5: 1}"
+  }
+ ],
+ "result": 3
+}

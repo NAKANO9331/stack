@@ -1,0 +1,538 @@
+{
+ "id": "uf-count",
+ "problem": "LC 547 · 省份數量（連通塊個數）",
+ "statement": "6 個點（編號 0 到 5），邊 [(0, 1), (1, 2), (3, 4), (2, 0)]，有幾個連通塊？",
+ "cells": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "legend": "下面一列是每個點的 parent（指向自己的就是根）。粗框是正在處理的邊兩端，藍色是已經被合併過的點。",
+ "phases": {
+  "loop": {
+   "label": "看下一條邊",
+   "tone": "gray"
+  },
+  "find": {
+   "label": "各自找根",
+   "tone": "orange"
+  },
+  "check": {
+   "label": "比較兩個根",
+   "tone": "blue"
+  },
+  "union": {
+   "label": "合併",
+   "tone": "green"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "hot"
+   },
+   "note": "看邊 (0, 1)。目前 6 組。",
+   "state": "count = 6",
+   "answer": "進行中",
+   "row2": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "find",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "hot"
+   },
+   "note": "0 的根是 0，1 的根是 1。",
+   "state": "count = 6",
+   "answer": "進行中",
+   "row2": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "hot"
+   },
+   "note": "根不同（0 ≠ 1）：原本不在同一組。",
+   "state": "count = 6",
+   "answer": "進行中",
+   "row2": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "union",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "hot"
+   },
+   "note": "parent[0] = 1，合併成一組。剩 5 組。",
+   "state": "count = 5",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 2,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot",
+    "2": "hot"
+   },
+   "note": "看邊 (1, 2)。目前 5 組。",
+   "state": "count = 5",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "find",
+   "marks": [
+    {
+     "at": 1,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 2,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot",
+    "2": "hot"
+   },
+   "note": "1 的根是 1，2 的根是 2。",
+   "state": "count = 5",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 1,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 2,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot",
+    "2": "hot"
+   },
+   "note": "根不同（1 ≠ 2）：原本不在同一組。",
+   "state": "count = 5",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "union",
+   "marks": [
+    {
+     "at": 1,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 2,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot",
+    "2": "hot"
+   },
+   "note": "parent[1] = 2，合併成一組。剩 4 組。",
+   "state": "count = 4",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "2",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 4,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a",
+    "3": "hot",
+    "4": "hot"
+   },
+   "note": "看邊 (3, 4)。目前 4 組。",
+   "state": "count = 4",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "2",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "find",
+   "marks": [
+    {
+     "at": 3,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 4,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a",
+    "3": "hot",
+    "4": "hot"
+   },
+   "note": "3 的根是 3，4 的根是 4。",
+   "state": "count = 4",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "2",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 3,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 4,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a",
+    "3": "hot",
+    "4": "hot"
+   },
+   "note": "根不同（3 ≠ 4）：原本不在同一組。",
+   "state": "count = 4",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "2",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "union",
+   "marks": [
+    {
+     "at": 3,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 4,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a",
+    "3": "hot",
+    "4": "hot"
+   },
+   "note": "parent[3] = 4，合併成一組。剩 3 組。",
+   "state": "count = 3",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "2",
+    "2",
+    "4",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 0,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "a",
+    "2": "hot",
+    "3": "a",
+    "4": "a"
+   },
+   "note": "看邊 (2, 0)。目前 3 組。",
+   "state": "count = 3",
+   "answer": "進行中",
+   "row2": [
+    "1",
+    "2",
+    "2",
+    "4",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "find",
+   "marks": [
+    {
+     "at": 2,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 0,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "a",
+    "2": "hot",
+    "3": "a",
+    "4": "a"
+   },
+   "note": "2 的根是 2，0 的根是 2。",
+   "state": "count = 3",
+   "answer": "進行中",
+   "row2": [
+    "2",
+    "2",
+    "2",
+    "4",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 0,
+     "label": "b",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "a",
+    "2": "hot",
+    "3": "a",
+    "4": "a"
+   },
+   "note": "根相同（都是 2）：早就連通了，什麼也不用做。",
+   "state": "count = 3",
+   "answer": "進行中",
+   "row2": [
+    "2",
+    "2",
+    "2",
+    "4",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "phase": "done",
+   "marks": [],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "b",
+    "4": "b",
+    "5": "b"
+   },
+   "note": "所有邊都看完，共 3 個連通塊。",
+   "state": "結束",
+   "answer": "答案 = 3",
+   "row2": [
+    "2",
+    "2",
+    "2",
+    "4",
+    "4",
+    "5"
+   ]
+  }
+ ],
+ "row2Label": "parent[x]",
+ "result": 3
+}

@@ -1,0 +1,456 @@
+{
+  "topic": {
+    "id": "two-pointers",
+    "title": "雙指標",
+    "summary": "兩個指標各負責一件事：相向的從兩端夾逼，同向的一個負責「看」、一個負責「寫」。把「哪個指標該動」想清楚，題目就解開了。",
+    "viz": "trace",
+    "deltaColumns": [
+      {
+        "key": "pre",
+        "label": "前提與準備"
+      },
+      {
+        "key": "cond",
+        "label": "判斷什麼"
+      },
+      {
+        "key": "move",
+        "label": "指標怎麼動"
+      },
+      {
+        "key": "ret",
+        "label": "結果怎麼取"
+      }
+    ],
+    "compareColumns": [
+      {
+        "key": "start",
+        "label": "指標從哪裡出發"
+      },
+      {
+        "key": "move",
+        "label": "怎麼移動"
+      },
+      {
+        "key": "ret",
+        "label": "結果怎麼取"
+      }
+    ],
+    "compare": [
+      {
+        "pattern": "opposite-sum",
+        "cells": {
+          "start": "left = 0、right = n − 1（先排序）",
+          "move": "和太小 left += 1，和太大 right −= 1",
+          "ret": "找到就回傳；兩端碰頭就是沒有"
+        }
+      },
+      {
+        "pattern": "opposite-shrink",
+        "cells": {
+          "start": "left = 0、right = n − 1",
+          "move": "移動較矮（或不合格）的一端",
+          "ret": "每一步都更新答案，碰頭才結束"
+        }
+      },
+      {
+        "pattern": "same-direction",
+        "cells": {
+          "start": "slow = 0；fast 從 0 往前走",
+          "move": "fast 每一步都走；slow 只在保留時才走",
+          "ret": "slow 就是新長度（或下一個寫入位置）"
+        }
+      }
+    ],
+    "copy": {
+      "code": "三個技巧的骨架不同，但每個都有一個「哪個指標該動」的判斷。模板把這個判斷標出來，每一題只是換掉判斷的內容。",
+      "delta": "同一個模板，不同的題目。差別只在下面這幾欄。",
+      "compare": "三種寫法差在：指標從哪裡出發、怎麼移動、結果怎麼取。",
+      "vizHint": "一步一步走，粗框是指標正在看的位置，右邊亮起來的程式碼就是這一步正在做的事。"
+    }
+  },
+  "patterns": [
+    {
+      "id": "opposite-sum",
+      "title": "相向雙指標・有序夾逼找和",
+      "order": 1,
+      "viz": "opposite-sum",
+      "oneLiner": "排序之後，兩端的和太小就把左端換大一點，太大就把右端換小一點：每走一步都能排除一個數，不必檢查所有配對。",
+      "signals": [
+        "在有序（或可以先排序）的陣列裡，找「兩個數」、「三個數」的和",
+        "要找所有不重複的組合，或統計「和小於／大於某個值」的對數",
+        "順序不影響答案，所以可以先排序"
+      ],
+      "brute": {
+        "idea": "枚舉所有 (i, j) 配對，逐一算和。",
+        "waste": "陣列有序：如果 nums[i] + nums[j] 太小，那 nums[i] 和 j 左邊所有的數配起來都更小，根本不用試；太大也一樣。每做一次比較，其實能一次排除一整排配對。",
+        "cost": "O(n²)"
+      },
+      "optimized": {
+        "idea": "左右兩端各放一個指標：和太小，左端是目前最小的、已經沒用了，丟掉它（left += 1）；和太大，右端已經沒用了，丟掉它（right −= 1）。",
+        "cost": "O(n)（含排序是 O(n log n)）"
+      },
+      "state": "left、right 兩個下標：它們之外的數，都已經被證明不可能出現在答案裡。",
+      "invariant": "如果答案存在，一定落在 [left, right] 之內；每一步 left 或 right 至少移動一格，所以最多走 n 步。",
+      "requires": "陣列要有序，而且「和」隨指標的移動是單調的（左端右移變大、右端左移變小）。找 K 個數時，外層先枚舉 K − 2 個，最內層用這個技巧。",
+      "article": {
+        "label": "雙向雙指標（完整文章）",
+        "href": "/articles/03/03_opposite_two_pointers"
+      },
+      "pitfalls": [
+        {
+          "wrong": "沒有排序就直接用雙指標",
+          "right": "先排序（排序會打亂原本的下標）",
+          "why": "雙指標靠「和的大小能指出該往哪邊走」，沒有排序這個推論就不成立。題目若要回傳原始下標，要先把下標一起存起來。"
+        },
+        {
+          "wrong": "找到答案後，沒有跳過重複的數",
+          "right": "找到之後 left、right 都要跳過相同的值；外層固定的那個數也要跳過重複",
+          "why": "否則同一組答案會被收集很多次（LC 15）。"
+        },
+        {
+          "wrong": "一律寫 left <= right",
+          "right": "找兩個「不同位置」的數要用 left < right",
+          "why": "兩個指標指到同一格，等於同一個數被用了兩次。（LC 633 例外：a 與 b 可以相等。）"
+        }
+      ],
+      "problems": [
+        {
+          "number": 167,
+          "role": "example",
+          "delta": {
+            "pre": "已排序（題目保證）",
+            "cond": "nums[left] + nums[right] 與 target 比",
+            "move": "和太小 left += 1；和太大 right −= 1",
+            "ret": "相等就回傳 [left + 1, right + 1]",
+            "why": "最基本的夾逼；注意題目的下標從 1 開始。"
+          }
+        },
+        {
+          "number": 15,
+          "role": "example",
+          "delta": {
+            "pre": "先排序；外層固定 nums[i]，並跳過重複的 i",
+            "cond": "nums[i] + nums[left] + nums[right] 與 0 比",
+            "move": "和太小 left += 1；和太大 right −= 1；找到後兩端同時往內並跳過重複值",
+            "ret": "收集所有不重複的三元組",
+            "why": "三個數 = 固定一個，剩下的兩個就是 LC 167；去重是重點。"
+          }
+        },
+        {
+          "number": 633,
+          "role": "example",
+          "delta": {
+            "pre": "不用排序：候選數 0..√c 天生遞增",
+            "cond": "left² + right² 與 c 比",
+            "move": "平方和太小 left += 1；太大 right −= 1",
+            "ret": "相等回傳 True；兩端交錯（left > right）回傳 False",
+            "why": "候選的數不在陣列裡，而是 0 到 √c 的整數；因為 a 與 b 可以相等，迴圈條件是 left <= right。"
+          }
+        },
+        {
+          "number": 1679,
+          "role": "practice",
+          "note": "排序後夾逼：和等於 k 就配成一對、兩端同時往內；太小動左，太大動右。"
+        },
+        {
+          "number": 2824,
+          "role": "practice",
+          "note": "排序後夾逼：nums[left] + nums[right] < target 時，left 與 (left, right] 之間每個數配起來都滿足，一次加 right − left 對。"
+        },
+        {
+          "number": 16,
+          "role": "practice",
+          "note": "排序後固定一個數，剩下兩個用夾逼；每一步都記錄「與 target 差距最小」的和。"
+        },
+        {
+          "number": 611,
+          "role": "practice",
+          "note": "排序後固定最長邊 nums[k]，在它左邊夾逼：nums[left] + nums[right] > nums[k] 時，left 到 right − 1 都滿足，一次加 right − left 個。"
+        },
+        {
+          "number": 881,
+          "role": "practice",
+          "note": "排序後，最重的人一定要上船：看最輕的人能不能一起坐，能就兩人一起走，不能就最重的單獨走。"
+        },
+        {
+          "number": 1498,
+          "role": "practice",
+          "note": "排序後夾逼：最小值 nums[left] 與最大值 nums[right] 的和 ≤ target 時，left 固定、中間的元素任選，共 2^(right − left) 個子序列；先預算好 2 的冪並取模。"
+        },
+        {
+          "number": 18,
+          "role": "challenge",
+          "note": "在三數之和外面再套一層：枚舉前兩個數（都要跳過重複），剩下兩個用夾逼；可以加上「最小的和太大／最大的和太小就提早結束」的剪枝。"
+        },
+        {
+          "number": 923,
+          "role": "challenge",
+          "note": "三數之和的「個數」版：相同的值要用組合數一次算完，夾逼遇到相同值時要分「兩端相同」與「兩端不同」兩種情況計算。"
+        }
+      ],
+      "markers": [
+        "loop",
+        "calc",
+        "found",
+        "left",
+        "right",
+        "done"
+      ]
+    },
+    {
+      "id": "opposite-shrink",
+      "title": "相向雙指標・兩端收縮",
+      "order": 2,
+      "viz": "opposite-shrink",
+      "oneLiner": "兩端往中間收，每次只移動「瓶頸」那一端：因為被留下的那一端，與更窄的任何組合配對，都不可能比現在更好。",
+      "signals": [
+        "陣列兩端各有一個限制：較矮的柱子、第一個與最後一個字元…",
+        "答案由「兩端中比較差的那一個」決定（木桶原理）",
+        "要判斷對稱性：回文、前後對稱的結構"
+      ],
+      "brute": {
+        "idea": "枚舉所有 (i, j) 兩端的組合，逐一算答案。",
+        "waste": "從最寬的一對 (0, n − 1) 開始，要讓面積更大，只能換掉較矮的那一根；換掉較高的那一根，寬度變小、高度又不會更高，面積一定更小，卻仍然被枚舉了。",
+        "cost": "O(n²)"
+      },
+      "optimized": {
+        "idea": "從最寬的一對開始，每次移動較矮的那一端：被丟掉的那一端，與任何更窄的組合配對都不可能更好，所以可以安全排除。",
+        "cost": "O(n)"
+      },
+      "state": "left、right 兩端的位置，以及目前為止的最佳答案（或兩端各自的歷史最高，如接雨水的 left_max、right_max）。",
+      "invariant": "被丟掉的位置，都已經證明不可能參與更好的答案。",
+      "requires": "要能證明「移動瓶頸那一端」不會錯過最優解；如果兩端互相獨立、沒有瓶頸性質，就不能這樣收縮。",
+      "article": {
+        "label": "雙向雙指標（完整文章）",
+        "href": "/articles/03/03_opposite_two_pointers"
+      },
+      "pitfalls": [
+        {
+          "wrong": "移動較高的那一端",
+          "right": "移動較矮（瓶頸）的那一端",
+          "why": "較高的那端留著，才有機會配到更高的另一端；移動它只會讓寬度變小，高度沒有變好。"
+        },
+        {
+          "wrong": "兩端一樣高時擔心會漏掉答案",
+          "right": "一樣高時，移動任何一端都可以",
+          "why": "面積受限於這個高度，換掉任何一端都只會更窄，不會錯過最優解。"
+        },
+        {
+          "wrong": "回文題直接比較兩端，沒有跳過標點與空白",
+          "right": "先把指標移到字母或數字，再比較",
+          "why": "（LC 125）遇到不相關的字元就要先移動指標，否則會誤判。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 11,
+          "role": "example",
+          "delta": {
+            "pre": "不需要排序",
+            "cond": "比較 height[left] 與 height[right]",
+            "move": "移動較矮的那一端",
+            "ret": "每一步都更新 max(面積)",
+            "why": "面積 = 較矮的高度 × 寬度，所以瓶頸是較矮的那根。"
+          }
+        },
+        {
+          "number": 42,
+          "role": "example",
+          "delta": {
+            "pre": "不需要排序；兩端各維護「目前為止的最高牆」",
+            "cond": "比較 height[left] 與 height[right]；較矮那端的水位由它自己這側的最高牆決定",
+            "move": "移動較矮的那一端，並累加 最高牆 − 當前高度",
+            "ret": "累加的水量",
+            "why": "較矮那端的水位只取決於它這一側的最高牆（另一側一定更高），所以不用知道另一側的細節。"
+          }
+        },
+        {
+          "number": 125,
+          "role": "example",
+          "delta": {
+            "pre": "要先決定怎麼判斷字母與數字，並忽略大小寫",
+            "cond": "s[left] 與 s[right] 是否相同",
+            "move": "不是字母或數字就各自跳過；相同就兩端同時往內",
+            "ret": "遇到不同回傳 False；碰頭都沒有不同回傳 True",
+            "why": "「瓶頸」換成「不合格的字元」：不合格的那一端先動。"
+          }
+        },
+        {
+          "number": 344,
+          "role": "practice",
+          "note": "兩端互換後同時往內，碰頭就停；原地、不需要額外空間。"
+        },
+        {
+          "number": 977,
+          "role": "practice",
+          "note": "平方後最大的一定在兩端：比較兩端的絕對值，較大的放進結果的最後面，再往內收。"
+        },
+        {
+          "number": 2105,
+          "role": "practice",
+          "note": "Alice 從左、Bob 從右各自澆水，水不夠就補滿；兩人走到同一株時，由目前水量較多的人澆，不夠才補水。"
+        },
+        {
+          "number": 1750,
+          "role": "practice",
+          "note": "兩端字元相同時，把兩端「連續相同的字元」全部吃掉，直到兩端不同或碰頭。"
+        },
+        {
+          "number": 1574,
+          "role": "challenge",
+          "note": "先找最長的有序前綴與最長的有序後綴，再用雙指標合併：後綴指標只會往前進，前綴指標每次往後試，求最短需要刪掉的長度。"
+        }
+      ],
+      "markers": [
+        "loop",
+        "calc",
+        "update",
+        "left",
+        "right",
+        "done"
+      ]
+    },
+    {
+      "id": "same-direction",
+      "title": "同向雙指標・原地改寫與快慢指標",
+      "order": 3,
+      "viz": "same-direction",
+      "oneLiner": "一個指標（fast）負責往前「看」每個元素，另一個（slow）標示「下一個該寫入的位置」：符合條件的寫到 slow，不符合的直接跳過。",
+      "signals": [
+        "要原地刪除、去重、搬移元素，而且只能用 O(1) 額外空間",
+        "題目要求回傳「新的長度」，前面那一段就是結果",
+        "兩個序列要同步往前比對（子序列、合併），或鏈結串列要找中點、判斷環"
+      ],
+      "brute": {
+        "idea": "另外開一個陣列，把符合條件的元素複製過去，再複製回來。",
+        "waste": "結果永遠不會比原陣列長，而且 slow 一定 ≤ fast：寫入的位置永遠在讀取位置的後面或同一格，不會蓋掉還沒看過的資料。多開的陣列其實是不必要的。",
+        "cost": "O(n) 時間、O(n) 額外空間"
+      },
+      "optimized": {
+        "idea": "fast 一格一格往前讀；符合條件才把 nums[fast] 寫到 nums[slow]，並讓 slow 前進。結果就是 nums[0..slow)。",
+        "cost": "O(n) 時間、O(1) 額外空間"
+      },
+      "state": "slow：結果的長度（也是下一個寫入位置）；fast：目前正在看的元素。",
+      "invariant": "nums[0..slow) 永遠是「到 fast 之前，已經處理完的結果」。",
+      "requires": "要能只靠「目前這個元素，與已保留的最後一個（或倒數第二個）」判斷去留；如果判斷需要看整個結果，就不能用單純的 slow 指標。",
+      "article": {
+        "label": "同向雙指標（完整文章）",
+        "href": "/articles/03/04_same_direction_two_pointers"
+      },
+      "pitfalls": [
+        {
+          "wrong": "拿 nums[fast] 和 nums[fast − 1] 比",
+          "right": "拿 nums[fast] 和已保留的 nums[slow − 1] 比",
+          "why": "原陣列的 fast − 1 位置可能已經被覆蓋，只有 slow 之前才是已確認的結果。"
+        },
+        {
+          "wrong": "忘了處理最前面的幾個元素",
+          "right": "前面幾個元素直接保留（slow == 0，或 slow < 2）",
+          "why": "slow − 1 或 slow − 2 會變成負數下標；在 Python 裡甚至不會報錯，卻比到錯的元素。"
+        },
+        {
+          "wrong": "回傳 nums",
+          "right": "回傳 slow，只有 nums[0..slow) 是有效的",
+          "why": "題目通常要求回傳新長度，後面的內容是什麼都可以。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 26,
+          "role": "example",
+          "delta": {
+            "pre": "已排序，重複的數一定相鄰",
+            "cond": "nums[fast] != nums[slow − 1]",
+            "move": "fast 每步都走；保留時才 slow += 1",
+            "ret": "slow 就是新長度",
+            "why": "有序陣列的重複值相鄰，只要和「已保留的最後一個」比。"
+          }
+        },
+        {
+          "number": 27,
+          "role": "example",
+          "delta": {
+            "pre": "不需要排序",
+            "cond": "nums[fast] != val",
+            "move": "fast 每步都走；保留時才 slow += 1",
+            "ret": "slow 就是新長度",
+            "why": "判斷最簡單：只看這個數是不是要刪的那個。"
+          }
+        },
+        {
+          "number": 80,
+          "role": "example",
+          "delta": {
+            "pre": "已排序",
+            "cond": "nums[fast] != nums[slow − 2]",
+            "move": "fast 每步都走；保留時才 slow += 1",
+            "ret": "slow 就是新長度",
+            "why": "「最多保留兩個」就是和已保留的「倒數第二個」比：一樣就代表已經有兩個了。"
+          }
+        },
+        {
+          "number": 283,
+          "role": "practice",
+          "note": "保留所有非 0 的數（寫到 slow），最後把 slow 之後補 0；也可以直接交換 nums[slow] 與 nums[fast]。"
+        },
+        {
+          "number": 75,
+          "role": "practice",
+          "note": "三個指標：p0 是 0 的右邊界、p2 是 2 的左邊界，i 往前掃；換到 2 時 i 不能前進，因為換回來的數還沒看過。"
+        },
+        {
+          "number": 88,
+          "role": "practice",
+          "note": "從後往前合併：兩個序列各一個指標，每次把較大的放到 nums1 的尾端，就不會蓋掉還沒用到的元素。"
+        },
+        {
+          "number": 392,
+          "role": "practice",
+          "note": "一個指標掃 t，另一個指向 s：t 的字元等於 s 目前要找的字元時，s 的指標才前進。"
+        },
+        {
+          "number": 844,
+          "role": "practice",
+          "note": "從後往前比較兩個字串，用「退格計數」跳過被刪掉的字元，只需要 O(1) 額外空間。"
+        },
+        {
+          "number": 876,
+          "role": "practice",
+          "note": "快指標一次走兩步、慢指標一次走一步，快指標走到尾時，慢指標剛好在中間。"
+        },
+        {
+          "number": 141,
+          "role": "practice",
+          "note": "快指標一次兩步、慢指標一次一步：如果有環，快指標遲早會追上慢指標。"
+        },
+        {
+          "number": 19,
+          "role": "practice",
+          "note": "加一個 dummy 節點，讓快指標先走 n + 1 步，再讓兩個指標一起走到快指標為空；這時慢指標剛好是要刪除節點的前一個。"
+        },
+        {
+          "number": 142,
+          "role": "challenge",
+          "note": "相遇之後，一個指標回到頭，兩個指標都改成一次一步，再次相遇的位置就是入環點。"
+        },
+        {
+          "number": 234,
+          "role": "challenge",
+          "note": "用快慢指標找中點，反轉後半段，再與前半段逐一比較。"
+        },
+        {
+          "number": 826,
+          "role": "challenge",
+          "note": "工作按難度排序、工人按能力排序，用一個指標維護「這個工人能做的所有工作裡，最高的收益」。"
+        }
+      ],
+      "markers": [
+        "loop",
+        "check",
+        "write",
+        "done"
+      ]
+    }
+  ]
+}

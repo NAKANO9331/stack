@@ -1,0 +1,354 @@
+{
+  "stages": [
+    {
+      "id": "stage-array",
+      "title": "第 1 階段・陣列上的基本功",
+      "nodes": [
+        {
+          "id": "sliding-window",
+          "title": "滑動視窗",
+          "topic": "sliding-window",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "fixed-window",
+              "title": "定長視窗"
+            },
+            {
+              "id": "longest-window",
+              "title": "不定長視窗・求最長"
+            },
+            {
+              "id": "shortest-window",
+              "title": "不定長視窗・求最短"
+            },
+            {
+              "id": "count-window",
+              "title": "不定長視窗・數子陣列個數"
+            }
+          ]
+        },
+        {
+          "id": "two-pointers",
+          "title": "雙指標",
+          "topic": "two-pointers",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "opposite-sum",
+              "title": "相向雙指標・有序夾逼找和"
+            },
+            {
+              "id": "opposite-shrink",
+              "title": "相向雙指標・兩端收縮"
+            },
+            {
+              "id": "same-direction",
+              "title": "同向雙指標・原地改寫與快慢指標"
+            }
+          ]
+        },
+        {
+          "id": "prefix-sum",
+          "title": "前綴和與差分",
+          "topic": "prefix-sum",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "prefix-range",
+              "title": "前綴和・快速查區間和"
+            },
+            {
+              "id": "prefix-hash",
+              "title": "前綴和 + 雜湊表"
+            },
+            {
+              "id": "difference-array",
+              "title": "差分陣列・快速做區間修改"
+            }
+          ]
+        },
+        {
+          "id": "bit-math",
+          "title": "位元運算與數論",
+          "topic": "bit-math",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "bit-basic",
+              "title": "位元運算・基本操作"
+            },
+            {
+              "id": "bit-xor",
+              "title": "位元運算・異或"
+            },
+            {
+              "id": "math-gcd",
+              "title": "數論・最大公因數"
+            },
+            {
+              "id": "math-sieve",
+              "title": "數論・質數篩"
+            }
+          ]
+        },
+        {
+          "id": "string-basics",
+          "title": "字串基礎",
+          "topic": "string-basics",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "str-kmp",
+              "title": "字串匹配・KMP"
+            },
+            {
+              "id": "str-palindrome",
+              "title": "回文・中心擴展"
+            },
+            {
+              "id": "str-hash",
+              "title": "子字串・集合與雜湊"
+            },
+            {
+              "id": "str-trie",
+              "title": "前綴樹（Trie）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-search",
+      "title": "第 2 階段・用判斷縮小範圍",
+      "nodes": [
+        {
+          "id": "binary-search",
+          "title": "二分搜尋",
+          "topic": "binary-search",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "lower-bound",
+              "title": "二分・找第一個 ≥ 的位置"
+            },
+            {
+              "id": "monotone-judgment",
+              "title": "二分・陣列沒排序也能二分"
+            },
+            {
+              "id": "answer-min",
+              "title": "二分答案・最小化"
+            },
+            {
+              "id": "answer-max",
+              "title": "二分答案・最大化"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-structure",
+      "title": "第 3 階段・用資料結構換時間",
+      "nodes": [
+        {
+          "id": "linked-tree",
+          "title": "鏈結串列與二元樹",
+          "topic": "linked-tree",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "list-pointer",
+              "title": "鏈結串列・指標與虛擬頭節點"
+            },
+            {
+              "id": "tree-dfs",
+              "title": "二元樹・遞迴（DFS）"
+            },
+            {
+              "id": "tree-bfs",
+              "title": "二元樹・層序（BFS）"
+            }
+          ]
+        },
+        {
+          "id": "monotonic-stack",
+          "title": "單調堆疊",
+          "topic": "monotonic-stack",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "next-greater",
+              "title": "單調堆疊・下一個更大元素"
+            },
+            {
+              "id": "rectangle",
+              "title": "單調堆疊・每個元素當最小值"
+            },
+            {
+              "id": "lexicographic",
+              "title": "單調堆疊・刪除字元求最小字典序"
+            },
+            {
+              "id": "monotone-queue",
+              "title": "單調佇列・滑動視窗最值"
+            }
+          ]
+        },
+        {
+          "id": "heap",
+          "title": "堆",
+          "topic": "heap",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "top-k",
+              "title": "堆・前 K 大與第 K 大"
+            },
+            {
+              "id": "greedy-heap",
+              "title": "堆・反覆取極值的貪心"
+            },
+            {
+              "id": "sweep-heap",
+              "title": "堆・掃描時間線"
+            }
+          ]
+        },
+        {
+          "id": "union-find",
+          "title": "並查集",
+          "topic": "union-find",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "uf-count",
+              "title": "並查集・連通塊個數"
+            },
+            {
+              "id": "uf-group",
+              "title": "並查集・依組處理"
+            },
+            {
+              "id": "uf-size",
+              "title": "並查集・維護組的資訊"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-graph",
+      "title": "第 4 階段・圖與搜尋",
+      "nodes": [
+        {
+          "id": "graph-search",
+          "title": "網格與圖遍歷",
+          "topic": "graph-search",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "grid-dfs",
+              "title": "圖遍歷・網格 DFS（連通區塊）"
+            },
+            {
+              "id": "bfs-shortest",
+              "title": "圖遍歷・BFS 最短步數"
+            },
+            {
+              "id": "topo-sort",
+              "title": "圖遍歷・拓撲排序"
+            }
+          ]
+        },
+        {
+          "id": "shortest-path",
+          "title": "最短路徑",
+          "topic": "shortest-path",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "dijkstra",
+              "title": "最短路徑・Dijkstra"
+            },
+            {
+              "id": "bellman-ford",
+              "title": "最短路徑・Bellman-Ford（限制步數）"
+            },
+            {
+              "id": "floyd",
+              "title": "最短路徑・Floyd（所有點對）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-advanced",
+      "title": "第 5 階段・進階策略",
+      "nodes": [
+        {
+          "id": "greedy",
+          "title": "貪心",
+          "topic": "greedy",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "sort-match",
+              "title": "貪心・排序後配對"
+            },
+            {
+              "id": "greedy-interval",
+              "title": "貪心・區間排程"
+            },
+            {
+              "id": "greedy-reach",
+              "title": "貪心・維護最遠距離"
+            }
+          ]
+        },
+        {
+          "id": "backtracking",
+          "title": "回溯",
+          "topic": "backtracking",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "bt-subset",
+              "title": "回溯・子集與組合"
+            },
+            {
+              "id": "bt-permutation",
+              "title": "回溯・排列"
+            },
+            {
+              "id": "bt-constraint",
+              "title": "回溯・約束與剪枝"
+            }
+          ]
+        },
+        {
+          "id": "dp",
+          "title": "動態規劃",
+          "topic": "dp",
+          "fallback": null,
+          "lessons": [
+            {
+              "id": "dp-linear",
+              "title": "動態規劃・一維線性 DP"
+            },
+            {
+              "id": "knapsack",
+              "title": "動態規劃・背包"
+            },
+            {
+              "id": "seq-dp",
+              "title": "動態規劃・兩個序列的 DP"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

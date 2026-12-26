@@ -1,0 +1,112 @@
+/* 陣列／表格演示。外框、文字、面板、按鈕沿用 graphviz.css 的 .gv-* 樣式。 */
+
+.av-scroll {
+  overflow-x: auto;
+  padding: 4px 2px 2px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.av-table {
+  margin: 10px auto;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.av-table th {
+  padding: 0 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-3);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.av-table td {
+  position: relative;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding: 0 6px;
+  text-align: center;
+  color: var(--text);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* 一維陣列：指標放在格子下方，表格底下留出空間 */
+.av-table.is-row {
+  margin-bottom: 28px;
+}
+
+.av-val {
+  display: inline-block;
+  line-height: 2.4em;
+}
+
+.av-ptr {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 3px);
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ff9f0a;
+  white-space: nowrap;
+}
+.av-table:not(.is-row) .av-ptr {
+  top: 1px;
+  right: 3px;
+  left: auto;
+  transform: none;
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+.av-table td.is-win {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.av-table td.is-cur {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.av-table td.is-done {
+  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+}
+.av-table td.is-rej {
+  color: var(--text-3);
+  background: transparent;
+  border-style: dashed;
+}
+.av-table td.is-hit {
+  color: #fff;
+  font-weight: 700;
+  background: #34c759;
+  border-color: #34c759;
+}
+.av-table td.is-g0 { color: #fff; background: var(--gv-g0); border-color: var(--gv-g0); }
+.av-table td.is-g1 { color: #fff; background: var(--gv-g1); border-color: var(--gv-g1); }
+.av-table td.is-g2 { color: #fff; background: var(--gv-g2); border-color: var(--gv-g2); }
+.av-table td.is-g3 { color: #fff; background: var(--gv-g3); border-color: var(--gv-g3); }
+.av-table td.is-g4 { color: #fff; background: var(--gv-g4); border-color: var(--gv-g4); }
+.av-table td.is-g5 { color: #fff; background: var(--gv-g5); border-color: var(--gv-g5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .av-table td {
+    transition: none;
+  }
+}
+
+/* 二維表格裡指標畫在格子內；深色底的格子改用白字 */
+.av-table:not(.is-row) td:is(.is-cur, .is-done, .is-hit, [class*='is-g']) .av-ptr {
+  color: #fff;
+}

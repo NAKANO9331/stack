@@ -1,0 +1,396 @@
+{
+ "id": "str-hash",
+ "problem": "LC 187 · 重複的 DNA 序列（改成長度 3）",
+ "statement": "字串 \"abcabcab\"，找長度為 3 且出現超過一次的子字串。",
+ "cells": [
+  "a",
+  "b",
+  "c",
+  "a",
+  "b",
+  "c",
+  "a",
+  "b"
+ ],
+ "legend": "藍色框是目前的視窗，綠色是已經確認重複的位置。下方會顯示集合 seen。",
+ "phases": {
+  "loop": {
+   "label": "視窗右移一格",
+   "tone": "gray"
+  },
+  "check": {
+   "label": "以前看過嗎？",
+   "tone": "orange"
+  },
+  "repeat": {
+   "label": "看過：記為重複",
+   "tone": "green"
+  },
+  "record": {
+   "label": "沒看過：記起來",
+   "tone": "blue"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "視窗 [0, 2]：\"abc\"。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = []　重複 = []"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "\"abc\" 沒看過。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = []　重複 = []"
+  },
+  {
+   "phase": "record",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "把 \"abc\" 放進 seen。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc']　重複 = []"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "3": "a"
+   },
+   "note": "視窗 [1, 3]：\"bca\"。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc']　重複 = []"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "3": "a"
+   },
+   "note": "\"bca\" 沒看過。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc']　重複 = []"
+  },
+  {
+   "phase": "record",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "3": "a"
+   },
+   "note": "把 \"bca\" 放進 seen。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca']　重複 = []"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a",
+    "3": "a",
+    "4": "a"
+   },
+   "note": "視窗 [2, 4]：\"cab\"。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca']　重複 = []"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a",
+    "3": "a",
+    "4": "a"
+   },
+   "note": "\"cab\" 沒看過。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca']　重複 = []"
+  },
+  {
+   "phase": "record",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a",
+    "3": "a",
+    "4": "a"
+   },
+   "note": "把 \"cab\" 放進 seen。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = []"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "3": "a",
+    "4": "a",
+    "5": "a"
+   },
+   "note": "視窗 [3, 5]：\"abc\"。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = []"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "3": "a",
+    "4": "a",
+    "5": "a"
+   },
+   "note": "\"abc\" 已經在 seen 裡了。",
+   "state": "重複 0 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = []"
+  },
+  {
+   "phase": "repeat",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "3": "b",
+    "4": "b",
+    "5": "b"
+   },
+   "note": "\"abc\" 是重複的子字串。重複 = ['abc']。",
+   "state": "重複 1 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = ['abc']"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "4": "a",
+    "5": "a",
+    "6": "a"
+   },
+   "note": "視窗 [4, 6]：\"bca\"。",
+   "state": "重複 1 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = ['abc']"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "4": "a",
+    "5": "a",
+    "6": "a"
+   },
+   "note": "\"bca\" 已經在 seen 裡了。",
+   "state": "重複 1 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = ['abc']"
+  },
+  {
+   "phase": "repeat",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "4": "b",
+    "5": "b",
+    "6": "b"
+   },
+   "note": "\"bca\" 是重複的子字串。重複 = ['abc', 'bca']。",
+   "state": "重複 2 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = ['abc', 'bca']"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "5": "a",
+    "6": "a",
+    "7": "a"
+   },
+   "note": "視窗 [5, 7]：\"cab\"。",
+   "state": "重複 2 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = ['abc', 'bca']"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "5": "a",
+    "6": "a",
+    "7": "a"
+   },
+   "note": "\"cab\" 已經在 seen 裡了。",
+   "state": "重複 2 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = ['abc', 'bca']"
+  },
+  {
+   "phase": "repeat",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "5": "b",
+    "6": "b",
+    "7": "b"
+   },
+   "note": "\"cab\" 是重複的子字串。重複 = ['abc', 'bca', 'cab']。",
+   "state": "重複 3 個",
+   "answer": "進行中",
+   "aux": "seen = ['abc', 'bca', 'cab']　重複 = ['abc', 'bca', 'cab']"
+  },
+  {
+   "phase": "done",
+   "marks": [],
+   "cls": {},
+   "note": "走完了，重複的子字串：['abc', 'bca', 'cab']。",
+   "state": "結束",
+   "answer": "答案 = ['abc', 'bca', 'cab']",
+   "aux": "重複 = ['abc', 'bca', 'cab']"
+  }
+ ],
+ "result": [
+  "abc",
+  "bca",
+  "cab"
+ ]
+}

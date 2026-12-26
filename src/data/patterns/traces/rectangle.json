@@ -1,0 +1,755 @@
+{
+ "id": "rectangle",
+ "problem": "LC 84 · 柱狀圖中最大的矩形",
+ "statement": "柱子高度 [2, 1, 5, 6, 2]（最後補一根高度 0 的哨兵），找最大的矩形面積。",
+ "cells": [
+  2,
+  1,
+  5,
+  6,
+  2,
+  0
+ ],
+ "legend": "藍色是堆疊裡的柱子（高度由低到高），粗框是目前的 i，綠色是剛彈出的柱子。最後一格是補上的哨兵 0。",
+ "phases": {
+  "loop": {
+   "label": "看下一根柱子",
+   "tone": "gray"
+  },
+  "check": {
+   "label": "比較堆疊頂端",
+   "tone": "orange"
+  },
+  "pop": {
+   "label": "彈出堆疊頂端",
+   "tone": "red"
+  },
+  "calc": {
+   "label": "算寬度",
+   "tone": "orange"
+  },
+  "record": {
+   "label": "更新最大面積",
+   "tone": "green"
+  },
+  "push": {
+   "label": "推入堆疊",
+   "tone": "blue"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "i = 0，高度 2。",
+   "state": "i = 0",
+   "answer": "最大面積 = 0",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "堆疊是空的，不用再彈。",
+   "state": "i = 0",
+   "answer": "最大面積 = 0",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "0 推入堆疊。",
+   "state": "i = 0",
+   "answer": "最大面積 = 0",
+   "aux": "stack（下標）= [0]　對應的高度 = [2]"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "i = 1，高度 1。",
+   "state": "i = 1",
+   "answer": "最大面積 = 0",
+   "aux": "stack（下標）= [0]　對應的高度 = [2]"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "堆疊頂端高度 2 ≥ 1：堆疊頂端的右邊界就是 i = 1（右邊第一根不比它高的柱子）。",
+   "state": "i = 1",
+   "answer": "最大面積 = 0",
+   "aux": "stack（下標）= [0]　對應的高度 = [2]"
+  },
+  {
+   "phase": "pop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "0": "b"
+   },
+   "note": "彈出 0（高度 2），讓它當「最矮的那根」。",
+   "state": "i = 1",
+   "answer": "最大面積 = 0",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "calc",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "0": "b"
+   },
+   "note": "左邊界是新堆疊頂端 -1，右邊界是 1，寬度 = 1 − -1 − 1 = 1，面積 = 2 × 1 = 2。",
+   "state": "i = 1",
+   "answer": "最大面積 = 0",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "record",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "0": "b"
+   },
+   "note": "最大面積 = 2。",
+   "state": "i = 1",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot"
+   },
+   "note": "堆疊是空的，不用再彈。",
+   "state": "i = 1",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot"
+   },
+   "note": "1 推入堆疊。",
+   "state": "i = 1",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "i = 2，高度 5。",
+   "state": "i = 2",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "堆疊頂端高度 1 < 5，不用再彈。",
+   "state": "i = 2",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "2 推入堆疊。",
+   "state": "i = 2",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1, 2]　對應的高度 = [1, 5]"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "3": "hot"
+   },
+   "note": "i = 3，高度 6。",
+   "state": "i = 3",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1, 2]　對應的高度 = [1, 5]"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "3": "hot"
+   },
+   "note": "堆疊頂端高度 5 < 6，不用再彈。",
+   "state": "i = 3",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1, 2]　對應的高度 = [1, 5]"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "3": "hot"
+   },
+   "note": "3 推入堆疊。",
+   "state": "i = 3",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1, 2, 3]　對應的高度 = [1, 5, 6]"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "3": "a",
+    "4": "hot"
+   },
+   "note": "i = 4，高度 2。",
+   "state": "i = 4",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1, 2, 3]　對應的高度 = [1, 5, 6]"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "3": "a",
+    "4": "hot"
+   },
+   "note": "堆疊頂端高度 6 ≥ 2：堆疊頂端的右邊界就是 i = 4（右邊第一根不比它高的柱子）。",
+   "state": "i = 4",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1, 2, 3]　對應的高度 = [1, 5, 6]"
+  },
+  {
+   "phase": "pop",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "4": "hot",
+    "3": "b"
+   },
+   "note": "彈出 3（高度 6），讓它當「最矮的那根」。",
+   "state": "i = 4",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1, 2]　對應的高度 = [1, 5]"
+  },
+  {
+   "phase": "calc",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "4": "hot",
+    "3": "b"
+   },
+   "note": "左邊界是新堆疊頂端 2，右邊界是 4，寬度 = 4 − 2 − 1 = 1，面積 = 6 × 1 = 6。",
+   "state": "i = 4",
+   "answer": "最大面積 = 2",
+   "aux": "stack（下標）= [1, 2]　對應的高度 = [1, 5]"
+  },
+  {
+   "phase": "record",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "4": "hot",
+    "3": "b"
+   },
+   "note": "最大面積 = 6。",
+   "state": "i = 4",
+   "answer": "最大面積 = 6",
+   "aux": "stack（下標）= [1, 2]　對應的高度 = [1, 5]"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "4": "hot"
+   },
+   "note": "堆疊頂端高度 5 ≥ 2：堆疊頂端的右邊界就是 i = 4（右邊第一根不比它高的柱子）。",
+   "state": "i = 4",
+   "answer": "最大面積 = 6",
+   "aux": "stack（下標）= [1, 2]　對應的高度 = [1, 5]"
+  },
+  {
+   "phase": "pop",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "4": "hot",
+    "2": "b"
+   },
+   "note": "彈出 2（高度 5），讓它當「最矮的那根」。",
+   "state": "i = 4",
+   "answer": "最大面積 = 6",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "calc",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "4": "hot",
+    "2": "b"
+   },
+   "note": "左邊界是新堆疊頂端 1，右邊界是 4，寬度 = 4 − 1 − 1 = 2，面積 = 5 × 2 = 10。",
+   "state": "i = 4",
+   "answer": "最大面積 = 6",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "record",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "4": "hot",
+    "2": "b"
+   },
+   "note": "最大面積 = 10。",
+   "state": "i = 4",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "4": "hot"
+   },
+   "note": "堆疊頂端高度 1 < 2，不用再彈。",
+   "state": "i = 4",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 4,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "4": "hot"
+   },
+   "note": "4 推入堆疊。",
+   "state": "i = 4",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1, 4]　對應的高度 = [1, 2]"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "4": "a",
+    "5": "hot"
+   },
+   "note": "i = 5，高度 0。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1, 4]　對應的高度 = [1, 2]"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "4": "a",
+    "5": "hot"
+   },
+   "note": "堆疊頂端高度 2 ≥ 0：堆疊頂端的右邊界就是 i = 5（右邊第一根不比它高的柱子）。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1, 4]　對應的高度 = [1, 2]"
+  },
+  {
+   "phase": "pop",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "5": "hot",
+    "4": "b"
+   },
+   "note": "彈出 4（高度 2），讓它當「最矮的那根」。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "calc",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "5": "hot",
+    "4": "b"
+   },
+   "note": "左邊界是新堆疊頂端 1，右邊界是 5，寬度 = 5 − 1 − 1 = 3，面積 = 2 × 3 = 6。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "record",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "5": "hot",
+    "4": "b"
+   },
+   "note": "最大面積 = 10。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "5": "hot"
+   },
+   "note": "堆疊頂端高度 1 ≥ 0：堆疊頂端的右邊界就是 i = 5（右邊第一根不比它高的柱子）。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [1]　對應的高度 = [1]"
+  },
+  {
+   "phase": "pop",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "5": "hot",
+    "1": "b"
+   },
+   "note": "彈出 1（高度 1），讓它當「最矮的那根」。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "calc",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "5": "hot",
+    "1": "b"
+   },
+   "note": "左邊界是新堆疊頂端 -1，右邊界是 5，寬度 = 5 − -1 − 1 = 5，面積 = 1 × 5 = 5。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "record",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "5": "hot",
+    "1": "b"
+   },
+   "note": "最大面積 = 10。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "5": "hot"
+   },
+   "note": "堆疊是空的，不用再彈。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= []　對應的高度 = []"
+  },
+  {
+   "phase": "push",
+   "marks": [
+    {
+     "at": 5,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "5": "hot"
+   },
+   "note": "5 推入堆疊。",
+   "state": "i = 5",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [5]　對應的高度 = [0]"
+  },
+  {
+   "phase": "done",
+   "marks": [],
+   "cls": {},
+   "note": "回傳最大面積 10。",
+   "state": "結束",
+   "answer": "最大面積 = 10",
+   "aux": "stack（下標）= [5]　對應的高度 = [0]"
+  }
+ ],
+ "result": 10
+}

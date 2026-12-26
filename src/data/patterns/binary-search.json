@@ -1,0 +1,605 @@
+{
+  "topic": {
+    "id": "binary-search",
+    "title": "二分搜尋",
+    "summary": "二分不是「在有序陣列裡找數字」，而是「在先假後真的判斷上，找第一個真」。學會把題目改寫成這個形狀，找位置、找最小、找最大都是同一個模板。",
+    "viz": "search",
+    "markers": [
+      "loop",
+      "mid",
+      "check",
+      "right",
+      "left",
+      "done"
+    ],
+    "deltaColumns": [
+      {
+        "key": "range",
+        "label": "搜尋範圍"
+      },
+      {
+        "key": "pred",
+        "label": "成立的判斷"
+      },
+      {
+        "key": "ret",
+        "label": "回傳什麼"
+      },
+      {
+        "key": "edge",
+        "label": "邊界與注意"
+      }
+    ],
+    "compareColumns": [
+      {
+        "key": "judge",
+        "label": "判斷什麼"
+      },
+      {
+        "key": "range",
+        "label": "在什麼範圍找"
+      },
+      {
+        "key": "ret",
+        "label": "怎麼回傳"
+      }
+    ],
+    "compare": [
+      {
+        "pattern": "lower-bound",
+        "cells": {
+          "judge": "nums[mid] ≥ target（陣列本身有序）",
+          "range": "下標 [0, n]",
+          "ret": "lo：第一個成立的位置"
+        }
+      },
+      {
+        "pattern": "monotone-judgment",
+        "cells": {
+          "judge": "自己設計一個先假後真的判斷，例如 nums[mid] ≤ nums[-1]",
+          "range": "下標（陣列整體不必有序）",
+          "ret": "lo，或 nums[lo]"
+        }
+      },
+      {
+        "pattern": "answer-min",
+        "cells": {
+          "judge": "feasible(x)：答案是 x 時做得到嗎",
+          "range": "答案的值域",
+          "ret": "lo：最小的可行值"
+        }
+      },
+      {
+        "pattern": "answer-max",
+        "cells": {
+          "judge": "把「不可行」當成成立",
+          "range": "答案的值域",
+          "ret": "lo − 1：最大的可行值"
+        }
+      }
+    ],
+    "copy": {
+      "code": "四個技巧用的是同一個迴圈：lo < hi、取中間、問判斷、成立就 hi = mid、不成立就 lo = mid + 1。每一題只換掉「判斷」和「範圍」。",
+      "delta": "同一個迴圈，不同的題目。差別只在下面這幾欄。",
+      "compare": "骨架完全一樣，差別只在：判斷什麼、在什麼範圍找、最後怎麼回傳。",
+      "vizHint": "格子底下是候選值；紅色是「已確定不成立」，藍色是「已確定成立」，白色是還沒確定的範圍。"
+    }
+  },
+  "patterns": [
+    {
+      "id": "lower-bound",
+      "title": "二分・找第一個 ≥ 的位置",
+      "order": 1,
+      "viz": "lower",
+      "oneLiner": "在有序陣列裡，把問題改寫成「第一個讓 nums[i] ≥ target 成立的位置」：成立就留著 mid 往左，不成立就丟掉 mid 往右。",
+      "signals": [
+        "有序陣列，要找「位置」、「插入點」、「第一個／最後一個」、「有幾個 ≥ x」",
+        "題目要求 O(log n)",
+        "找不到時要的是「應該放在哪裡」，而不只是 −1"
+      ],
+      "brute": {
+        "idea": "從左到右掃一遍，遇到第一個 ≥ target 的就停下來。",
+        "waste": "陣列是有序的：一旦 nums[i] ≥ target，後面全部都 ≥ target，卻只能一個一個看；nums[i] < target 也代表它左邊全都 < target。每看一個數，其實可以一次排除一大片。",
+        "cost": "O(n)"
+      },
+      "optimized": {
+        "idea": "看中間 mid：成立，答案在 mid 或更左，丟掉右半（但 mid 要留著）；不成立，答案一定在 mid 右邊，丟掉 mid 和左半。每次丟掉一半。",
+        "cost": "O(log n)"
+      },
+      "state": "半開區間 [lo, hi)：lo 左邊都不成立，hi 及右邊都成立（hi = n 是「全都不成立」的哨兵）。",
+      "invariant": "答案永遠在 [lo, hi]；每輪 lo 或 hi 至少移動一格，所以一定會結束。結束時 lo == hi，就是答案。",
+      "requires": "判斷必須「先 False 後 True」。陣列有序時 nums[i] ≥ target 天生如此；如果不是，就不能直接用這個判斷。",
+      "article": {
+        "label": "基礎查找（完整文章）",
+        "href": "/articles/04/01_basic_search"
+      },
+      "pitfalls": [
+        {
+          "wrong": "成立時寫 hi = mid − 1",
+          "right": "成立時寫 hi = mid（mid 可能就是答案）",
+          "why": "用半開區間 [lo, hi) 時，hi 本身是「不再檢查」的位置；mid 成立就可能是答案，不能丟掉它。"
+        },
+        {
+          "wrong": "不成立時寫 lo = mid",
+          "right": "不成立時寫 lo = mid + 1",
+          "why": "lo = mid 在 lo + 1 == hi 時 mid 不變，會死迴圈。"
+        },
+        {
+          "wrong": "回傳 lo 之後直接用 nums[lo]",
+          "right": "先確認 lo < n，再確認 nums[lo] 真的是你要的",
+          "why": "lo 可能等於 n（都比 target 小），lower bound 只保證「第一個 ≥」，不保證「等於」。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 35,
+          "role": "example",
+          "delta": {
+            "range": "下標 [0, n)；hi = n 代表要插在最後",
+            "pred": "nums[mid] ≥ target",
+            "ret": "lo",
+            "edge": "不用檢查是否相等；找不到時 lo 就是插入位置",
+            "why": "「找位置」本身就是 lower bound，不必確認相等。"
+          }
+        },
+        {
+          "number": 34,
+          "role": "example",
+          "delta": {
+            "range": "下標 [0, n)",
+            "pred": "nums[mid] ≥ target（找左端）；右端改問 ≥ target + 1",
+            "ret": "first，與 lower_bound(target + 1) − 1",
+            "edge": "first == n 或 nums[first] != target 代表不存在",
+            "why": "最後一個 target = 第一個 > target 的前一個；整數所以「> target」就是「≥ target + 1」。"
+          }
+        },
+        {
+          "number": 744,
+          "role": "example",
+          "delta": {
+            "range": "下標 [0, n)",
+            "pred": "letters[mid] > target（嚴格大於）",
+            "ret": "letters[lo % n]",
+            "edge": "lo == n 時繞回第一個",
+            "why": "和 LC 35 只差 ≥ 變成 >；找不到時題目要求繞回開頭，所以用 % n。"
+          }
+        },
+        {
+          "number": 704,
+          "role": "practice",
+          "note": "最基本的二分：找 lower bound 之後，再確認 nums[lo] == target。"
+        },
+        {
+          "number": 278,
+          "role": "practice",
+          "note": "判斷就是 isBadVersion(mid)：先 False 後 True，找第一個壞版本；範圍是 [1, n]。"
+        },
+        {
+          "number": 69,
+          "role": "practice",
+          "note": "找第一個讓 m × m > x 成立的 m，答案是 m − 1；用乘法判斷，不要開根號。"
+        },
+        {
+          "number": 74,
+          "role": "practice",
+          "note": "把二維矩陣攤平成一維有序陣列：第 m 格是 matrix[m // 列數][m % 列數]。"
+        },
+        {
+          "number": 2529,
+          "role": "practice",
+          "note": "陣列非遞減：第一個 ≥ 0 的位置就是負數個數；第一個 > 0 的位置到尾端就是正數個數。"
+        },
+        {
+          "number": 2300,
+          "role": "practice",
+          "note": "先把 potions 排序；每個咒語要找第一個讓 potion × spell ≥ success 成立的位置，剩下的都成功。"
+        },
+        {
+          "number": 1385,
+          "role": "practice",
+          "note": "把 arr2 排序，對每個 x 找第一個 ≥ x − d 的數，檢查它是否 ≤ x + d。"
+        },
+        {
+          "number": 275,
+          "role": "practice",
+          "note": "判斷 citations[i] ≥ n − i（至少有 n − i 篇引用數不少於它）：先假後真，答案是 n − 第一個成立的位置。"
+        },
+        {
+          "number": 2563,
+          "role": "challenge",
+          "note": "排序後，對每個 nums[i] 用兩次 lower bound 算出落在 [lower − nums[i], upper − nums[i]] 的個數，只數 i 右邊的。"
+        },
+        {
+          "number": 981,
+          "role": "challenge",
+          "note": "每個 key 的時間戳是遞增存的：找第一個時間 > t 的位置，再往前一格就是「≤ t 的最後一筆」。"
+        },
+        {
+          "number": 658,
+          "role": "challenge",
+          "note": "二分的是「長度 k 的視窗左端點 i」：判斷 x − arr[i] ≤ arr[i + k] − x 成立，代表視窗不必再往右移。"
+        }
+      ]
+    },
+    {
+      "id": "monotone-judgment",
+      "title": "二分・陣列沒排序也能二分",
+      "order": 2,
+      "viz": "monotone",
+      "oneLiner": "二分不要求陣列有序，要求的是「存在一個判斷，先 False 後 True」：旋轉陣列、山脈、成對出現，各有一個專屬判斷。",
+      "signals": [
+        "陣列「局部有序」：旋轉過、山脈、成對出現後插入一個落單的數",
+        "題目要求 O(log n)，但陣列不是整體升序",
+        "要找的是「轉折點」：最小值、峰頂、落單的數"
+      ],
+      "brute": {
+        "idea": "從頭掃到尾，找最小值、峰頂或落單的數。",
+        "waste": "這些陣列都有結構：旋轉陣列分成兩段升序、山脈先升後降、成對陣列在落單的數之前都整齊。看一個 mid，其實就能知道轉折點在它的左邊還是右邊，卻沒有利用這個資訊。",
+        "cost": "O(n)"
+      },
+      "optimized": {
+        "idea": "設計一個判斷，讓轉折點的左邊全是 False、右邊全是 True。例如旋轉陣列用「nums[i] ≤ nums[-1]」；然後套同一個二分迴圈找第一個 True。",
+        "cost": "O(log n)"
+      },
+      "state": "半開區間 [lo, hi)，意義和上一課完全一樣：lo 左邊都是 False，hi 及右邊都是 True。",
+      "invariant": "轉折點永遠在 [lo, hi]，每輪範圍至少縮小一格。",
+      "requires": "必須先證明判斷是「先假後真」。找不到這樣的判斷時（例如含重複元素的旋轉陣列），單純的二分會失效。",
+      "article": {
+        "label": "第 K 小與特殊二分（完整文章）",
+        "href": "/articles/04/03_kth_element"
+      },
+      "pitfalls": [
+        {
+          "wrong": "直接拿 nums[mid] 和 target 比，不管陣列的結構",
+          "right": "先想「轉折點左邊與右邊各有什麼不同」，再寫判斷",
+          "why": "陣列整體不是有序的，nums[mid] 與 target 的大小無法告訴你往哪邊走。"
+        },
+        {
+          "wrong": "nums[mid + 1] 越界",
+          "right": "把 hi 設成 n − 1，讓 mid < hi 保證 mid + 1 合法",
+          "why": "峰頂類的判斷要看右鄰居，最後一格沒有右鄰居，所以視為「一定成立」並排除在搜尋範圍之外。"
+        },
+        {
+          "wrong": "遇到重複元素也用同一個判斷",
+          "right": "重複元素會讓判斷出現「無法分辨」的情況（如 nums[mid] == nums[-1]），要另外處理，例如 hi −= 1",
+          "why": "判斷不再嚴格先假後真，最壞會退化成 O(n)。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 153,
+          "role": "example",
+          "delta": {
+            "range": "下標 [0, n)",
+            "pred": "nums[mid] ≤ nums[-1]",
+            "ret": "nums[lo]",
+            "edge": "最後一格一定成立，所以答案不會是 n",
+            "why": "旋轉後左半段全部大於最後一個數、右半段全部不大於它，這個判斷就是「先假後真」。"
+          }
+        },
+        {
+          "number": 162,
+          "role": "example",
+          "delta": {
+            "range": "下標 [0, n − 1)",
+            "pred": "nums[mid] > nums[mid + 1]",
+            "ret": "lo",
+            "edge": "hi = n − 1：最後一格沒有右鄰居，視為成立，mid + 1 不會越界",
+            "why": "比右鄰居小代表還在上坡，右邊一定有峰；比右鄰居大代表峰在 mid 或更左。不需要整個陣列有序。"
+          }
+        },
+        {
+          "number": 540,
+          "role": "example",
+          "delta": {
+            "range": "「對」的編號 [0, n // 2)",
+            "pred": "nums[2·mid] != nums[2·mid + 1]",
+            "ret": "nums[2·lo]",
+            "edge": "全都整齊時 lo = n // 2，指向最後那個落單的數",
+            "why": "落單的數出現之前，每一對都整齊；之後每一對都歪了。以「對」為單位，判斷就先假後真。"
+          }
+        },
+        {
+          "number": 852,
+          "role": "practice",
+          "note": "山脈陣列保證只有一個峰，判斷和 LC 162 完全一樣：nums[mid] > nums[mid + 1]。"
+        },
+        {
+          "number": 33,
+          "role": "practice",
+          "note": "先用 LC 153 的判斷找出旋轉點，把陣列還原成兩段升序，再各自用 lower bound 找 target。"
+        },
+        {
+          "number": 1539,
+          "role": "practice",
+          "note": "判斷 arr[i] − (i + 1) ≥ k（arr[i] 之前缺了至少 k 個數）：先假後真，答案是 lo + k。"
+        },
+        {
+          "number": 154,
+          "role": "challenge",
+          "note": "有重複元素：nums[mid] == nums[-1] 時分不出在哪一邊，只能 hi −= 1，最壞 O(n)。"
+        },
+        {
+          "number": 81,
+          "role": "challenge",
+          "note": "有重複元素的旋轉陣列找目標：頭尾與 mid 相等時無法判斷哪半有序，要先縮小範圍。"
+        },
+        {
+          "number": 1095,
+          "role": "challenge",
+          "note": "先用峰頂判斷找出峰頂，再在升序的左半和降序的右半各做一次二分。"
+        },
+        {
+          "number": 1901,
+          "role": "challenge",
+          "note": "二維版的峰值：二分「行」，每次找該行的最大值，再與上下鄰居比較決定往哪邊走。"
+        }
+      ]
+    },
+    {
+      "id": "answer-min",
+      "title": "二分答案・最小化",
+      "order": 3,
+      "viz": "answer-min",
+      "oneLiner": "「最大值最小」、「最少天數」、「最小速度」：不要直接求答案，而是猜一個答案 x，問「x 做得到嗎」，做得到的最小 x 就是答案。",
+      "signals": [
+        "題目問「最小的…」、「最少需要…」、「最大值最小」、「…最短時間」",
+        "答案是一個數值，而且「答案越大越容易做到」",
+        "直接求解很難，但「給定一個答案，檢查它行不行」很容易（常常是 O(n) 的貪心）"
+      ],
+      "brute": {
+        "idea": "從最小的候選答案開始，一個一個試：x = 1, 2, 3, …，第一個做得到的就是答案。",
+        "waste": "「x 做得到」對 x 是單調的：x 做得到，比 x 大的一定也做得到。所以試過 x = 5 不行，就不必再試 1 到 4；試過 x = 8 行，就不必再試 9 以上。一個一個試，等於浪費了這個單調性。",
+        "cost": "O(答案範圍 × 檢查成本)"
+      },
+      "optimized": {
+        "idea": "在答案的值域 [lo, hi] 上二分：mid 做得到，答案在 mid 或更小（hi = mid）；做不到，答案比 mid 大（lo = mid + 1）。",
+        "cost": "O(log(值域) × 檢查成本)"
+      },
+      "state": "答案值域的半開區間 [lo, hi)：lo 左邊都「做不到」，hi 及右邊都「做得到」。hi 多設一格當哨兵（一定做得到）。",
+      "invariant": "最小的可行值永遠在 [lo, hi]。",
+      "requires": "可行性必須單調：答案越大越容易（「最小化」題）。值域的上、下界要抓對，下界通常是「單一元素的最大值」之類的必要條件。",
+      "article": {
+        "label": "二分答案（完整文章）",
+        "href": "/articles/04/02_binary_search_on_answer"
+      },
+      "pitfalls": [
+        {
+          "wrong": "值域下界隨便寫成 1 或 0",
+          "right": "下界要是「最起碼要做到的值」，例如 LC 1011 的下界是 max(weights)",
+          "why": "下界太小會讓 feasible 在不合理的值上被呼叫，有時會得到錯誤的「可行」。"
+        },
+        {
+          "wrong": "feasible 裡面的貪心沒有證明正確",
+          "right": "先確認「檢查一個答案」的方法是正確的，二分只負責找第一個可行值",
+          "why": "二分只能保證找到第一個 True；如果 feasible 本身算錯，答案就錯。"
+        },
+        {
+          "wrong": "把「最小化」寫成找最後一個可行值",
+          "right": "最小化 = 第一個可行值；最大化要把判斷反過來（見下一課）",
+          "why": "方向反了，就會多減 1 或回傳不可行的值。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 875,
+          "role": "example",
+          "delta": {
+            "range": "速度 [1, max(piles)]",
+            "pred": "Σ ceil(p / mid) ≤ h",
+            "ret": "lo",
+            "edge": "速度 max(piles) 一定可行，不需要處理「找不到」",
+            "why": "速度越快花的時間越少，所以「吃得完」先假後真。"
+          }
+        },
+        {
+          "number": 1011,
+          "role": "example",
+          "delta": {
+            "range": "載重 [max(weights), sum(weights)]",
+            "pred": "貪心：一天裝到裝不下才換天，天數 ≤ days",
+            "ret": "lo",
+            "edge": "下界必須是 max(weights)，否則連最重的一件都裝不下",
+            "why": "載重越大需要的天數越少；判斷用貪心 O(n)。"
+          }
+        },
+        {
+          "number": 410,
+          "role": "example",
+          "delta": {
+            "range": "每段和的上限 [max(nums), sum(nums)]",
+            "pred": "貪心：加起來超過 limit 就切新段，段數 ≤ k",
+            "ret": "lo",
+            "edge": "下界是 max(nums)",
+            "why": "上限越大需要切的段數越少；「最大值最小化」就是最小的可行上限。"
+          }
+        },
+        {
+          "number": 1283,
+          "role": "practice",
+          "note": "feasible(d)：Σ ceil(x / d) ≤ threshold；除數越大總和越小。"
+        },
+        {
+          "number": 2187,
+          "role": "practice",
+          "note": "feasible(t)：Σ ⌊t / 單趟時間⌋ ≥ totalTrips；時間越長能跑的趟數越多。"
+        },
+        {
+          "number": 1482,
+          "role": "practice",
+          "note": "feasible(d)：只用 bloomDay ≤ d 的花，連續 k 朵為一束，束數 ≥ m；先檢查 m × k 是否超過總朵數。"
+        },
+        {
+          "number": 1870,
+          "role": "practice",
+          "note": "feasible(v)：除了最後一班的車程取 ceil，最後一班用實數；時速上限是 10⁷，搭不到時回傳 −1。"
+        },
+        {
+          "number": 2594,
+          "role": "practice",
+          "note": "feasible(t)：Σ ⌊√(t / rank)⌋ ≥ cars；修車時間 = rank × n²。"
+        },
+        {
+          "number": 2064,
+          "role": "practice",
+          "note": "feasible(x)：每家店最多放 x 個，Σ ceil(數量 / x) ≤ n 家店。"
+        },
+        {
+          "number": 1760,
+          "role": "practice",
+          "note": "feasible(x)：每個袋子最多 x 顆，切開需要 Σ (b − 1) // x 次，不超過 maxOperations。"
+        },
+        {
+          "number": 3296,
+          "role": "practice",
+          "note": "feasible(t)：每個工人在 t 秒內最多能降低的高度 x 滿足 w · x(x + 1) / 2 ≤ t，總和 ≥ mountainHeight。"
+        },
+        {
+          "number": 2439,
+          "role": "challenge",
+          "note": "feasible(x)：由右往左，把超過 x 的部分全推給左邊，最後 nums[0] ≤ x。"
+        },
+        {
+          "number": 2560,
+          "role": "challenge",
+          "note": "feasible(c)：貪心挑金額 ≤ c 且不相鄰的房子，數量 ≥ k；選了一間就要跳過它右邊那間。"
+        },
+        {
+          "number": 2616,
+          "role": "challenge",
+          "note": "feasible(d)：先排序，貪心配對相鄰且差 ≤ d 的數，對數 ≥ p。"
+        },
+        {
+          "number": 1631,
+          "role": "challenge",
+          "note": "feasible(e)：只走高度差 ≤ e 的邊，用 BFS 或 DFS 看能不能從左上走到右下。"
+        },
+        {
+          "number": 778,
+          "role": "challenge",
+          "note": "feasible(t)：只走高度 ≤ t 的格子，BFS 看能不能抵達終點。"
+        }
+      ]
+    },
+    {
+      "id": "answer-max",
+      "title": "二分答案・最大化",
+      "order": 4,
+      "viz": "answer-max",
+      "oneLiner": "「最多能分幾顆」、「最大的最小距離」：把「做不到」當成 True，找第一個做不到的 x，答案就是它減 1。",
+      "signals": [
+        "題目問「最大的…」、「最多能…」、「最小值最大化」",
+        "答案是一個數值，而且「答案越大越難做到」",
+        "給定一個答案，檢查它行不行很容易"
+      ],
+      "brute": {
+        "idea": "從大的候選答案往下試：x = 最大值, 最大值 − 1, …，第一個做得到的就是答案。",
+        "waste": "「x 做得到」對 x 是反向單調的：x 做不到，比 x 大的一定也做不到。試過 x = 6 不行，就不必再試 7 以上；試過 x = 5 行，就不必再試 4 以下。",
+        "cost": "O(答案範圍 × 檢查成本)"
+      },
+      "optimized": {
+        "idea": "把判斷反過來：「x 做不到」才算 True（這樣就先假後真，和上一課同一個模板），找第一個做不到的 x，答案是 x − 1。",
+        "cost": "O(log(值域) × 檢查成本)"
+      },
+      "state": "答案值域的半開區間 [lo, hi)：lo 左邊都「做得到」，hi 及右邊都「做不到」。hi 多設一格當哨兵（一定做不到）。",
+      "invariant": "第一個做不到的值永遠在 [lo, hi]；它的前一個就是最大的可行值。",
+      "requires": "可行性必須單調：答案越大越難（「最大化」題）。回傳 lo − 1 時，要確認 lo − 1 在值域內（連最小的答案都做不到時，題目會要求回傳 0 或 −1）。",
+      "article": {
+        "label": "二分答案（完整文章）",
+        "href": "/articles/04/02_binary_search_on_answer"
+      },
+      "pitfalls": [
+        {
+          "wrong": "照抄最小化的模板，用 mid 可行就 hi = mid",
+          "right": "最大化要「做不到」才 hi = mid，可行就 lo = mid + 1",
+          "why": "最小化找「第一個可行」，最大化找「最後一個可行」；後者要轉成「第一個不可行」再減 1。"
+        },
+        {
+          "wrong": "回傳 lo",
+          "right": "回傳 lo − 1",
+          "why": "lo 是第一個「做不到」的值，最大的可行值是它的前一個。"
+        },
+        {
+          "wrong": "hi 只設到最大可能答案",
+          "right": "hi 要再多 1 當哨兵",
+          "why": "如果最大可能答案本身就可行，沒有哨兵的話迴圈會把它當成「做不到」而漏掉。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 2226,
+          "role": "example",
+          "delta": {
+            "range": "每人顆數 [1, max(candies)]",
+            "pred": "Σ ⌊c / mid⌋ < k（分不出 k 人 = 不可行）",
+            "ret": "lo − 1",
+            "edge": "連每人 1 顆都分不出時，回傳 0",
+            "why": "每人要得越多越難；把「不可行」當成 True，答案是第一個不可行的前一個。"
+          }
+        },
+        {
+          "number": 1552,
+          "role": "example",
+          "delta": {
+            "range": "最小間距 [1, (max − min) // (m − 1)]",
+            "pred": "貪心放球，放得下 m 顆才可行；判斷寫 not feasible",
+            "ret": "lo − 1",
+            "edge": "hi 多加 1 當哨兵（一定不可行）",
+            "why": "要求的間距越大越難放；先排序，再貪心盡量靠左放球。"
+          }
+        },
+        {
+          "number": 1802,
+          "role": "example",
+          "delta": {
+            "range": "index 處的值 [1, maxSum]",
+            "pred": "需要的總和 cost(mid) > maxSum",
+            "ret": "lo − 1",
+            "edge": "cost 用等差數列公式，兩側降到 1 之後要補 1",
+            "why": "index 處的值越大，兩側也得跟著變大（遞減到 1），總和單調增加。"
+          }
+        },
+        {
+          "number": 2517,
+          "role": "practice",
+          "note": "先排序，貪心挑 k 種糖果、相鄰至少差 d；與 LC 1552 同構。"
+        },
+        {
+          "number": 2141,
+          "role": "practice",
+          "note": "feasible(t)：Σ min(電池, t) ≥ n × t；每台電腦在時間 t 內，同一顆電池最多只能貢獻 t。"
+        },
+        {
+          "number": 2861,
+          "role": "practice",
+          "note": "feasible(k)：對每台機器算出做 k 份合金所需的額外成本，只要有一台 ≤ budget 就可行。"
+        },
+        {
+          "number": 1898,
+          "role": "practice",
+          "note": "feasible(k)：移除前 k 個字元之後，p 仍然是 s 的子序列；k 越大越難。"
+        },
+        {
+          "number": 3281,
+          "role": "practice",
+          "note": "先排序；貪心從第一個區間的左端開始，每次選能維持間距 ≥ d 的最小值，選不到就不可行。"
+        },
+        {
+          "number": 2576,
+          "role": "challenge",
+          "note": "先排序；feasible(k)：前 k 小的與最大的 k 個配對，要求 nums[i] × 2 ≤ nums[n − k + i]。"
+        },
+        {
+          "number": 1642,
+          "role": "challenge",
+          "note": "可以二分「能走到第幾棟」，用堆維持最大的幾次爬升用梯子；也有直接用堆的貪心解法。"
+        },
+        {
+          "number": 2528,
+          "role": "challenge",
+          "note": "二分「最小電量」，feasible 裡用差分陣列模擬貪心：缺的部分都補在能覆蓋它的最右邊電站。"
+        }
+      ]
+    }
+  ]
+}

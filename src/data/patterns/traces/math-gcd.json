@@ -1,0 +1,201 @@
+{
+ "id": "math-gcd",
+ "problem": "輾轉相除法（最大公因數）",
+ "statement": "求 gcd(252, 105)。",
+ "cells": [
+  252,
+  105
+ ],
+ "legend": "兩個格子是目前的 a 與 b。粗框是這一步算出的新值。",
+ "phases": {
+  "loop": {
+   "label": "b 還不是 0",
+   "tone": "gray"
+  },
+  "step": {
+   "label": "(a, b) → (b, a % b)",
+   "tone": "orange"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "top"
+    }
+   ],
+   "cls": {},
+   "note": "b = 105 ≠ 0，繼續。",
+   "state": "a = 252，b = 105",
+   "answer": "進行中",
+   "aux": "gcd(252, 105)",
+   "cells": [
+    252,
+    105
+   ]
+  },
+  {
+   "phase": "step",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "hot"
+   },
+   "note": "252 % 105 = 42，所以 (a, b) 變成 (105, 42)：gcd(252, 105) = gcd(105, 42)。",
+   "state": "a = 105，b = 42",
+   "answer": "進行中",
+   "aux": "gcd(105, 42)",
+   "cells": [
+    105,
+    42
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "top"
+    }
+   ],
+   "cls": {},
+   "note": "b = 42 ≠ 0，繼續。",
+   "state": "a = 105，b = 42",
+   "answer": "進行中",
+   "aux": "gcd(105, 42)",
+   "cells": [
+    105,
+    42
+   ]
+  },
+  {
+   "phase": "step",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "hot"
+   },
+   "note": "105 % 42 = 21，所以 (a, b) 變成 (42, 21)：gcd(105, 42) = gcd(42, 21)。",
+   "state": "a = 42，b = 21",
+   "answer": "進行中",
+   "aux": "gcd(42, 21)",
+   "cells": [
+    42,
+    21
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "top"
+    }
+   ],
+   "cls": {},
+   "note": "b = 21 ≠ 0，繼續。",
+   "state": "a = 42，b = 21",
+   "answer": "進行中",
+   "aux": "gcd(42, 21)",
+   "cells": [
+    42,
+    21
+   ]
+  },
+  {
+   "phase": "step",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "b",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "hot"
+   },
+   "note": "42 % 21 = 0，所以 (a, b) 變成 (21, 0)：gcd(42, 21) = gcd(21, 0)。",
+   "state": "a = 21，b = 0",
+   "answer": "進行中",
+   "aux": "gcd(21, 0)",
+   "cells": [
+    21,
+    0
+   ]
+  },
+  {
+   "phase": "done",
+   "marks": [
+    {
+     "at": 0,
+     "label": "a",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b"
+   },
+   "note": "b = 0，答案就是 a = 21。",
+   "state": "結束",
+   "answer": "答案 = 21",
+   "aux": "gcd = 21",
+   "cells": [
+    21,
+    0
+   ]
+  }
+ ],
+ "result": 21
+}

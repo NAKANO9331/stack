@@ -1,0 +1,1788 @@
+{
+ "id": "bt-permutation",
+ "problem": "LC 46 · 全排列",
+ "statement": "陣列 [1, 2, 3]，列出所有排列。",
+ "cells": [
+  1,
+  2,
+  3
+ ],
+ "legend": "藍色是已經用過的數（used），粗框是這一步正在看的數，紅色是剛被拿掉的數。",
+ "phases": {
+  "record": {
+   "label": "排滿了：收集",
+   "tone": "green"
+  },
+  "loop": {
+   "label": "看下一個數",
+   "tone": "gray"
+  },
+  "skip": {
+   "label": "用過了，跳過",
+   "tone": "orange"
+  },
+  "choose": {
+   "label": "選它",
+   "tone": "blue"
+  },
+  "recurse": {
+   "label": "往下一層",
+   "tone": "orange"
+  },
+  "undo": {
+   "label": "回溯：還原",
+   "tone": "red"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 0",
+   "answer": "進行中",
+   "aux": "path = []　已收集 0 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a"
+   },
+   "note": "選 1，path = [1]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [1]　已收集 0 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [1]　已收集 0 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [1]　已收集 0 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "1 已經在 path 裡了，跳過。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [1]　已收集 0 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [1]　已收集 0 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a"
+   },
+   "note": "選 2，path = [1, 2]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 2]　已收集 0 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 2]　已收集 0 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "a"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 2]　已收集 0 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "a"
+   },
+   "note": "1 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 2]　已收集 0 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 2]　已收集 0 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "2 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 2]　已收集 0 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 2]　已收集 0 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "選 3，path = [1, 2, 3]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [1, 2, 3]　已收集 0 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [1, 2, 3]　已收集 0 個"
+  },
+  {
+   "phase": "record",
+   "marks": [],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "排滿了：收集 [1, 2, 3]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [1, 2, 3]　已收集 1 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "x"
+   },
+   "note": "拿掉 3，還原 used。path = [1, 2]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 2]　已收集 1 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "x"
+   },
+   "note": "拿掉 2，還原 used。path = [1]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [1]　已收集 1 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [1]　已收集 1 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "a"
+   },
+   "note": "選 3，path = [1, 3]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 3]　已收集 1 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 3]　已收集 1 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "2": "a"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 3]　已收集 1 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "2": "a"
+   },
+   "note": "1 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 3]　已收集 1 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "a",
+    "1": "hot"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 3]　已收集 1 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "選 2，path = [1, 3, 2]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [1, 3, 2]　已收集 1 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [1, 3, 2]　已收集 1 個"
+  },
+  {
+   "phase": "record",
+   "marks": [],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "排滿了：收集 [1, 3, 2]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [1, 3, 2]　已收集 2 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "a",
+    "1": "x"
+   },
+   "note": "拿掉 2，還原 used。path = [1, 3]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 3]　已收集 2 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 3]　已收集 2 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "3 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [1, 3]　已收集 2 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "x"
+   },
+   "note": "拿掉 3，還原 used。path = [1]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [1]　已收集 2 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "x"
+   },
+   "note": "拿掉 1，還原 used。path = []。",
+   "state": "深度 0",
+   "answer": "進行中",
+   "aux": "path = []　已收集 2 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 0",
+   "answer": "進行中",
+   "aux": "path = []　已收集 2 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a"
+   },
+   "note": "選 2，path = [2]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [2]　已收集 2 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [2]　已收集 2 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "0": "hot"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [2]　已收集 2 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a"
+   },
+   "note": "選 1，path = [2, 1]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 1]　已收集 2 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 1]　已收集 2 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "a"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 1]　已收集 2 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "1": "a"
+   },
+   "note": "1 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 1]　已收集 2 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 1]　已收集 2 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "2 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 1]　已收集 2 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 1]　已收集 2 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "選 3，path = [2, 1, 3]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [2, 1, 3]　已收集 2 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [2, 1, 3]　已收集 2 個"
+  },
+  {
+   "phase": "record",
+   "marks": [],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "排滿了：收集 [2, 1, 3]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [2, 1, 3]　已收集 3 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "x"
+   },
+   "note": "拿掉 3，還原 used。path = [2, 1]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 1]　已收集 3 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "0": "x"
+   },
+   "note": "拿掉 1，還原 used。path = [2]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [2]　已收集 3 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [2]　已收集 3 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot"
+   },
+   "note": "2 已經在 path 裡了，跳過。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [2]　已收集 3 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [2]　已收集 3 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a"
+   },
+   "note": "選 3，path = [2, 3]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 3]　已收集 3 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 3]　已收集 3 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "0": "hot"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 3]　已收集 3 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "選 1，path = [2, 3, 1]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [2, 3, 1]　已收集 3 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [2, 3, 1]　已收集 3 個"
+  },
+  {
+   "phase": "record",
+   "marks": [],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "排滿了：收集 [2, 3, 1]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [2, 3, 1]　已收集 4 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "0": "x"
+   },
+   "note": "拿掉 1，還原 used。path = [2, 3]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 3]　已收集 4 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "2": "a"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 3]　已收集 4 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "2": "a"
+   },
+   "note": "2 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 3]　已收集 4 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 3]　已收集 4 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "3 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [2, 3]　已收集 4 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "x"
+   },
+   "note": "拿掉 3，還原 used。path = [2]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [2]　已收集 4 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "x"
+   },
+   "note": "拿掉 2，還原 used。path = []。",
+   "state": "深度 0",
+   "answer": "進行中",
+   "aux": "path = []　已收集 4 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 0",
+   "answer": "進行中",
+   "aux": "path = []　已收集 4 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a"
+   },
+   "note": "選 3，path = [3]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [3]　已收集 4 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [3]　已收集 4 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a",
+    "0": "hot"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [3]　已收集 4 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "a"
+   },
+   "note": "選 1，path = [3, 1]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 1]　已收集 4 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 1]　已收集 4 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "2": "a"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 1]　已收集 4 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot",
+    "2": "a"
+   },
+   "note": "1 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 1]　已收集 4 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "a",
+    "1": "hot"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 1]　已收集 4 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "選 2，path = [3, 1, 2]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [3, 1, 2]　已收集 4 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [3, 1, 2]　已收集 4 個"
+  },
+  {
+   "phase": "record",
+   "marks": [],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "排滿了：收集 [3, 1, 2]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [3, 1, 2]　已收集 5 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "a",
+    "1": "x"
+   },
+   "note": "拿掉 2，還原 used。path = [3, 1]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 1]　已收集 5 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 1]　已收集 5 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "3 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 1]　已收集 5 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a",
+    "0": "x"
+   },
+   "note": "拿掉 1，還原 used。path = [3]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [3]　已收集 5 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a",
+    "1": "hot"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [3]　已收集 5 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a"
+   },
+   "note": "選 2，path = [3, 2]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 2]　已收集 5 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 2]　已收集 5 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "0": "hot"
+   },
+   "note": "這一層看第 0 個數 1。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 2]　已收集 5 個"
+  },
+  {
+   "phase": "choose",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "選 1，path = [3, 2, 1]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [3, 2, 1]　已收集 5 個"
+  },
+  {
+   "phase": "recurse",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "往下一層。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [3, 2, 1]　已收集 5 個"
+  },
+  {
+   "phase": "record",
+   "marks": [],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "排滿了：收集 [3, 2, 1]。",
+   "state": "深度 3",
+   "answer": "進行中",
+   "aux": "path = [3, 2, 1]　已收集 6 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "a",
+    "0": "x"
+   },
+   "note": "拿掉 1，還原 used。path = [3, 2]。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 2]　已收集 6 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "2": "a"
+   },
+   "note": "這一層看第 1 個數 2。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 2]　已收集 6 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "hot",
+    "2": "a"
+   },
+   "note": "2 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 2]　已收集 6 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 2]　已收集 6 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "3 已經在 path 裡了，跳過。",
+   "state": "深度 2",
+   "answer": "進行中",
+   "aux": "path = [3, 2]　已收集 6 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "a",
+    "1": "x"
+   },
+   "note": "拿掉 2，還原 used。path = [3]。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [3]　已收集 6 個"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "hot"
+   },
+   "note": "這一層看第 2 個數 3。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [3]　已收集 6 個"
+  },
+  {
+   "phase": "skip",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "hot"
+   },
+   "note": "3 已經在 path 裡了，跳過。",
+   "state": "深度 1",
+   "answer": "進行中",
+   "aux": "path = [3]　已收集 6 個"
+  },
+  {
+   "phase": "undo",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "2": "x"
+   },
+   "note": "拿掉 3，還原 used。path = []。",
+   "state": "深度 0",
+   "answer": "進行中",
+   "aux": "path = []　已收集 6 個"
+  },
+  {
+   "phase": "done",
+   "marks": [],
+   "cls": {},
+   "note": "全部走完，共 6 個排列（n! = 6）。",
+   "state": "結束",
+   "answer": "答案 = 6 個排列",
+   "aux": "path = []　已收集 6 個"
+  }
+ ],
+ "result": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   1,
+   3,
+   2
+  ],
+  [
+   2,
+   1,
+   3
+  ],
+  [
+   2,
+   3,
+   1
+  ],
+  [
+   3,
+   1,
+   2
+  ],
+  [
+   3,
+   2,
+   1
+  ]
+ ]
+}

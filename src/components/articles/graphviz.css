@@ -1,0 +1,255 @@
+/* 文章內嵌的圖演算法演示。顏色來自 globals.css 的設計變數；組別色用固定的一組。 */
+
+.gv {
+  --gv-g0: #0071e3;
+  --gv-g1: #34c759;
+  --gv-g2: #ff9f0a;
+  --gv-g3: #af52de;
+  --gv-g4: #ff2d55;
+  --gv-g5: #30b0c7;
+  margin: 28px 0;
+  padding: 18px 18px 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.gv-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.gv-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.gv-hint {
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+.gv-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-family: var(--font-sans);
+}
+
+/* 邊 */
+.gv-edge path {
+  stroke: #8e8e93;
+  stroke-width: 0.5;
+  transition: stroke 0.2s, stroke-width 0.2s;
+}
+.gv-edge.is-tree path {
+  stroke: var(--accent);
+  stroke-width: 1.1;
+}
+.gv-edge.is-act path {
+  stroke: #ff9f0a;
+  stroke-width: 1.1;
+}
+.gv-edge.is-rej path {
+  stroke: #c7c7cc;
+  stroke-width: 0.5;
+  stroke-dasharray: 1.6 1.2;
+}
+.gv-w {
+  font-size: 2.3px;
+  fill: var(--text-2);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 0.9px;
+  stroke-linejoin: round;
+}
+
+/* 節點 */
+.gv-node circle {
+  fill: var(--bg);
+  stroke: #8e8e93;
+  stroke-width: 0.6;
+  transition: fill 0.2s, stroke 0.2s;
+}
+.gv-id {
+  font-size: 2.7px;
+  font-weight: 600;
+  fill: var(--text);
+  pointer-events: none;
+}
+.gv-lab {
+  font-size: 2.4px;
+  font-weight: 600;
+  fill: var(--accent);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 0.8px;
+}
+.gv-node.is-seen circle {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 0.9;
+}
+.gv-node.is-cur circle {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.gv-node.is-cur .gv-id,
+.gv-node.is-done .gv-id,
+.gv-node[class*='is-g'] .gv-id {
+  fill: #fff;
+}
+.gv-node.is-done circle {
+  fill: var(--text);
+  stroke: var(--text);
+}
+.gv-node.is-rej circle {
+  fill: #ffe5e5;
+  stroke: #d70015;
+  stroke-width: 0.9;
+}
+.gv-node.is-g0 circle { fill: var(--gv-g0); stroke: var(--gv-g0); }
+.gv-node.is-g1 circle { fill: var(--gv-g1); stroke: var(--gv-g1); }
+.gv-node.is-g2 circle { fill: var(--gv-g2); stroke: var(--gv-g2); }
+.gv-node.is-g3 circle { fill: var(--gv-g3); stroke: var(--gv-g3); }
+.gv-node.is-g4 circle { fill: var(--gv-g4); stroke: var(--gv-g4); }
+.gv-node.is-g5 circle { fill: var(--gv-g5); stroke: var(--gv-g5); }
+
+/* 說明文字 */
+.gv-step {
+  margin: 12px 2px 0;
+  min-height: 3em;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.gv-count {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+/* 資料結構面板 */
+.gv-panels {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.gv-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.gv-panel-name {
+  min-width: 6.5em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.gv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.gv-chip {
+  padding: 1px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+.gv-empty {
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+.gv-panel-matrix {
+  align-items: flex-start;
+}
+.gv-matrix {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--bg);
+}
+.gv-matrix :is(th, td) {
+  min-width: 2.6em;
+  padding: 3px 8px;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+.gv-matrix th {
+  color: var(--text-3);
+  font-weight: 600;
+  background: var(--bg-subtle);
+}
+.gv-matrix td.is-hot {
+  color: #fff;
+  font-weight: 700;
+  background: #ff9f0a;
+}
+
+/* 控制列 */
+.gv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.gv-controls button {
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.gv-controls button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.gv-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.gv-controls .gv-primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.gv-controls .gv-primary:hover {
+  color: #fff;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-edge path,
+  .gv-node circle {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .gv {
+    padding: 12px 10px;
+    border-radius: 12px;
+  }
+  .gv-panel-name {
+    min-width: 100%;
+  }
+}

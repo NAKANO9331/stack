@@ -1,0 +1,579 @@
+{
+  "topic": {
+    "id": "sliding-window",
+    "title": "滑動視窗",
+    "summary": "把「枚舉所有連續區段」的 O(n²) 暴力法，改成讓視窗的左右端只往前走的 O(n)。四種寫法的差別，只在「什麼時候縮」與「什麼時候更新答案」。",
+    "compare": [
+      {
+        "pattern": "fixed-window",
+        "cells": {
+          "loop": "視窗湊滿 k 格才更新",
+          "update": "更新之後才移除左端"
+        }
+      },
+      {
+        "pattern": "longest-window",
+        "cells": {
+          "loop": "while 不合法 → 縮",
+          "update": "while 之後（視窗已合法）"
+        }
+      },
+      {
+        "pattern": "shortest-window",
+        "cells": {
+          "loop": "while 合法 → 縮",
+          "update": "while 裡面、縮之前"
+        }
+      },
+      {
+        "pattern": "count-window",
+        "cells": {
+          "loop": "while 不合法 → 縮",
+          "update": "while 之後：total += right − left + 1"
+        }
+      }
+    ],
+    "viz": "window",
+    "markers": [
+      "add",
+      "check",
+      "update",
+      "shrink"
+    ],
+    "deltaColumns": [
+      {
+        "key": "state",
+        "label": "要維護的狀態"
+      },
+      {
+        "key": "add",
+        "label": "右端進視窗"
+      },
+      {
+        "key": "remove",
+        "label": "左端離開視窗"
+      },
+      {
+        "key": "valid",
+        "label": "怎樣算合法"
+      },
+      {
+        "key": "update",
+        "label": "更新答案"
+      }
+    ],
+    "compareColumns": [
+      {
+        "key": "loop",
+        "label": "什麼時候縮"
+      },
+      {
+        "key": "update",
+        "label": "什麼時候更新答案"
+      }
+    ],
+    "copy": {
+      "code": "模板把「會變的部分」抽成三件事：加入、移除、是否合法。每一題只是換掉這三件事。",
+      "delta": "同一個模板，不同的題目。差別只在下面這幾欄。",
+      "compare": "四種寫法的骨架幾乎一樣，差別只在什麼時候縮、什麼時候更新答案。",
+      "vizHint": "一步一步走，右邊亮起來的程式碼就是這一步正在做的事。"
+    }
+  },
+  "patterns": [
+    {
+      "id": "fixed-window",
+      "title": "定長視窗",
+      "order": 1,
+      "viz": "fixed",
+      "oneLiner": "視窗大小固定為 k：新元素進、舊元素出，視窗的值用差量更新，不要整個重算。",
+      "signals": [
+        "題目直接給定長度 k：子陣列或子字串的長度「恰好」是 k",
+        "要在「所有長度為 k 的區段」中找最大、最小，或判斷是否存在",
+        "要判斷某個長度為 k 的區段是否滿足條件（例如是不是排列、字母異位詞）"
+      ],
+      "brute": {
+        "idea": "對每個起點，重新掃描 k 個元素算出視窗的值。",
+        "waste": "相鄰兩個視窗有 k−1 個元素是相同的，卻每次都整個重算。",
+        "cost": "O(n·k)"
+      },
+      "optimized": {
+        "idea": "視窗右移一格時，只加進新的右端元素、移出舊的左端元素；其餘 k−1 個元素的貢獻完全不變。",
+        "cost": "O(n)"
+      },
+      "state": "視窗內的總和、計數或字母次數表：任何能用「加進一個、移出一個」維護的值。",
+      "invariant": "每次更新答案時，視窗恰好是 items[right−k+1 .. right]，共 k 個元素。",
+      "requires": "視窗的值必須能用「加入一個、移除一個」增量維護。和、計數、次數表可以；要維護最大值則需要額外的單調佇列（見完整文章）。",
+      "article": {
+        "label": "定長滑動視窗（完整文章）",
+        "href": "/articles/03/01_fixed_length_window"
+      },
+      "pitfalls": [
+        {
+          "wrong": "視窗還沒填滿 k 格就開始更新答案",
+          "right": "先判斷 right − k + 1 ≥ 0，再更新答案",
+          "why": "前 k−1 輪視窗不足 k 格，這時算出的值不是合法答案。"
+        },
+        {
+          "wrong": "先移除左端元素，再更新答案",
+          "right": "先更新答案，最後才移除左端元素",
+          "why": "移除之後視窗只剩 k−1 格，更新的就是不完整的視窗。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 643,
+          "role": "example",
+          "delta": {
+            "state": "視窗和 sum",
+            "add": "sum += nums[right]",
+            "remove": "sum -= nums[left]",
+            "valid": "—（長度固定，不用判斷）",
+            "update": "best = max(best, sum)",
+            "why": "只需要和，所以進一個加一次、出一個減一次就夠了。"
+          }
+        },
+        {
+          "number": 1456,
+          "role": "example",
+          "delta": {
+            "state": "視窗內元音個數 count",
+            "add": "是元音就 count += 1",
+            "remove": "是元音就 count -= 1",
+            "valid": "—（長度固定，不用判斷）",
+            "update": "best = max(best, count)",
+            "why": "把「元音個數」當成要維護的狀態，其餘和 LC 643 完全一樣。"
+          }
+        },
+        {
+          "number": 567,
+          "role": "example",
+          "delta": {
+            "state": "視窗內 26 個字母的次數表 window",
+            "add": "window[c] += 1",
+            "remove": "window[c] -= 1",
+            "valid": "window == need（次數表完全相同）",
+            "update": "命中就回傳 True",
+            "why": "排列的意思就是字母次數完全相同，與順序無關，所以只看次數表。"
+          }
+        },
+        {
+          "number": 1343,
+          "role": "practice",
+          "note": "視窗和 ≥ k × threshold，用乘法比較就不必處理除法。"
+        },
+        {
+          "number": 2090,
+          "role": "practice",
+          "note": "視窗長度固定為 2k+1；前後不足的位置直接填 −1。"
+        },
+        {
+          "number": 2379,
+          "role": "practice",
+          "note": "視窗內白色方塊的數量就是需要重新著色的次數，取最小值。"
+        },
+        {
+          "number": 2461,
+          "role": "practice",
+          "note": "要求視窗內元素互不相同：用次數表，len(count) == k 才算合法。"
+        },
+        {
+          "number": 2841,
+          "role": "practice",
+          "note": "「幾乎唯一」就是不同元素至少 m 種：用次數表，len(count) ≥ m。"
+        },
+        {
+          "number": 1052,
+          "role": "practice",
+          "note": "老闆生氣的分鐘本來就不滿意，用長度 minutes 的視窗找「挽救最多顧客」的位置。"
+        },
+        {
+          "number": 438,
+          "role": "practice",
+          "note": "與 LC 567 同構，但要記錄所有符合的起點，而不是回傳是否存在。"
+        },
+        {
+          "number": 1423,
+          "role": "practice",
+          "note": "取走 k 張牌，等於留下連續的 n−k 張：求長度 n−k 的視窗最小和。"
+        },
+        {
+          "number": 1652,
+          "role": "practice",
+          "note": "環狀陣列：把陣列接長一倍，或用取模處理索引。"
+        },
+        {
+          "number": 2134,
+          "role": "practice",
+          "note": "環狀陣列：視窗長度 = 1 的總數，求視窗內 0 最少的位置。"
+        },
+        {
+          "number": 30,
+          "role": "challenge",
+          "note": "把「單字」當成單位而不是字元：視窗長度 = 單字數 × 單字長度，每個起始偏移各跑一次。"
+        },
+        {
+          "number": 2156,
+          "role": "challenge",
+          "note": "滾動雜湊：視窗右移時用 O(1) 更新雜湊值；注意模運算與冪次的方向。"
+        },
+        {
+          "number": 2953,
+          "role": "challenge",
+          "note": "每個字元恰好 k 次且相鄰字元差 ≤ 2：先按相鄰差拆段，再對「不同字母數」枚舉定長視窗。"
+        }
+      ]
+    },
+    {
+      "id": "longest-window",
+      "title": "不定長視窗・求最長",
+      "order": 2,
+      "viz": "longest",
+      "oneLiner": "合法就繼續往右擴張，不合法才縮左端：每個元素最多進出視窗各一次，所以是 O(n)。",
+      "signals": [
+        "連續子陣列或子字串，而且要求「最長」、「最大長度」",
+        "條件長這樣：「不超過」、「至多 K 種」、「沒有重複」、「最多翻轉 K 個」",
+        "條件有單調性：把視窗縮小，只會讓條件更容易成立"
+      ],
+      "brute": {
+        "idea": "枚舉所有 (起點, 終點)，逐一檢查是否合法，記錄最長的。",
+        "waste": "固定起點時，只要 [i..j] 不合法，更長的 [i..j+1] 也一定不合法，卻還繼續檢查；換下一個起點時又從頭重建視窗。",
+        "cost": "O(n²) ～ O(n³)"
+      },
+      "optimized": {
+        "idea": "右端點只往右走；遇到不合法，只移動左端點直到合法。左端點不必回頭，因為更靠左的起點只會讓視窗更大、更不合法。",
+        "cost": "O(n)：left 與 right 各最多走 n 步"
+      },
+      "state": "剛好能判斷「視窗是否合法」的最少資訊，例如字元次數表、0 的個數、不同種類數。",
+      "invariant": "每輪 while 結束後，items[left..right] 一定合法；所以要等 while 之後才能更新答案。",
+      "requires": "必須有單調性：合法視窗的任何子視窗也合法。條件含負數時（例如元素可為負的「和 ≤ K」），縮小視窗不保證恢復合法，視窗法就失效了。",
+      "article": {
+        "label": "不定長滑動視窗（完整文章）",
+        "href": "/articles/03/02_variable_length_window"
+      },
+      "pitfalls": [
+        {
+          "wrong": "把更新答案放在 while 之前",
+          "right": "更新答案放在 while 之後",
+          "why": "while 之前視窗可能還不合法，會把不合法的長度當成答案。"
+        },
+        {
+          "wrong": "left += 1 之前忘了把 items[left] 從視窗狀態中移除",
+          "right": "先 remove，再 left += 1",
+          "why": "狀態與視窗範圍不一致，之後所有判斷都會錯。"
+        },
+        {
+          "wrong": "每次判斷合法都重新掃描整個視窗",
+          "right": "只維護能增量更新的狀態，讓 valid() 是 O(1)",
+          "why": "valid() 若每次重算，整體會退化回 O(n²)。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 3,
+          "role": "example",
+          "delta": {
+            "state": "各字元在視窗內的次數 count",
+            "add": "count[c] += 1",
+            "remove": "count[s[left]] -= 1",
+            "valid": "count[c] ≤ 1（剛加入的字元沒有重複）",
+            "update": "best = max(best, right − left + 1)",
+            "why": "「沒有重複」就是每個字元最多 1 個，只需要看剛加入的那個字元。"
+          }
+        },
+        {
+          "number": 1004,
+          "role": "example",
+          "delta": {
+            "state": "視窗內 0 的個數 zeros",
+            "add": "x == 0 就 zeros += 1",
+            "remove": "nums[left] == 0 就 zeros -= 1",
+            "valid": "zeros ≤ k",
+            "update": "best = max(best, right − left + 1)",
+            "why": "「最多翻轉 k 個 0」換個說法，就是視窗內最多容許 k 個 0。"
+          }
+        },
+        {
+          "number": 904,
+          "role": "example",
+          "delta": {
+            "state": "各水果種類的數量 count",
+            "add": "count[x] += 1",
+            "remove": "count[y] -= 1，歸零就刪除",
+            "valid": "len(count) ≤ 2",
+            "update": "best = max(best, right − left + 1)",
+            "why": "「最多兩種」就是種類數 ≤ 2；記得歸零時要把種類刪掉，否則種類數會算錯。"
+          }
+        },
+        {
+          "number": 1208,
+          "role": "practice",
+          "note": "每個位置的轉換成本是 |s[i] − t[i]|，成本總和 ≤ maxCost 就合法。"
+        },
+        {
+          "number": 1493,
+          "role": "practice",
+          "note": "視窗內最多容許 1 個 0；因為一定要刪一個元素，答案是視窗長度 − 1。"
+        },
+        {
+          "number": 2024,
+          "role": "practice",
+          "note": "T 與 F 各做一次：視窗內最多容許 k 個「另一種」字元。"
+        },
+        {
+          "number": 1695,
+          "role": "practice",
+          "note": "視窗內元素不重複；要的是視窗內元素和的最大值，不是長度。"
+        },
+        {
+          "number": 2958,
+          "role": "practice",
+          "note": "每個元素出現次數 ≤ k：新加入的元素一超標就縮。"
+        },
+        {
+          "number": 159,
+          "role": "practice",
+          "note": "最多 2 種不同字元，與 LC 904 同構。"
+        },
+        {
+          "number": 340,
+          "role": "practice",
+          "note": "把 2 換成 k，與 LC 159 同構。"
+        },
+        {
+          "number": 3090,
+          "role": "practice",
+          "note": "每個字元最多出現 2 次：新加入的字元一超標就縮。"
+        },
+        {
+          "number": 2730,
+          "role": "practice",
+          "note": "最多一對相鄰相同字元：維護「相鄰相同的對數」。"
+        },
+        {
+          "number": 1658,
+          "role": "practice",
+          "note": "剩下的和 = 總和 − x：改求和恰為「總和 − x」的最長子陣列（元素皆為正數）。"
+        },
+        {
+          "number": 424,
+          "role": "challenge",
+          "note": "合法條件是「視窗長度 − 出現最多的字元的次數 ≤ k」；最多次數只增不減，縮小視窗時不必更新它。"
+        },
+        {
+          "number": 395,
+          "role": "challenge",
+          "note": "枚舉視窗內「不同字元種類數 = m」（1～26），每個 m 各跑一次視窗，要求所有字元次數 ≥ k。"
+        },
+        {
+          "number": 2831,
+          "role": "challenge",
+          "note": "同值元素分組，視窗內「需要刪掉的非目標元素個數」≤ k。"
+        }
+      ]
+    },
+    {
+      "id": "shortest-window",
+      "title": "不定長視窗・求最短",
+      "order": 3,
+      "viz": "shortest",
+      "oneLiner": "一旦合法就立刻縮左端，並且在縮之前先記錄答案：要找的是「剛好還合法」的最短視窗。",
+      "signals": [
+        "連續子陣列或子字串，而且要求「最短」、「最小長度」",
+        "條件長這樣：「和至少為 target」、「包含 t 的所有字元」",
+        "條件有單調性：把視窗擴大，只會讓條件更容易成立（元素皆為非負數）"
+      ],
+      "brute": {
+        "idea": "枚舉所有 (起點, 終點)，在合法的視窗中找最短的。",
+        "waste": "固定起點後，第一個合法的終點就是這個起點的最短答案，後面更長的都沒有意義，卻還繼續檢查。",
+        "cost": "O(n²)"
+      },
+      "optimized": {
+        "idea": "右端擴張到合法為止，然後盡量縮左端；縮到再縮就不合法時，視窗就是以這個 right 為終點的最短合法視窗。",
+        "cost": "O(n)"
+      },
+      "state": "剛好能判斷「視窗是否達標」的最少資訊，例如視窗和、還缺幾種字元。",
+      "invariant": "進入 while 時視窗合法，離開 while 時視窗不合法；所以答案必須在 while「裡面」、縮之前記錄。",
+      "requires": "必須有單調性：合法視窗擴大後仍然合法。元素含負數時，「和 ≥ target」就沒有單調性，視窗法失效（要改用前綴和加單調佇列）。",
+      "article": {
+        "label": "不定長滑動視窗（完整文章）",
+        "href": "/articles/03/02_variable_length_window"
+      },
+      "pitfalls": [
+        {
+          "wrong": "把更新答案放在 while 之後",
+          "right": "放在 while 裡面、移除左端元素之前",
+          "why": "while 結束時視窗已經不合法，那時記錄的長度不是合法答案，還會漏掉最後一個合法視窗。"
+        },
+        {
+          "wrong": "找不到合法視窗時直接回傳 inf",
+          "right": "結束時檢查 best 是否仍是 inf，並回傳題目規定的值（通常是 0 或空字串）",
+          "why": "題目對「不存在」有明確的規定。"
+        },
+        {
+          "wrong": "最長題與最短題的 while 條件寫成一樣",
+          "right": "最長：不合法才縮；最短：合法就縮",
+          "why": "兩者條件剛好相反，見下方的對照表。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 209,
+          "role": "example",
+          "delta": {
+            "state": "視窗和 total",
+            "add": "total += nums[right]",
+            "remove": "total -= nums[left]",
+            "valid": "total ≥ target",
+            "update": "合法時、縮之前：best = min(best, 長度)",
+            "why": "元素皆為正數，視窗越大和越大，所以才能「合法就縮」。"
+          }
+        },
+        {
+          "number": 76,
+          "role": "example",
+          "delta": {
+            "state": "還缺幾種字元 missing，與視窗內各字元次數 have",
+            "add": "have[c] += 1，剛好達標就 missing −= 1",
+            "remove": "離開的字元若原本剛好達標，就 missing += 1",
+            "valid": "missing == 0",
+            "update": "合法時記錄起點與長度",
+            "why": "用 missing 這個計數代替每次比較整張次數表，valid() 才是 O(1)。"
+          }
+        },
+        {
+          "number": 2904,
+          "role": "practice",
+          "note": "視窗內恰有 k 個 1 才合法；合法後盡量縮，長度相同時再比字典序。"
+        },
+        {
+          "number": 1234,
+          "role": "practice",
+          "note": "把「要替換的子字串」當成視窗：視窗外每種字元的次數 ≤ n/4 才合法，求最短。"
+        },
+        {
+          "number": 2875,
+          "role": "challenge",
+          "note": "無限重複的陣列：先扣掉整圈的和，再在兩倍長度的陣列上找最短視窗。"
+        }
+      ]
+    },
+    {
+      "id": "count-window",
+      "title": "不定長視窗・數子陣列個數",
+      "order": 4,
+      "viz": "count",
+      "oneLiner": "固定右端點，數有幾個合法的左端點：視窗 [left, right] 合法，則以 right 結尾的合法子陣列恰有 right − left + 1 個。",
+      "signals": [
+        "連續子陣列或子字串，而且要求「有幾個」、「數量」",
+        "條件長這樣：「乘積小於 K」、「和不超過」、「至多 K 種不同元素」",
+        "題目說「恰好 K」：改寫成「至多 K」減去「至多 K−1」",
+        "注意：「至少」型的計數（如 LC 1358、2962）數法不同，本課不涵蓋"
+      ],
+      "brute": {
+        "idea": "枚舉所有子陣列，逐一檢查並計數。",
+        "waste": "固定終點 right 後，合法的左端點是連續的一段 [left..right]，卻一個一個檢查。",
+        "cost": "O(n²) ～ O(n³)"
+      },
+      "optimized": {
+        "idea": "維護「使視窗合法的最小 left」；以 right 結尾的合法子陣列就是 left..right 中每個起點各一個，共 right − left + 1 個，一次加上去。",
+        "cost": "O(n)"
+      },
+      "state": "剛好能判斷「視窗是否合法」的最少資訊，例如視窗乘積、各整數出現次數。",
+      "invariant": "每輪 while 結束後，items[left..right] 合法，而且 left 是使視窗合法的最小左端點。",
+      "requires": "必須有單調性：合法視窗的任何子視窗也合法，這樣 left 之後的每個起點才都合法。「恰好」本身沒有單調性，要拆成兩個「至多」相減。",
+      "exactly": {
+        "title": "恰好 K 個 = 至多 K 個 − 至多 K−1 個",
+        "body": "「恰好」沒有單調性，不能直接用視窗；但「至多」有。把「至多 K 個」的結果減去「至多 K−1 個」，剩下的就是恰好 K 個。LC 930、LC 992、LC 1248 都是這個套路。"
+      },
+      "article": {
+        "label": "不定長滑動視窗（完整文章）",
+        "href": "/articles/03/02_variable_length_window"
+      },
+      "pitfalls": [
+        {
+          "wrong": "count += 1（只數視窗本身）",
+          "right": "count += right − left + 1",
+          "why": "以 right 結尾的合法子陣列不只一個，left..right 中每個起點都各算一個。"
+        },
+        {
+          "wrong": "乘積題沒有先處理 k ≤ 1",
+          "right": "一開始就判斷 if k <= 1: return 0",
+          "why": "元素都 ≥ 1 時乘積永遠 ≥ 1，不可能小於 k；不處理的話 left 會越過 right。"
+        },
+        {
+          "wrong": "「恰好 K」直接套用視窗",
+          "right": "拆成 at_most(K) − at_most(K−1)",
+          "why": "「恰好」沒有單調性，縮小視窗可能從合法變不合法，視窗的前提就不成立。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 713,
+          "role": "example",
+          "delta": {
+            "state": "視窗內乘積 product",
+            "add": "product *= nums[right]",
+            "remove": "product //= nums[left]",
+            "valid": "product < k",
+            "update": "total += right − left + 1",
+            "why": "這是計數的基本形：不合法就縮，縮完之後一次加上 right − left + 1 個。"
+          }
+        },
+        {
+          "number": 930,
+          "role": "example",
+          "delta": {
+            "state": "視窗內的和 window（二元陣列）",
+            "add": "window += x",
+            "remove": "window −= nums[left]",
+            "valid": "window ≤ g（至多）",
+            "update": "at_most(goal) − at_most(goal − 1)",
+            "why": "「和恰好等於 goal」沒有單調性，所以拆成兩個「至多」相減。"
+          }
+        },
+        {
+          "number": 992,
+          "role": "example",
+          "delta": {
+            "state": "各整數出現次數 count",
+            "add": "count[x] += 1",
+            "remove": "count[y] -= 1，歸零就刪除",
+            "valid": "len(count) ≤ m（至多 m 種）",
+            "update": "at_most(k) − at_most(k − 1)",
+            "why": "與 LC 930 完全同一套路，差別只在「合法」的定義換成種類數。"
+          }
+        },
+        {
+          "number": 2302,
+          "role": "practice",
+          "note": "分數 = 視窗和 × 長度，合法 = 分數 < k，兩者都能 O(1) 維護。"
+        },
+        {
+          "number": 3258,
+          "role": "practice",
+          "note": "合法 = 0 的個數 ≤ k 或 1 的個數 ≤ k（兩個條件成立任一個即可）。"
+        },
+        {
+          "number": 2743,
+          "role": "practice",
+          "note": "合法 = 視窗內沒有重複字元。"
+        },
+        {
+          "number": 1248,
+          "role": "challenge",
+          "note": "把奇數當成 1、偶數當成 0，就變成 LC 930。"
+        },
+        {
+          "number": 2762,
+          "role": "challenge",
+          "note": "合法 = 視窗內最大值 − 最小值 ≤ 2；需要單調佇列或有序容器維護最大與最小。"
+        },
+        {
+          "number": 3261,
+          "role": "challenge",
+          "note": "條件與 LC 3258 相同，但要回答區間查詢：先用視窗預處理每個位置的合法邊界，再用前綴和回答查詢。"
+        }
+      ]
+    }
+  ]
+}

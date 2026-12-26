@@ -1,0 +1,338 @@
+{
+ "id": "greedy-interval",
+ "problem": "LC 435 · 無重疊區間",
+ "statement": "區間 [[1, 2], [2, 3], [3, 4], [1, 3]]，最少要移除幾個，剩下的才互不重疊？",
+ "cells": [
+  "1-2",
+  "2-3",
+  "1-3",
+  "3-4"
+ ],
+ "legend": "格子是依「結束時間」排序後的區間；下面一列是保留（✓）或移除（✗）。粗框是正在看的區間，藍色是保留的。",
+ "phases": {
+  "sort": {
+   "label": "依結束時間排序",
+   "tone": "gray"
+  },
+  "loop": {
+   "label": "看下一個區間",
+   "tone": "gray"
+  },
+  "check": {
+   "label": "跟上一個保留的重疊嗎？",
+   "tone": "orange"
+  },
+  "keep": {
+   "label": "保留",
+   "tone": "green"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "sort",
+   "marks": [],
+   "cls": {},
+   "note": "依結束時間排序：[[1, 2], [2, 3], [1, 3], [3, 4]]。結束得越早，越不會擋到後面的區間。",
+   "state": "排序後",
+   "answer": "進行中",
+   "row2": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "aux": "end = −∞，keep = 0"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "看區間 [1, 2]。",
+   "state": "keep = 0",
+   "answer": "進行中",
+   "row2": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "aux": "end = −∞，keep = 0"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "開始 1 ≥ end −∞：不重疊。",
+   "state": "keep = 0",
+   "answer": "進行中",
+   "row2": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "aux": "end = −∞，keep = 0"
+  },
+  {
+   "phase": "keep",
+   "marks": [
+    {
+     "at": 0,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b"
+   },
+   "note": "保留它。keep = 1，end = 2。",
+   "state": "keep = 1",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "",
+    "",
+    ""
+   ],
+   "aux": "end = 2，keep = 1"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "看區間 [2, 3]。",
+   "state": "keep = 1",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "",
+    "",
+    ""
+   ],
+   "aux": "end = 2，keep = 1"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "開始 2 ≥ end 2：不重疊。",
+   "state": "keep = 1",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "",
+    "",
+    ""
+   ],
+   "aux": "end = 2，keep = 1"
+  },
+  {
+   "phase": "keep",
+   "marks": [
+    {
+     "at": 1,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "b"
+   },
+   "note": "保留它。keep = 2，end = 3。",
+   "state": "keep = 2",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "✓",
+    "",
+    ""
+   ],
+   "aux": "end = 3，keep = 2"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "hot"
+   },
+   "note": "看區間 [1, 3]。",
+   "state": "keep = 2",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "✓",
+    "",
+    ""
+   ],
+   "aux": "end = 3，keep = 2"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "x"
+   },
+   "note": "開始 1 < end 3：重疊，這個區間要移除。",
+   "state": "keep = 2",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "✓",
+    "✗",
+    ""
+   ],
+   "aux": "end = 3，keep = 2"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "3": "hot"
+   },
+   "note": "看區間 [3, 4]。",
+   "state": "keep = 2",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "✓",
+    "✗",
+    ""
+   ],
+   "aux": "end = 3，keep = 2"
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "3": "hot"
+   },
+   "note": "開始 3 ≥ end 3：不重疊。",
+   "state": "keep = 2",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "✓",
+    "✗",
+    ""
+   ],
+   "aux": "end = 3，keep = 2"
+  },
+  {
+   "phase": "keep",
+   "marks": [
+    {
+     "at": 3,
+     "label": "i",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "3": "b"
+   },
+   "note": "保留它。keep = 3，end = 4。",
+   "state": "keep = 3",
+   "answer": "進行中",
+   "row2": [
+    "✓",
+    "✓",
+    "✗",
+    "✓"
+   ],
+   "aux": "end = 4，keep = 3"
+  },
+  {
+   "phase": "done",
+   "marks": [],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "3": "b"
+   },
+   "note": "保留 3 個，要移除 4 − 3 = 1 個。",
+   "state": "結束",
+   "answer": "答案 = 1",
+   "row2": [
+    "✓",
+    "✓",
+    "✗",
+    "✓"
+   ],
+   "aux": "end = 4，keep = 3"
+  }
+ ],
+ "row2Label": "保留 ✓ / 移除 ✗",
+ "result": 1
+}

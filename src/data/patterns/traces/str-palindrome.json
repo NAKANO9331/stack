@@ -1,0 +1,431 @@
+{
+ "id": "str-palindrome",
+ "problem": "LC 5 · 最長回文子字串（中心擴展）",
+ "statement": "字串 \"babad\"，找最長的回文子字串。每個中心往兩邊長。",
+ "cells": [
+  "b",
+  "a",
+  "b",
+  "a",
+  "d"
+ ],
+ "legend": "藍色是目前這個中心長出來的回文範圍，粗框是正在比較的左右兩端，綠色是目前最長的回文。",
+ "phases": {
+  "loop": {
+   "label": "換下一個中心",
+   "tone": "gray"
+  },
+  "expand": {
+   "label": "兩邊一樣，往外長",
+   "tone": "orange"
+  },
+  "record": {
+   "label": "更新最長",
+   "tone": "green"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 0,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "中心 0（第 0 個字）：從 l = 0，r = 0 開始。",
+   "state": "最長 \"b\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "expand",
+   "marks": [
+    {
+     "at": 0,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 0,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a"
+   },
+   "note": "s[0] = s[0] = \"b\"：一樣，往外長。",
+   "state": "最長 \"b\"",
+   "answer": "進行中",
+   "aux": "目前回文 = \"b\""
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "中心 1（字與字之間）：從 l = 0，r = 1 開始。",
+   "state": "最長 \"b\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "hot"
+   },
+   "note": "中心 2（第 1 個字）：從 l = 1，r = 1 開始。",
+   "state": "最長 \"b\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "expand",
+   "marks": [
+    {
+     "at": 1,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 1,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "a"
+   },
+   "note": "s[1] = s[1] = \"a\"：一樣，往外長。",
+   "state": "最長 \"b\"",
+   "answer": "進行中",
+   "aux": "目前回文 = \"a\""
+  },
+  {
+   "phase": "expand",
+   "marks": [
+    {
+     "at": 0,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 2,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "a"
+   },
+   "note": "s[0] = s[2] = \"b\"：一樣，往外長。",
+   "state": "最長 \"b\"",
+   "answer": "進行中",
+   "aux": "目前回文 = \"bab\""
+  },
+  {
+   "phase": "record",
+   "marks": [],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b"
+   },
+   "note": "這個中心長出長度 3 的回文 \"bab\"，比之前長，更新。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 2,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "hot",
+    "2": "b"
+   },
+   "note": "中心 3（字與字之間）：從 l = 1，r = 2 開始。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 2,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "hot"
+   },
+   "note": "中心 4（第 2 個字）：從 l = 2，r = 2 開始。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "expand",
+   "marks": [
+    {
+     "at": 2,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 2,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "a"
+   },
+   "note": "s[2] = s[2] = \"b\"：一樣，往外長。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中",
+   "aux": "目前回文 = \"b\""
+  },
+  {
+   "phase": "expand",
+   "marks": [
+    {
+     "at": 1,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 3,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "a",
+    "2": "a",
+    "3": "a"
+   },
+   "note": "s[1] = s[3] = \"a\"：一樣，往外長。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中",
+   "aux": "目前回文 = \"aba\""
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 3,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "hot"
+   },
+   "note": "中心 5（字與字之間）：從 l = 2，r = 3 開始。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 3,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "hot"
+   },
+   "note": "中心 6（第 3 個字）：從 l = 3，r = 3 開始。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "expand",
+   "marks": [
+    {
+     "at": 3,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 3,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "a"
+   },
+   "note": "s[3] = s[3] = \"a\"：一樣，往外長。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中",
+   "aux": "目前回文 = \"a\""
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 3,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 4,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "3": "hot"
+   },
+   "note": "中心 7（字與字之間）：從 l = 3，r = 4 開始。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 4,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 4,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "4": "hot"
+   },
+   "note": "中心 8（第 4 個字）：從 l = 4，r = 4 開始。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中"
+  },
+  {
+   "phase": "expand",
+   "marks": [
+    {
+     "at": 4,
+     "label": "l",
+     "pos": "top"
+    },
+    {
+     "at": 4,
+     "label": "r",
+     "pos": "bottom"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b",
+    "4": "a"
+   },
+   "note": "s[4] = s[4] = \"d\"：一樣，往外長。",
+   "state": "最長 \"bab\"",
+   "answer": "進行中",
+   "aux": "目前回文 = \"d\""
+  },
+  {
+   "phase": "done",
+   "marks": [],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b"
+   },
+   "note": "所有中心都試過，答案是 \"bab\"。",
+   "state": "結束",
+   "answer": "答案 = bab"
+  }
+ ],
+ "result": "bab"
+}

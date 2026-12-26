@@ -1,0 +1,20 @@
+from collections import deque
+
+
+def update_matrix(mat):
+    m, n = len(mat), len(mat[0])
+    dist = [[-1] * n for _ in range(m)]
+    q = deque()
+    for i in range(m):
+        for j in range(n):
+            if mat[i][j] == 0:                    # 所有的 0 同時當作起點，反過來找每個 1 離 0 多遠
+                dist[i][j] = 0
+                q.append((i, j))
+    while q:
+        i, j = q.popleft()
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ni, nj = i + di, j + dj
+            if 0 <= ni < m and 0 <= nj < n and dist[ni][nj] < 0:
+                dist[ni][nj] = dist[i][j] + 1
+                q.append((ni, nj))
+    return dist

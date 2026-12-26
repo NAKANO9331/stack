@@ -1,0 +1,476 @@
+{
+ "id": "same-direction",
+ "problem": "LC 26 · 刪除有序陣列中的重複項",
+ "statement": "有序陣列 [0, 0, 1, 1, 1, 2]，原地刪除重複的數，回傳新長度。",
+ "cells": [
+  0,
+  0,
+  1,
+  1,
+  1,
+  2
+ ],
+ "legend": "藍色是已經保留的部分（slow 之前），粗框是 fast 正在看的數，綠色是寫入後的位置。",
+ "phases": {
+  "loop": {
+   "label": "fast 往前看",
+   "tone": "gray"
+  },
+  "check": {
+   "label": "判斷要不要保留",
+   "tone": "orange"
+  },
+  "write": {
+   "label": "寫入並前進",
+   "tone": "green"
+  },
+  "done": {
+   "label": "完成",
+   "tone": "dark"
+  }
+ },
+ "steps": [
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 0,
+     "label": "slow=fast"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "fast = 0，看 nums[0] = 0。",
+   "state": "slow = 0",
+   "answer": "新長度 = 0",
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 0,
+     "label": "slow=fast"
+    }
+   ],
+   "cls": {
+    "0": "hot"
+   },
+   "note": "slow == 0，第一個數一定保留，保留。",
+   "state": "slow = 0",
+   "answer": "新長度 = 0",
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "write",
+   "marks": [
+    {
+     "at": 1,
+     "label": "slow"
+    },
+    {
+     "at": 0,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "b"
+   },
+   "note": "把 0 寫到位置 0，slow 前進到 1。",
+   "state": "slow = 1",
+   "answer": "新長度 = 1",
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "slow=fast"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "fast = 1，看 nums[1] = 0。",
+   "state": "slow = 1",
+   "answer": "新長度 = 1",
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 1,
+     "label": "slow=fast"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "hot"
+   },
+   "note": "0 = 已保留的最後一個 0，重複，跳過。",
+   "state": "slow = 1",
+   "answer": "新長度 = 1",
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 1,
+     "label": "slow"
+    },
+    {
+     "at": 2,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "fast = 2，看 nums[2] = 1。",
+   "state": "slow = 1",
+   "answer": "新長度 = 1",
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 1,
+     "label": "slow"
+    },
+    {
+     "at": 2,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "2": "hot"
+   },
+   "note": "1 ≠ 已保留的最後一個 0，保留。",
+   "state": "slow = 1",
+   "answer": "新長度 = 1",
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "write",
+   "marks": [
+    {
+     "at": 2,
+     "label": "slow=fast"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "b",
+    "2": "hot"
+   },
+   "note": "把 1 寫到位置 1，slow 前進到 2。",
+   "state": "slow = 2",
+   "answer": "新長度 = 2",
+   "cells": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "slow"
+    },
+    {
+     "at": 3,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "3": "hot"
+   },
+   "note": "fast = 3，看 nums[3] = 1。",
+   "state": "slow = 2",
+   "answer": "新長度 = 2",
+   "cells": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "slow"
+    },
+    {
+     "at": 3,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "3": "hot"
+   },
+   "note": "1 = 已保留的最後一個 1，重複，跳過。",
+   "state": "slow = 2",
+   "answer": "新長度 = 2",
+   "cells": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "slow"
+    },
+    {
+     "at": 4,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "4": "hot"
+   },
+   "note": "fast = 4，看 nums[4] = 1。",
+   "state": "slow = 2",
+   "answer": "新長度 = 2",
+   "cells": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "slow"
+    },
+    {
+     "at": 4,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "4": "hot"
+   },
+   "note": "1 = 已保留的最後一個 1，重複，跳過。",
+   "state": "slow = 2",
+   "answer": "新長度 = 2",
+   "cells": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "loop",
+   "marks": [
+    {
+     "at": 2,
+     "label": "slow"
+    },
+    {
+     "at": 5,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "5": "hot"
+   },
+   "note": "fast = 5，看 nums[5] = 2。",
+   "state": "slow = 2",
+   "answer": "新長度 = 2",
+   "cells": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "check",
+   "marks": [
+    {
+     "at": 2,
+     "label": "slow"
+    },
+    {
+     "at": 5,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "5": "hot"
+   },
+   "note": "2 ≠ 已保留的最後一個 1，保留。",
+   "state": "slow = 2",
+   "answer": "新長度 = 2",
+   "cells": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "write",
+   "marks": [
+    {
+     "at": 3,
+     "label": "slow"
+    },
+    {
+     "at": 5,
+     "label": "fast",
+     "pos": "top"
+    }
+   ],
+   "cls": {
+    "0": "a",
+    "1": "a",
+    "2": "b",
+    "5": "hot"
+   },
+   "note": "把 2 寫到位置 2，slow 前進到 3。",
+   "state": "slow = 3",
+   "answer": "新長度 = 3",
+   "cells": [
+    0,
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "phase": "done",
+   "marks": [
+    {
+     "at": 3,
+     "label": "slow"
+    }
+   ],
+   "cls": {
+    "0": "b",
+    "1": "b",
+    "2": "b"
+   },
+   "note": "fast 走完了，slow = 3 就是新長度，前 3 個是 [0, 1, 2]。",
+   "state": "結束",
+   "answer": "新長度 = 3",
+   "cells": [
+    0,
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
+  }
+ ],
+ "result": 3
+}

@@ -1,0 +1,389 @@
+{
+  "topic": {
+    "id": "shortest-path",
+    "title": "最短路徑",
+    "viz": "trace",
+    "summary": "最短路徑的核心動作只有一個：「鬆弛」——如果經過某個點，能讓另一個點更近，就更新。三種演算法差別只在「用什麼順序鬆弛」：Dijkstra 永遠先處理最近的，Bellman-Ford 一輪一輪全部試，Floyd 一個一個加入中轉站。",
+    "deltaColumns": [
+      {
+        "key": "dist",
+        "label": "dist 的意思"
+      },
+      {
+        "key": "relax",
+        "label": "怎麼鬆弛"
+      },
+      {
+        "key": "order",
+        "label": "處理順序"
+      },
+      {
+        "key": "ret",
+        "label": "回傳什麼"
+      }
+    ],
+    "compareColumns": [
+      {
+        "key": "goal",
+        "label": "回答什麼"
+      },
+      {
+        "key": "cost",
+        "label": "時間"
+      },
+      {
+        "key": "use",
+        "label": "什麼時候用"
+      }
+    ],
+    "compare": [
+      {
+        "pattern": "dijkstra",
+        "cells": {
+          "goal": "一個起點，到所有點的最短距離",
+          "cost": "O((n + m) log n)",
+          "use": "邊權都不是負的，點很多的時候"
+        }
+      },
+      {
+        "pattern": "bellman-ford",
+        "cells": {
+          "goal": "一個起點，限制「最多走幾條邊」的最短距離",
+          "cost": "O(k × m)",
+          "use": "有步數限制、或邊權可以是負的"
+        }
+      },
+      {
+        "pattern": "floyd",
+        "cells": {
+          "goal": "所有點對之間的最短距離",
+          "cost": "O(n³)",
+          "use": "點很少（n ≤ 400），要查很多對"
+        }
+      }
+    ],
+    "copy": {
+      "code": "三個演算法的核心都是「鬆弛」：d[i][j] > d[i][k] + d[k][j]，就改成後者。差別只在鬆弛的順序。",
+      "delta": "同一個模板，不同的題目。差別只在下面這幾欄。",
+      "compare": "三種寫法差在：回答什麼、時間、什麼時候用。",
+      "vizHint": "一步一步走，下面一列是目前已知的最短距離，右邊亮起來的程式碼就是這一步正在做的事；注意「鬆弛」讓距離變小的瞬間。"
+    }
+  },
+  "patterns": [
+    {
+      "id": "dijkstra",
+      "title": "最短路徑・Dijkstra",
+      "order": 1,
+      "viz": "dijkstra",
+      "oneLiner": "用小根堆永遠先處理「目前離起點最近」的點：它的距離已經不可能再變短，就用它去鬆弛鄰居。",
+      "signals": [
+        "有權重的圖（或網格），要找起點到各點的最短距離、最短時間、最小花費",
+        "邊權都不是負的",
+        "「最大機率」、「最少時間」這類也可以套（把相加換成相乘、換成取 max）"
+      ],
+      "brute": {
+        "idea": "用 DFS 枚舉所有路徑，取最短的。",
+        "waste": "路徑數是指數級；而且同一個點被很多路徑重複走過。",
+        "cost": "指數級"
+      },
+      "optimized": {
+        "idea": "每次從堆裡取出離起點最近的點 u，用它鬆弛所有鄰居；更近了就把新距離放進堆。已經過期的紀錄（比目前已知的距離還大）直接略過。",
+        "cost": "O((n + m) log n)"
+      },
+      "state": "dist[x]：目前已知的最短距離；heap：還沒處理的 (距離, 點)。",
+      "invariant": "從堆裡取出的點，距離一定已經是最短（因為邊權不是負的，之後不可能更短）。",
+      "requires": "邊權必須 ≥ 0；有負權邊，已確定的點可能被後來的路徑超過，Dijkstra 就錯了（要改用 Bellman-Ford）。",
+      "article": {
+        "label": "Dijkstra（完整文章）",
+        "href": "/articles/08/04_dijkstra"
+      },
+      "pitfalls": [
+        {
+          "wrong": "取出時沒有檢查是不是舊紀錄",
+          "right": "if d > dist[u]: continue",
+          "why": "同一個點可能被放進堆多次，舊的紀錄不處理，會重複做很多沒用的工作。"
+        },
+        {
+          "wrong": "有負權邊還用 Dijkstra",
+          "right": "改用 Bellman-Ford",
+          "why": "已經「確定」的點，可能被後來帶負權的路徑超過。"
+        },
+        {
+          "wrong": "圖是無向的，只建一個方向",
+          "right": "兩個方向都要加",
+          "why": "（LC 1514、1976）無向邊等於兩條有向邊。"
+        },
+        {
+          "wrong": "求「最大機率」直接用大根堆又忘了取負",
+          "right": "堆裡存負的機率，或直接用 −p",
+          "why": "Python 的 heapq 只有小根堆。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 743,
+          "role": "example",
+          "delta": {
+            "dist": "起點到每個點的最短時間",
+            "relax": "d + w < dist[v]",
+            "order": "小根堆，近的先",
+            "ret": "dist 的最大值（全部收到的時間）；有點到不了 −1",
+            "why": "最標準的模板：訊號要傳到所有點，答案是最遠的那個。"
+          }
+        },
+        {
+          "number": 1514,
+          "role": "example",
+          "delta": {
+            "dist": "起點到每個點的最大成功機率",
+            "relax": "p × w > best[v]",
+            "order": "大根堆（存負數），機率大的先",
+            "ret": "best[end]",
+            "why": "把「相加」換成「相乘」、「取小」換成「取大」，結構完全一樣。"
+          }
+        },
+        {
+          "number": 1976,
+          "role": "example",
+          "delta": {
+            "dist": "起點到每個點的最短時間，外加 ways：最短路徑的條數",
+            "relax": "更短：條數重來；一樣短：條數累加",
+            "order": "小根堆，近的先",
+            "ret": "ways[n − 1] % (10⁹ + 7)",
+            "why": "鬆弛的時候順便維護一個數量：更短就覆蓋，一樣短就相加。"
+          }
+        },
+        {
+          "number": 2642,
+          "role": "practice",
+          "note": "設計圖類別：addEdge 加邊，shortestPath 每次呼叫一次 Dijkstra。"
+        },
+        {
+          "number": 2045,
+          "role": "practice",
+          "note": "第二短時間：每個點記錄「最短」與「嚴格第二短」兩個距離，BFS／Dijkstra 同時更新。"
+        },
+        {
+          "number": 1786,
+          "role": "practice",
+          "note": "先從終點跑一次 Dijkstra 得到每點離終點的距離，再依距離由小到大做 DP，只能走向距離更小的點。"
+        },
+        {
+          "number": 3341,
+          "role": "practice",
+          "note": "網格 Dijkstra：進入格子的時間是 max(目前時間, 該格最早可進入時間) + 1。"
+        },
+        {
+          "number": 2577,
+          "role": "practice",
+          "note": "網格 Dijkstra：不能原地等待，要來回走，所以到達時間要考慮奇偶性。"
+        },
+        {
+          "number": 1368,
+          "role": "practice",
+          "note": "沿箭頭走代價 0、否則代價 1：用 0-1 BFS（雙端佇列）或 Dijkstra。"
+        },
+        {
+          "number": 2290,
+          "role": "practice",
+          "note": "移除障礙物代價 1、空格代價 0：同樣是 0-1 BFS。"
+        },
+        {
+          "number": 3112,
+          "role": "challenge",
+          "note": "訪問消失節點：Dijkstra 的同時，到達時間必須小於該節點消失的時間。"
+        },
+        {
+          "number": 2092,
+          "role": "challenge",
+          "note": "知曉秘密的專家：依時間分組；同一時間內，從已知秘密的人做 BFS／並查集，沒連到的要還原。"
+        }
+      ],
+      "markers": [
+        "loop",
+        "pop",
+        "stale",
+        "relax",
+        "push",
+        "done"
+      ]
+    },
+    {
+      "id": "bellman-ford",
+      "title": "最短路徑・Bellman-Ford（限制步數）",
+      "order": 2,
+      "viz": "bellman-ford",
+      "oneLiner": "一輪一輪地把「所有邊」都鬆弛一遍：第 i 輪之後，dist 就是「最多走 i 條邊」的最短距離。",
+      "signals": [
+        "題目限制「最多經過 K 站、最多 K 條邊」",
+        "邊權可能是負的",
+        "狀態有「步數」或「時間」這一維，可以逐步往下推"
+      ],
+      "brute": {
+        "idea": "用 DFS 枚舉所有不超過 K 條邊的路徑。",
+        "waste": "同一個點在不同路徑中被重複走過很多次。",
+        "cost": "指數級"
+      },
+      "optimized": {
+        "idea": "做 K + 1 輪：每一輪都用「上一輪」的 dist 鬆弛所有邊，結果寫進新的陣列 nxt。",
+        "cost": "O(K × m)"
+      },
+      "state": "dist[x]：目前這一輪內，到 x 的最小花費；nxt：下一輪的結果。",
+      "invariant": "第 i 輪結束後，dist[x] 是「最多走 i 條邊」到 x 的最小花費。",
+      "requires": "圖不能有「可以無限變小」的負環；限制是「邊數（或時間）」這種可以逐輪推進的量。",
+      "article": {
+        "label": "Bellman-Ford（完整文章）",
+        "href": "/articles/08/05_bellman_ford"
+      },
+      "pitfalls": [
+        {
+          "wrong": "直接在 dist 上原地更新",
+          "right": "更新寫進 nxt 複製出來的陣列",
+          "why": "原地更新會讓同一輪連續搭好幾班，超過限制的步數。"
+        },
+        {
+          "wrong": "輪數寫成 K",
+          "right": "K 個中轉站 = K + 1 班，要做 K + 1 輪",
+          "why": "（LC 787）中轉站數與邊數差 1。"
+        },
+        {
+          "wrong": "用 Dijkstra 套有步數限制的題目",
+          "right": "改用 Bellman-Ford，或把狀態擴充成 (點, 步數)",
+          "why": "最便宜的路不一定滿足步數限制。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 787,
+          "role": "example",
+          "delta": {
+            "dist": "最多搭 i 班，到每個城市的最小花費",
+            "relax": "dist[u] + w < nxt[v]（用上一輪的 dist）",
+            "order": "共 K + 1 輪，每輪鬆弛所有邊",
+            "ret": "dist[dst]；到不了 −1",
+            "why": "最標準的模板：「最多 K 條邊」直接對應輪數。"
+          }
+        },
+        {
+          "number": 1928,
+          "role": "example",
+          "delta": {
+            "dist": "dp[t][v]：恰好花 t 分鐘到城市 v 的最小費用",
+            "relax": "dp[t − w][u] + passing_fees[v]",
+            "order": "時間 t 由小到大；每個 t 試所有邊",
+            "ret": "所有 t 中 dp[t][n − 1] 的最小值",
+            "why": "把「輪數」換成「時間」：用時間當第一維，一層一層往上推；每到一個城市要付通行費。"
+          }
+        },
+        {
+          "number": 1129,
+          "role": "practice",
+          "note": "紅藍交替的最短路徑：狀態是 (點, 上一條邊的顏色)，用 BFS 一層一層走。"
+        }
+      ],
+      "markers": [
+        "round",
+        "copy",
+        "relax",
+        "commit",
+        "done"
+      ]
+    },
+    {
+      "id": "floyd",
+      "title": "最短路徑・Floyd（所有點對）",
+      "order": 3,
+      "viz": "floyd",
+      "oneLiner": "三層迴圈：中轉站 k 放最外層，對每一對 (i, j) 問「經過 k 會比較近嗎」；跑完，就是所有點對的最短距離。",
+      "signals": [
+        "點很少（n ≤ 400），要的是「任意兩點之間」的最短距離",
+        "要查很多對的距離、或要判斷任意兩點是否可達",
+        "要找「距離在某範圍內的點」的數量"
+      ],
+      "brute": {
+        "idea": "對每個點各跑一次 Dijkstra（或 BFS）。",
+        "waste": "其實不是不行，但程式比較長；點很少時，三層迴圈更簡單。",
+        "cost": "O(n × (n + m) log n)"
+      },
+      "optimized": {
+        "idea": "把「中轉站」放在最外層，逐個加入：第 k 輪結束後，d[i][j] 就是「只允許經過 0 到 k 當中轉站」的最短距離。",
+        "cost": "O(n³)"
+      },
+      "state": "d[i][j]：目前已知，i 到 j 的最短距離。",
+      "invariant": "第 k 輪結束後，d[i][j] 是只經過編號 ≤ k 的中轉站時的最短距離。",
+      "requires": "n 要夠小（n³ 能跑完）；沒有負環。",
+      "article": {
+        "label": "Floyd-Warshall（完整文章）",
+        "href": "/articles/08/06_floyd_warshall"
+      },
+      "pitfalls": [
+        {
+          "wrong": "把 k 放在最內層",
+          "right": "k 一定要在最外層",
+          "why": "k 放內層，就不是「一個一個加入中轉站」，結果會錯。"
+        },
+        {
+          "wrong": "無向圖只設定一個方向",
+          "right": "d[u][v] 與 d[v][u] 都要設定",
+          "why": "（LC 1334）無向邊是雙向的。"
+        },
+        {
+          "wrong": "距離初始值用很大的整數，相加後溢位",
+          "right": "用 float(\"inf\")，或判斷不是無限大才相加",
+          "why": "INF + INF 在固定寬度整數的語言裡會溢位。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 1334,
+          "role": "example",
+          "delta": {
+            "dist": "d[i][j]：i 到 j 的最短距離（無向）",
+            "relax": "d[i][k] + d[k][j] < d[i][j]",
+            "order": "k 在最外層",
+            "ret": "距離 ≤ 閾值的城市最少的那個（同樣少取編號大的）",
+            "why": "標準模板跑完之後，再統計每個點的「可達鄰居數」。"
+          }
+        },
+        {
+          "number": 1462,
+          "role": "example",
+          "delta": {
+            "dist": "reach[i][j]：i 是不是 j 的先修課（真假）",
+            "relax": "reach[i][k] 且 reach[k][j]，就把 reach[i][j] 設成真",
+            "order": "k 在最外層",
+            "ret": "每個查詢 reach[a][b]",
+            "why": "把「相加取最小」換成「且／或」，就是傳遞閉包。"
+          }
+        },
+        {
+          "number": 2976,
+          "role": "example",
+          "delta": {
+            "dist": "d[x][y]：字母 x 變成字母 y 的最小成本（26 個字母當作 26 個點）",
+            "relax": "d[i][k] + d[k][j] < d[i][j]",
+            "order": "k 在最外層（只有 26 個點）",
+            "ret": "每個位置的成本加總；有位置變不了 −1",
+            "why": "先把「字母轉換」建成一張只有 26 個點的圖，再逐位查表。"
+          }
+        },
+        {
+          "number": 2959,
+          "role": "practice",
+          "note": "關閉分部：枚舉保留哪些分部（n ≤ 10），對保留的做 Floyd，檢查任意兩點距離是否都 ≤ maxDistance。"
+        },
+        {
+          "number": 2977,
+          "role": "challenge",
+          "note": "轉換字串的最小成本 II：把字串當作點，先用 Floyd 算最小轉換成本，再用 DP 決定怎麼把整個字串切段。"
+        }
+      ],
+      "markers": [
+        "init",
+        "loop",
+        "relax",
+        "done"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1199 @@
+/* 技巧課程頁。顏色與字型來自 globals.css 的設計變數（與文章頁同一套）。 */
+
+.pt-page {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg);
+  scroll-behavior: smooth;
+  /* 依實際寬度（扣掉側邊欄）切換版面 */
+  container-type: inline-size;
+}
+
+.pt-layout {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 24px 120px;
+}
+
+.pt-kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pt-title {
+  margin-top: 8px;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.pt-lede {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.pt-section {
+  margin-top: 56px;
+}
+
+.pt-section > h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.pt-sub {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-3);
+}
+
+.pt-section-body {
+  margin-top: 18px;
+}
+
+/* ---------- 關鍵卡 ---------- */
+
+.pt-keycard {
+  margin-top: 32px;
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--bg-subtle);
+}
+
+.pt-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.pt-key {
+  margin-top: 8px;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.pt-facts {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pt-facts h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.pt-facts * + h3 {
+  margin-top: 16px;
+}
+
+.pt-facts p,
+.pt-facts li {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.pt-facts ul {
+  padding-left: 1.1em;
+}
+
+.pt-facts li + li {
+  margin-top: 4px;
+}
+
+@container (max-width: 640px) {
+  .pt-facts {
+    grid-template-columns: 1fr;
+  }
+  .pt-keycard {
+    padding: 22px;
+  }
+}
+
+/* ---------- 暴力解 → 瓶頸 → 優化 ---------- */
+
+.pt-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pt-step {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.pt-step.is-good {
+  border-color: rgba(0, 113, 227, 0.35);
+  background: var(--accent-soft);
+}
+
+.pt-step h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.pt-step p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.pt-cost {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+@container (max-width: 700px) {
+  .pt-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 互動演示 ---------- */
+
+.pt-viz {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.pt-viz-head {
+  padding: 18px 22px 0;
+}
+
+.pt-viz-problem {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pt-viz-statement {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.pt-viz-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.pt-viz-left {
+  padding: 8px 22px 22px;
+  min-width: 0;
+}
+
+.pt-viz-right {
+  padding: 12px 0;
+  background: var(--bg-subtle);
+  border-left: 1px solid var(--line);
+  min-width: 0;
+}
+
+@container (max-width: 760px) {
+  .pt-viz-body {
+    grid-template-columns: 1fr;
+  }
+  .pt-viz-right {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.pt-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 14px;
+}
+
+.pt-cell-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+}
+
+.pt-ptr {
+  height: 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--accent);
+}
+
+.pt-cell {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text-3);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.pt-cell.in-window {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pt-cell.is-best {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(36, 138, 61, 0.28);
+}
+
+.pt-idx {
+  font-size: 0.7rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-legend {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.pt-status {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.pt-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--text-3);
+}
+
+.pt-chip.add { background: var(--accent); }
+.pt-chip.check { background: #b25000; }
+.pt-chip.update { background: var(--green); }
+.pt-chip.shrink { background: #d70015; }
+.pt-chip.done { background: var(--text); }
+
+.pt-state-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.pt-state-row strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pt-note {
+  min-height: 3.3em;
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.pt-code-cap {
+  padding: 0 18px 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.pt-code {
+  margin: 0;
+  padding: 6px 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+/* 面板窄時長行（多半是註解）自動換行，不必橫向捲動；接續的那幾行多縮排 4 格，看得出是同一行 */
+.pt-line {
+  display: block;
+  padding: 0 18px 0 calc(18px + 4ch);
+  text-indent: -4ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-left: 3px solid transparent;
+}
+
+.pt-line.is-active {
+  background: rgba(0, 113, 227, 0.12);
+  border-left-color: var(--accent);
+}
+
+.pt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.pt-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.pt-btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+.pt-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pt-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pt-btn.primary:hover:not(:disabled) {
+  background: #0058b0;
+}
+
+.pt-range {
+  flex: 1 1 140px;
+  accent-color: var(--accent);
+}
+
+.pt-count {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 程式碼分頁 ---------- */
+
+.pt-tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pt-tab {
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.pt-tab[aria-selected='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.pt-lang {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.pt-lang button {
+  padding: 6px 12px;
+  border: none;
+  background: var(--bg);
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.pt-lang button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.pt-codewrap .code-block {
+  margin: 0;
+}
+
+.pt-hint {
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+/* ---------- 表格（差異對照、比較） ---------- */
+
+.pt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.pt-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.pt-table.narrow {
+  min-width: 520px;
+}
+
+.pt-table th,
+.pt-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--line);
+}
+
+.pt-table tr:last-child td {
+  border-bottom: none;
+}
+
+.pt-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-3);
+  background: var(--bg-subtle);
+}
+
+.pt-table td {
+  color: var(--text);
+}
+
+.pt-table td.same {
+  color: var(--text-3);
+}
+
+.pt-table td.diff {
+  font-weight: 500;
+  background: var(--accent-soft);
+}
+
+.pt-table .pt-mono {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.pt-table a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pt-table a:hover {
+  text-decoration: underline;
+}
+
+.pt-table tr.is-current td {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.pt-table .pt-ptitle-sub {
+  font-size: 0.8rem;
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.pt-caption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.pt-whys {
+  margin-top: 16px;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.pt-whys li {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.pt-whys strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- 題單 ---------- */
+
+.pt-progress {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-role {
+  margin-top: 28px;
+}
+
+.pt-role h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pt-role-sub {
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+.pt-plist {
+  margin-top: 10px;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.pt-problem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.pt-problem.done {
+  background: var(--accent-soft);
+  border-color: rgba(0, 113, 227, 0.3);
+}
+
+.pt-problem input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.pt-problem input[type='checkbox']:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.pt-ptitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.pt-ptitle a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pt-ptitle a:hover {
+  text-decoration: underline;
+}
+
+.pt-problem.done .pt-ptitle a {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.pt-pnum {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-badge.premium {
+  background: #fff4e5;
+  color: #b25000;
+}
+
+.pt-pnote {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* ---------- 辨識器 ---------- */
+
+.pt-rec {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.pt-rec-trail {
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pt-trail-item {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+.pt-rec-q {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.pt-rec-help {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-3);
+}
+
+.pt-rec-opts {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.pt-opt {
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.pt-opt:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pt-rec-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pt-result {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+
+.pt-result.none {
+  background: var(--bg-subtle);
+}
+
+.pt-result h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pt-result p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.pt-linkbtn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+}
+
+.pt-linkbtn:hover {
+  background: #0058b0;
+}
+
+/* ---------- 卡片、導覽 ---------- */
+
+.pt-cards {
+  display: grid;
+  gap: 12px;
+}
+
+.pt-card {
+  display: block;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.pt-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pt-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pt-card p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.pt-card-meta {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+.pt-nav {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pt-nav .pt-card.next {
+  text-align: right;
+  grid-column: 2;
+}
+
+.pt-nav-label {
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+@container (max-width: 560px) {
+  .pt-nav {
+    grid-template-columns: 1fr;
+  }
+  .pt-nav .pt-card.next {
+    grid-column: 1;
+  }
+}
+
+/* ---------- 陷阱、提示框 ---------- */
+
+.pt-pits {
+  display: grid;
+  gap: 12px;
+}
+
+.pt-pit {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.pt-pit p + p {
+  margin-top: 4px;
+}
+
+.pt-pit .wrong::before {
+  content: '✗ ';
+  font-weight: 700;
+  color: #d70015;
+}
+
+.pt-pit .right::before {
+  content: '✓ ';
+  font-weight: 700;
+  color: var(--green);
+}
+
+.pt-pit .why {
+  color: var(--text-3);
+}
+
+.pt-callout {
+  padding: 18px 20px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--bg-subtle);
+}
+
+.pt-callout h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pt-callout p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.pt-links {
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+
+.pt-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pt-links a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-cell,
+  .pt-card,
+  .pt-problem {
+    transition: none;
+  }
+}
+
+/* ---- 二分搜尋演示 ---- */
+.pt-cell.pt-sv-no {
+  background: rgba(215, 0, 21, 0.08);
+  border-color: rgba(215, 0, 21, 0.45);
+  color: var(--text-2);
+}
+.pt-cell.pt-sv-yes {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.pt-cell.pt-sv-unknown {
+  background: var(--bg);
+  border-color: var(--line-strong);
+  color: var(--text);
+  font-weight: 600;
+}
+.pt-cell.is-mid {
+  box-shadow: 0 0 0 2px var(--text);
+}
+.pt-cell.is-sentinel {
+  border-style: dashed;
+  font-weight: 400;
+}
+.pt-chip.sv-loop { background: var(--text-3); }
+.pt-chip.sv-mid { background: var(--accent); }
+.pt-chip.sv-check { background: #b25000; }
+.pt-chip.sv-right { background: var(--green); }
+.pt-chip.sv-left { background: #d70015; }
+.pt-chip.sv-done { background: var(--text); }
+
+/* ---- 學習路線 ---- */
+.pt-prereq {
+  margin: 16px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.pt-prereq a { color: var(--accent); font-weight: 600; }
+
+.pt-path-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.pt-path-next a { color: var(--accent); }
+
+.pt-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.pt-stage h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.pt-stage-sum { margin: 0 0 10px; color: var(--text-3); font-size: 0.9rem; line-height: 1.6; }
+.pt-nodes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pt-node {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.pt-node.planned { background: var(--bg-subtle); }
+.pt-node-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.pt-node-title { font-weight: 700; }
+.pt-node-tag {
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-3);
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.pt-node-tag.ready { color: #fff; background: var(--accent); border-color: var(--accent); }
+.pt-node-why, .pt-node-after, .pt-node-fallback { margin: 6px 0 0; font-size: 0.88rem; color: var(--text-2); line-height: 1.65; }
+.pt-node-after { color: var(--text-3); }
+.pt-node-fallback a { color: var(--accent); }
+.pt-lessons { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.pt-lessons a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  text-decoration: none;
+  color: var(--text);
+}
+.pt-lessons a:hover { background: var(--accent-soft); }
+.pt-lessons a.is-full .pt-lesson-prog { color: var(--green); font-weight: 600; }
+.pt-lesson-no {
+  flex: none;
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 0.75rem; font-weight: 700;
+}
+.pt-lesson-title { flex: 1; min-width: 0; font-size: 0.92rem; }
+.pt-lesson-prog { flex: none; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-3); }
+
+/* 二分搜尋的格子較多（含哨兵），演示改成上下排列：格子一整列，程式碼在下面 */
+.pt-viz.pt-sv .pt-viz-body { grid-template-columns: 1fr; }
+.pt-viz.pt-sv .pt-viz-right { border-left: none; border-top: 1px solid var(--line); }
+
+/* ---- 通用軌跡演示 ---- */
+.pt-chip.tone-blue { background: var(--accent); }
+.pt-chip.tone-orange { background: #b25000; }
+.pt-chip.tone-green { background: var(--green); }
+.pt-chip.tone-red { background: #d70015; }
+.pt-chip.tone-dark { background: var(--text); }
+.pt-chip.tone-gray { background: var(--text-3); }
+.pt-aux {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-2);
+  overflow-x: auto;
+}
+.pt-row2 { margin-top: 10px; }
+.pt-row2-label { margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--text-3); }
+.pt-cell.pt-cell-empty { border-style: dashed; color: var(--text-3); background: transparent; }
+
+/* ---- 學習模組：各頁共用的版面 ---- */
+.pt-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.pt-crumbs > * + *::before {
+  content: '›';
+  margin: 0 8px;
+  color: var(--line-strong);
+  font-weight: 400;
+}
+.pt-crumbs a { color: var(--accent); }
+.pt-crumbs a:hover { text-decoration: underline; }
+
+.pt-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+@container (max-width: 640px) {
+  .pt-entries { grid-template-columns: 1fr; }
+}
+.pt-entry .pt-card-meta { color: var(--accent); font-weight: 600; }
+
+.pt-node-title a { color: inherit; }
+.pt-node-title a:hover { color: var(--accent); }
+
+.pt-card-prog { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.pt-card-prog.is-full { color: var(--green); font-weight: 600; }
+
+/* ---- 課程頁：分區標題與本課目錄 ---- */
+.pt-anchor,
+.pt-section { scroll-margin-top: 64px; }
+
+.pt-zone {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  scroll-margin-top: 64px;
+}
+.pt-zone-no {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+.pt-zone em { font-style: normal; font-weight: 500; letter-spacing: 0; color: var(--text-3); }
+.pt-zone + .pt-section,
+.pt-zone + .pt-anchor { margin-top: 16px; }
+
+.pt-toc {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 4px 6px;
+  align-items: center;
+  overflow-x: auto;
+  padding: 8px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.pt-toc-title,
+.pt-toc-zlabel { display: none; }
+.pt-toc-zone { display: contents; }
+.pt-toc a {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 980px;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.pt-toc a:hover { background: var(--bg-subtle); }
+.pt-toc a.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+/* 夠寬時：目錄移到右側，固定不動 */
+@container (min-width: 1180px) {
+  .pt-lesson {
+    display: grid;
+    grid-template-columns: minmax(0, 880px) 190px;
+    column-gap: 40px;
+    justify-content: center;
+    align-items: start;
+  }
+  .pt-lesson > .pt-layout { grid-column: 1; grid-row: 1; margin: 0; }
+  .pt-toc {
+    grid-column: 2;
+    grid-row: 1;
+    top: 56px;
+    margin-top: 56px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    overflow: visible;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border-bottom: 0;
+  }
+  .pt-toc-title { display: block; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; color: var(--text-3); }
+  .pt-toc-zone { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+  .pt-toc-zlabel { display: block; padding: 0 12px; font-size: 0.72rem; font-weight: 700; color: var(--text-3); }
+  .pt-toc a { padding: 5px 12px; border-radius: 8px; white-space: normal; }
+}

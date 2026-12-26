@@ -1,0 +1,488 @@
+{
+  "topic": {
+    "id": "dp",
+    "title": "動態規劃",
+    "viz": "trace",
+    "summary": "動態規劃就是「把大問題拆成小問題，每個小問題只算一次、存起來」。學會它只要回答四件事：dp 的意思是什麼、起點是什麼、怎麼從小問題推到大問題、順序怎麼排。",
+    "deltaColumns": [
+      {
+        "key": "state",
+        "label": "dp 的意思"
+      },
+      {
+        "key": "trans",
+        "label": "怎麼轉移"
+      },
+      {
+        "key": "order",
+        "label": "算的順序"
+      },
+      {
+        "key": "ret",
+        "label": "答案在哪"
+      }
+    ],
+    "compareColumns": [
+      {
+        "key": "state",
+        "label": "dp 的樣子"
+      },
+      {
+        "key": "ask",
+        "label": "要問自己什麼"
+      },
+      {
+        "key": "use",
+        "label": "適合的題目"
+      }
+    ],
+    "compare": [
+      {
+        "pattern": "dp-linear",
+        "cells": {
+          "state": "一維：dp[i] = 前 i 個的答案",
+          "ask": "第 i 個要不要選？它跟前面哪幾個有關？",
+          "use": "爬樓梯、打家劫舍、股票、路徑計數"
+        }
+      },
+      {
+        "pattern": "knapsack",
+        "cells": {
+          "state": "一維：dp[j] = 容量（或和）為 j 的答案",
+          "ask": "每個物品能用幾次？決定迴圈方向",
+          "use": "分割子集、目標和、零錢兌換"
+        }
+      },
+      {
+        "pattern": "seq-dp",
+        "cells": {
+          "state": "二維：dp[i][j] = 兩個序列各取前 i、前 j 個",
+          "ask": "最後一個字一樣嗎？不一樣時丟哪一邊？",
+          "use": "最長公共子序列、編輯距離、最長子陣列"
+        }
+      }
+    ],
+    "copy": {
+      "code": "三個技巧都在填表：先決定 dp 的意思，再寫起點，最後用「已經算好的格子」推出新的格子。",
+      "delta": "同一個模板，不同的題目。差別只在下面這幾欄。",
+      "compare": "三種寫法差在：dp 的樣子、要問自己什麼、適合哪類題目。",
+      "vizHint": "一步一步走，下方一列是目前的 dp 表，粗框是這一步正在算的格子，右邊亮起來的程式碼就是這一步正在做的事。"
+    }
+  },
+  "patterns": [
+    {
+      "id": "dp-linear",
+      "title": "動態規劃・一維線性 DP",
+      "order": 1,
+      "viz": "dp-linear",
+      "oneLiner": "定義 dp[i] 為「只考慮前 i 個」的答案；第 i 個只有幾種選擇，每種選擇都對應到前面已經算好的 dp。",
+      "signals": [
+        "題目是一排東西，要做最多／最少／幾種方法",
+        "每個位置只有「選或不選」、「走一步或兩步」這類少數幾種選擇",
+        "暴力遞迴會一直重複算同樣的子問題"
+      ],
+      "brute": {
+        "idea": "遞迴嘗試每個位置的每種選擇。",
+        "waste": "同一個「前 i 個」的答案被不同的路徑重複算了很多次，次數隨 n 指數成長。",
+        "cost": "O(2ⁿ)"
+      },
+      "optimized": {
+        "idea": "把每個「前 i 個」的答案存進 dp：由小到大填表，每一格只算一次，用前面的格子推出來。",
+        "cost": "O(n)"
+      },
+      "state": "dp[i]：只考慮前 i 個時的答案；起點 dp[0]（或 dp[1]）要自己寫出來。",
+      "invariant": "算 dp[i] 的時候，它依賴的格子（i−1、i−2…）都已經算好。",
+      "requires": "要有「最優子結構」與「無後效性」：前 i 個的最佳解，只靠前面格子的答案就能決定，不需要知道前面是怎麼走過來的。",
+      "article": {
+        "label": "動態規劃（完整文章）",
+        "href": "/articles/02/04_dynamic_programming"
+      },
+      "pitfalls": [
+        {
+          "wrong": "不寫 dp 的意思，直接寫轉移式",
+          "right": "先用一句話寫出：dp[i] 代表什麼",
+          "why": "意思不清楚，轉移式就沒有依據；錯的 dp 定義是最常見的錯誤。"
+        },
+        {
+          "wrong": "起點只寫 dp[0]",
+          "right": "把轉移用到的最小下標都寫出來（例如 dp[0] 與 dp[1]）",
+          "why": "dp[i] 依賴 dp[i−2] 時，沒有 dp[1] 就會從 i = 2 開始算錯。"
+        },
+        {
+          "wrong": "陣列長度開 n，下標差一",
+          "right": "開 n + 1，dp[i] 對應 nums[i − 1]",
+          "why": "多一格放「0 個」的狀態，起點才自然。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 198,
+          "role": "example",
+          "delta": {
+            "state": "dp[i]：前 i 間房最多能偷多少",
+            "trans": "max(dp[i−1]，dp[i−2] + nums[i−1])",
+            "order": "i 由小到大",
+            "ret": "dp[n]",
+            "why": "最標準的「選或不選」：偷第 i 間就不能偷第 i−1 間。"
+          }
+        },
+        {
+          "number": 70,
+          "role": "example",
+          "delta": {
+            "state": "dp[i]：爬到第 i 階的方法數",
+            "trans": "dp[i−1] + dp[i−2]",
+            "order": "i 由小到大",
+            "ret": "dp[n]",
+            "why": "沒有「選或不選」，只有「最後一步走 1 階或 2 階」，兩種方法數相加。"
+          }
+        },
+        {
+          "number": 746,
+          "role": "example",
+          "delta": {
+            "state": "dp[i]：到達第 i 階的最小花費",
+            "trans": "min(dp[i−1] + cost[i−1]，dp[i−2] + cost[i−2])",
+            "order": "i 由小到大",
+            "ret": "dp[n]（站在頂端）",
+            "why": "把方法數換成最小花費，相加換成取 min；花費記在「離開」的那一階。"
+          }
+        },
+        {
+          "number": 213,
+          "role": "practice",
+          "note": "環狀的房子：第一間和最後一間不能同時偷，拆成「不偷最後一間」與「不偷第一間」兩次 LC 198 取較大。"
+        },
+        {
+          "number": 740,
+          "role": "practice",
+          "note": "先統計每個數的總和，排序後就變成「相鄰的數不能同時選」的打家劫舍。"
+        },
+        {
+          "number": 2466,
+          "role": "practice",
+          "note": "dp[i]：長度為 i 的好字串個數，由 i − zero 與 i − one 轉移過來。"
+        },
+        {
+          "number": 91,
+          "role": "practice",
+          "note": "dp[i]：前 i 個字的解碼方法數；最後一個字單獨解碼，或最後兩個字一起解碼。"
+        },
+        {
+          "number": 62,
+          "role": "practice",
+          "note": "二維網格，dp[i][j] = dp[i−1][j] + dp[i][j−1]，只要上一列就夠了。"
+        },
+        {
+          "number": 64,
+          "role": "practice",
+          "note": "和 LC 62 一樣的順序，把相加換成「取較小的來源再加上自己的數字」。"
+        },
+        {
+          "number": 931,
+          "role": "practice",
+          "note": "下降路徑：dp[i][j] 來自上一列的三個位置，取最小。"
+        },
+        {
+          "number": 121,
+          "role": "practice",
+          "note": "股票只能買賣一次：維護「到目前為止的最低價」，答案是今天價格減最低價的最大值。"
+        },
+        {
+          "number": 122,
+          "role": "practice",
+          "note": "可以買賣多次：狀態分成「持有」與「不持有」兩個，每天由前一天轉移。"
+        },
+        {
+          "number": 309,
+          "role": "practice",
+          "note": "多一個「冷凍期」狀態：賣出的隔天不能買進，狀態分成持有、剛賣出、可買入。"
+        },
+        {
+          "number": 2140,
+          "role": "challenge",
+          "note": "倒著做：dp[i] 從 i 到結尾的最大分數，要嘛解這題（跳到 i + brainpower + 1），要嘛跳過。"
+        },
+        {
+          "number": 983,
+          "role": "challenge",
+          "note": "以「天數」為下標，這天不用出門就等於前一天，出門就取三種票價的最小值。"
+        },
+        {
+          "number": 2369,
+          "role": "challenge",
+          "note": "dp[i]：前 i 個數能不能有效劃分；最後 2 個或最後 3 個，是否構成合法的一組。"
+        }
+      ],
+      "markers": [
+        "base",
+        "loop",
+        "transition",
+        "done"
+      ]
+    },
+    {
+      "id": "knapsack",
+      "title": "動態規劃・背包",
+      "order": 2,
+      "viz": "knapsack",
+      "oneLiner": "一排物品，每個物品選或不選，容量（或和）有上限：dp[j] 記「容量為 j 時的最佳答案」，逐個物品更新整個 dp。",
+      "signals": [
+        "要從一堆數裡「挑一些」湊出某個和、某個容量",
+        "每個物品的選擇只有「要」與「不要」（0/1），或可以重複選（完全背包）",
+        "問能不能湊出、有幾種方法、最少要幾個"
+      ],
+      "brute": {
+        "idea": "枚舉每個物品選或不選的所有組合。",
+        "waste": "不同的組合常常得到同樣的「和」，卻被當成不同的情況各算一次。",
+        "cost": "O(2ⁿ)"
+      },
+      "optimized": {
+        "idea": "只記「和（容量）」：dp[j] 表示湊出 j 的結果。每放入一個物品，就更新整個 dp。",
+        "cost": "O(n × 容量)"
+      },
+      "state": "dp[j]：容量為 j（或和為 j）時的答案；常見是 True／False、方法數、最少個數。",
+      "invariant": "處理完前 k 個物品後，dp 只考慮這 k 個物品。",
+      "requires": "容量（和）要夠小，才能開得出陣列；物品的選擇彼此獨立。",
+      "article": {
+        "label": "動態規劃（完整文章）",
+        "href": "/articles/02/04_dynamic_programming"
+      },
+      "pitfalls": [
+        {
+          "wrong": "0/1 背包的容量由小到大",
+          "right": "由大到小",
+          "why": "由小到大會讓同一個物品被用好幾次，那是完全背包。"
+        },
+        {
+          "wrong": "完全背包的容量由大到小",
+          "right": "由小到大",
+          "why": "完全背包要允許同一個物品重複使用，更新時要用到「這一輪已經更新過」的格子。"
+        },
+        {
+          "wrong": "求「方法數」卻把 dp 開成 True／False",
+          "right": "開成數字，初始 dp[0] = 1",
+          "why": "（LC 494）要累加每種來源的方法數，而不是只問能不能。"
+        },
+        {
+          "wrong": "求最少個數，初始值用 0",
+          "right": "初始值用「無限大」，只有 dp[0] = 0",
+          "why": "（LC 322）0 會被誤認為「不用硬幣就能湊出」。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 416,
+          "role": "example",
+          "delta": {
+            "state": "dp[j]：能不能湊出和 j",
+            "trans": "dp[j] = dp[j] 或 dp[j − x]",
+            "order": "物品逐個放；j 由大到小（0/1）",
+            "ret": "dp[總和 / 2]",
+            "why": "最標準的 0/1 背包：總和一半就是背包容量。"
+          }
+        },
+        {
+          "number": 494,
+          "role": "example",
+          "delta": {
+            "state": "dp[j]：湊出和 j 的方法數",
+            "trans": "dp[j] += dp[j − x]",
+            "order": "物品逐個放；j 由大到小（0/1）",
+            "ret": "dp[(總和 + target) / 2]",
+            "why": "先用數學把「加減號」改成「挑出正數的一堆」，再變成「方法數」的 0/1 背包。"
+          }
+        },
+        {
+          "number": 322,
+          "role": "example",
+          "delta": {
+            "state": "dp[j]：湊出金額 j 最少要幾枚",
+            "trans": "dp[j] = min(dp[j], dp[j − c] + 1)",
+            "order": "硬幣逐種放；j 由小到大（完全）",
+            "ret": "dp[amount]，無限大則 −1",
+            "why": "完全背包：每種硬幣可以用很多次，所以 j 由小到大。"
+          }
+        },
+        {
+          "number": 518,
+          "role": "practice",
+          "note": "和 LC 322 同樣的完全背包，但求「方法數」：dp[j] += dp[j − c]，硬幣在外層（組合）。"
+        },
+        {
+          "number": 1049,
+          "role": "practice",
+          "note": "把石頭分成兩堆，差最小：背包求「最接近總和一半」的湊得出的和。"
+        },
+        {
+          "number": 279,
+          "role": "practice",
+          "note": "完全背包：物品是所有完全平方數，求湊出 n 的最少個數。"
+        },
+        {
+          "number": 377,
+          "role": "practice",
+          "note": "和 LC 518 的差別只在迴圈順序：把「金額」放外層，就是排列數。"
+        },
+        {
+          "number": 1155,
+          "role": "practice",
+          "note": "分組背包：每顆骰子是一組，組內選一個面；dp[i][j] 為前 i 顆骰子和為 j 的方法數。"
+        },
+        {
+          "number": 474,
+          "role": "challenge",
+          "note": "二維容量（0 的個數與 1 的個數）：每個字串是物品，兩個維度都由大到小。"
+        },
+        {
+          "number": 1235,
+          "role": "challenge",
+          "note": "依結束時間排序，dp[i] = max(不做第 i 份工作，做它並加上「結束時間 ≤ 開始時間」的最後一份的 dp)，那一份用二分找。"
+        }
+      ],
+      "markers": [
+        "init",
+        "loop",
+        "update",
+        "done"
+      ]
+    },
+    {
+      "id": "seq-dp",
+      "title": "動態規劃・兩個序列的 DP",
+      "order": 3,
+      "viz": "seq-dp",
+      "oneLiner": "兩個字串（陣列）互相比較：dp[i][j] 記「第一個取前 i 個、第二個取前 j 個」的答案，只看最後一個字是否一樣。",
+      "signals": [
+        "兩個字串或兩個陣列要比較：最長公共、最少編輯、能不能交錯",
+        "答案和「兩邊各取一段前綴」有關",
+        "最後一個元素一樣或不一樣，決定了怎麼轉移"
+      ],
+      "brute": {
+        "idea": "遞迴比較兩個字串的第一個字，一樣就一起往後，不一樣就試所有丟法。",
+        "waste": "同一組「剩下的兩段」會被不同的路徑重複比較。",
+        "cost": "O(2ⁿ⁺ᵐ)"
+      },
+      "optimized": {
+        "idea": "用二維表 dp[i][j]：一樣就看左上角，不一樣就看上方與左方。每格只算一次。",
+        "cost": "O(n × m)"
+      },
+      "state": "dp[i][j]：a 的前 i 個字與 b 的前 j 個字的答案（長度、最少操作數…）。第 0 列與第 0 行是「有一邊為空」。",
+      "invariant": "算 dp[i][j] 時，上方、左方、左上角三格都已經算好。",
+      "requires": "子序列要保持順序、子陣列要連續；轉移只能依賴「前綴」，不能依賴中間的片段。",
+      "article": {
+        "label": "動態規劃（完整文章）",
+        "href": "/articles/02/04_dynamic_programming"
+      },
+      "pitfalls": [
+        {
+          "wrong": "下標沒有偏移 1",
+          "right": "dp[i][j] 對應 a[i − 1]、b[j − 1]",
+          "why": "多開一列一行來放「空字串」，才不需要特判邊界。"
+        },
+        {
+          "wrong": "編輯距離只寫 dp[0][0] = 0",
+          "right": "第一列 dp[0][j] = j，第一行 dp[i][0] = i",
+          "why": "（LC 72）空字串變成長度 j 的字串，要插入 j 個字。"
+        },
+        {
+          "wrong": "「子陣列」題目照搬「子序列」的轉移",
+          "right": "不一樣時直接是 0，不能跳過",
+          "why": "（LC 718）子陣列必須連續；不一樣就中斷，所以要另外記錄最大值。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 1143,
+          "role": "example",
+          "delta": {
+            "state": "dp[i][j]：兩個字串前綴的最長公共子序列長度",
+            "trans": "一樣：左上角 + 1；不一樣：max(上方，左方)",
+            "order": "i、j 由小到大",
+            "ret": "dp[n][m]",
+            "why": "最標準的模板。"
+          }
+        },
+        {
+          "number": 72,
+          "role": "example",
+          "delta": {
+            "state": "dp[i][j]：word1 前 i 個字變成 word2 前 j 個字的最少操作",
+            "trans": "一樣：左上角；不一樣：1 + min(替換、刪除、插入)",
+            "order": "i、j 由小到大",
+            "ret": "dp[n][m]",
+            "why": "把「取 max」換成「取 min + 1」，並且第一列第一行要先填好。"
+          }
+        },
+        {
+          "number": 718,
+          "role": "example",
+          "delta": {
+            "state": "dp[i][j]：以 nums1[i−1]、nums2[j−1] 結尾的最長公共子陣列",
+            "trans": "一樣：左上角 + 1；不一樣：0",
+            "order": "i、j 由小到大",
+            "ret": "所有 dp[i][j] 的最大值",
+            "why": "要求「連續」，所以不一樣就歸零，答案不在最後一格，要邊算邊記最大值。"
+          }
+        },
+        {
+          "number": 583,
+          "role": "practice",
+          "note": "刪除操作：答案 = n + m − 2 × LCS。"
+        },
+        {
+          "number": 712,
+          "role": "practice",
+          "note": "和 LC 583 一樣，但每個字的代價是 ASCII 值：LCS 改成「公共子序列的最大 ASCII 和」。"
+        },
+        {
+          "number": 1035,
+          "role": "practice",
+          "note": "不相交的線其實就是 LCS。"
+        },
+        {
+          "number": 115,
+          "role": "practice",
+          "note": "dp[i][j]：s 的前 i 個字中，t 的前 j 個字出現幾次：一樣時可以選用或不選用。"
+        },
+        {
+          "number": 516,
+          "role": "practice",
+          "note": "區間 DP：dp[i][j] 是 s[i..j] 的最長回文子序列，端點一樣就往內縮。"
+        },
+        {
+          "number": 647,
+          "role": "practice",
+          "note": "區間 DP：dp[i][j] 表示 s[i..j] 是不是回文，由 dp[i+1][j−1] 轉移。"
+        },
+        {
+          "number": 300,
+          "role": "practice",
+          "note": "一維序列 DP：dp[i] = 以 nums[i] 結尾的最長遞增子序列；進階做法是二分。"
+        },
+        {
+          "number": 97,
+          "role": "challenge",
+          "note": "dp[i][j]：s1 前 i 個與 s2 前 j 個，能否交錯組成 s3 的前 i + j 個。"
+        },
+        {
+          "number": 673,
+          "role": "challenge",
+          "note": "在 LIS 上多記一個「方法數」，同長度的要累加。"
+        },
+        {
+          "number": 354,
+          "role": "challenge",
+          "note": "依寬度排序、同寬度時高度由大到小，再對高度做 LIS（二分）。"
+        }
+      ],
+      "markers": [
+        "loop",
+        "check",
+        "match",
+        "skip",
+        "done"
+      ]
+    }
+  ]
+}

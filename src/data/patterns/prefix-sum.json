@@ -1,0 +1,428 @@
+{
+  "topic": {
+    "id": "prefix-sum",
+    "title": "前綴和與差分",
+    "summary": "先花 O(n) 做一次預處理，之後每次查詢區間和（前綴和）或每次區間修改（差分）都只要 O(1)。兩者是互逆的運算。",
+    "viz": "trace",
+    "deltaColumns": [
+      {
+        "key": "build",
+        "label": "預處理建什麼"
+      },
+      {
+        "key": "use",
+        "label": "查詢（修改）怎麼用"
+      },
+      {
+        "key": "ret",
+        "label": "回傳什麼"
+      }
+    ],
+    "compareColumns": [
+      {
+        "key": "idea",
+        "label": "核心想法"
+      },
+      {
+        "key": "cost",
+        "label": "預處理／每次操作"
+      },
+      {
+        "key": "use",
+        "label": "適合的題目"
+      }
+    ],
+    "compare": [
+      {
+        "pattern": "prefix-range",
+        "cells": {
+          "idea": "pre[i] = 前 i 個數的和，區間和 = pre[r+1] − pre[l]",
+          "cost": "O(n) / O(1)",
+          "use": "大量區間和查詢、左右兩側和相等"
+        }
+      },
+      {
+        "pattern": "prefix-hash",
+        "cells": {
+          "idea": "用雜湊表記住「出現過的前綴和（或餘數）」，找 pre[j] − pre[i] = k 的配對",
+          "cost": "O(n) / O(1)",
+          "use": "子陣列和等於 k、整除、0 與 1 個數相同"
+        }
+      },
+      {
+        "pattern": "difference-array",
+        "cells": {
+          "idea": "diff[l] += v，diff[r+1] −= v，最後做一次前綴和還原",
+          "cost": "O(n) / O(1) 修改",
+          "use": "大量區間加減，最後才讀結果"
+        }
+      }
+    ],
+    "copy": {
+      "code": "三個技巧都在做同一件事：把「區間」變成「兩個端點的差」，讓每次操作只碰兩個位置。",
+      "delta": "同一個模板，不同的題目。差別只在下面這幾欄。",
+      "compare": "三種寫法差在：核心想法、成本、適合哪類題目。",
+      "vizHint": "一步一步走，下方的表格會顯示目前建好的陣列（或雜湊表），右邊亮起來的程式碼就是這一步正在做的事。"
+    }
+  },
+  "patterns": [
+    {
+      "id": "prefix-range",
+      "title": "前綴和・快速查區間和",
+      "order": 1,
+      "viz": "prefix-range",
+      "oneLiner": "先算好 pre[i] = 前 i 個數的和，任何區間 [l, r] 的和都是 pre[r+1] − pre[l]，一次減法搞定。",
+      "signals": [
+        "要查詢很多次「某個區間的和」",
+        "要比較某個位置「左邊的和」與「右邊的和」",
+        "題目說資料是不可變的（沒有修改，只有查詢）"
+      ],
+      "brute": {
+        "idea": "每次查詢都從 l 加到 r。",
+        "waste": "不同的查詢會重複加同樣的元素；區間和其實是兩個「從頭開始的和」相減。",
+        "cost": "每次 O(n)，q 次查詢 O(n × q)"
+      },
+      "optimized": {
+        "idea": "預處理 pre，pre[0] = 0，pre[i + 1] = pre[i] + nums[i]；查詢 sum(l, r) = pre[r + 1] − pre[l]。",
+        "cost": "預處理 O(n)，每次查詢 O(1)"
+      },
+      "state": "pre 的長度是 n + 1，pre[i] 代表前 i 個數（nums[0..i−1]）的和。",
+      "invariant": "pre[i + 1] − pre[i] = nums[i]；任何區間和都是兩個前綴和相減。",
+      "requires": "要查詢的是「可相減」的量（和、個數、異或）；max / min 不能相減，需要別的做法。",
+      "pitfalls": [
+        {
+          "wrong": "pre 的長度開成 n",
+          "right": "開成 n + 1，pre[0] = 0",
+          "why": "多一格才能統一處理「從 0 開始」的區間，不必特判 l = 0。"
+        },
+        {
+          "wrong": "sum(l, r) = pre[r] − pre[l]",
+          "right": "sum(l, r) = pre[r + 1] − pre[l]",
+          "why": "pre[i] 是前 i 個數，所以要包含 nums[r] 就要用 pre[r + 1]。"
+        },
+        {
+          "wrong": "二維前綴和少減了重疊的角落",
+          "right": "加上左上角 pre[r1][c1]",
+          "why": "減去上方和左方時，左上角被減了兩次（LC 304）。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 303,
+          "role": "example",
+          "delta": {
+            "build": "一維 pre，長度 n + 1",
+            "use": "pre[r + 1] − pre[l]",
+            "ret": "區間和",
+            "why": "最標準的模板，包成 class：建構時預處理，查詢時 O(1)。"
+          }
+        },
+        {
+          "number": 304,
+          "role": "example",
+          "delta": {
+            "build": "二維 pre，大小 (m + 1) × (n + 1)",
+            "use": "四個角：右下 − 上方 − 左方 + 左上",
+            "ret": "矩形和",
+            "why": "從一維推到二維：多減了一次的左上角要補回來。"
+          }
+        },
+        {
+          "number": 724,
+          "role": "example",
+          "delta": {
+            "build": "先算總和 total（或邊掃邊維護 left）",
+            "use": "left == total − left − nums[i]",
+            "ret": "最左邊的中心下標，沒有則 −1",
+            "why": "不用建整個 pre：左邊的和邊掃邊累加，右邊的和 = 總和 − 左邊 − 自己。"
+          }
+        },
+        {
+          "number": 238,
+          "role": "practice",
+          "note": "前綴積與後綴積：answer[i] = 左邊所有數的積 × 右邊所有數的積，不用除法。"
+        },
+        {
+          "number": 2270,
+          "role": "practice",
+          "note": "和 LC 724 一樣：枚舉分割點，左邊的和 ≥ 右邊的和就計數。"
+        },
+        {
+          "number": 2559,
+          "role": "practice",
+          "note": "先把「首尾都是母音」的字串標成 1，建前綴和，每次查詢 O(1)。"
+        },
+        {
+          "number": 1314,
+          "role": "practice",
+          "note": "二維前綴和，每個格子取邊界範圍內的矩形和，注意邊界要用 min / max 夾住。"
+        },
+        {
+          "number": 3427,
+          "role": "practice",
+          "note": "長度為 n 的陣列，每個位置的子陣列是 [max(0, i − nums[i]), i]，用前綴和算和。"
+        },
+        {
+          "number": 1749,
+          "role": "practice",
+          "note": "最大絕對值和 = 最大前綴和 − 最小前綴和（含空前綴 0）。"
+        },
+        {
+          "number": 2055,
+          "role": "challenge",
+          "note": "把「盤子」的位置記下來，預處理每個位置左邊／右邊最近的盤子，再用前綴和算盤子之間的蠟燭數。"
+        },
+        {
+          "number": 2615,
+          "role": "challenge",
+          "note": "排序之後，每個位置到其他位置的距離和，可以用前綴和 O(1) 算出來。"
+        }
+      ],
+      "markers": [
+        "loop",
+        "build",
+        "query"
+      ]
+    },
+    {
+      "id": "prefix-hash",
+      "title": "前綴和 + 雜湊表",
+      "order": 2,
+      "viz": "prefix-hash",
+      "oneLiner": "子陣列和 = pre[j] − pre[i]：掃到 j 時，只要問雜湊表「前面有幾個 pre[i] = pre[j] − k」，就知道有幾個子陣列和為 k。",
+      "signals": [
+        "求「和等於 k」的子陣列個數或最長長度",
+        "要整除（和 % k == 0）、「0 與 1 個數相同」這類差值條件",
+        "陣列裡有負數，滑動視窗不能用"
+      ],
+      "brute": {
+        "idea": "枚舉所有 (i, j) 組合，各自算區間和。",
+        "waste": "對每個 j，其實只需要知道「前面有沒有 pre[i] = pre[j] − k」，而不需要把每個 i 都檢查一遍。",
+        "cost": "O(n²)"
+      },
+      "optimized": {
+        "idea": "一邊掃一邊維護雜湊表：key 是前綴和，value 是出現次數（或最早的下標）。每走到 j，查 pre[j] − k，再把 pre[j] 放進去。",
+        "cost": "O(n)"
+      },
+      "state": "cnt（雜湊表）：目前為止每種前綴和出現的次數；cnt[0] = 1 代表「空前綴」。",
+      "invariant": "處理 j 的時候，雜湊表裡只有 j 之前的前綴和，所以配對的 i 一定在 j 左邊。",
+      "requires": "條件可以改寫成「兩個前綴值的關係」（相減、同餘）；有負數時也成立，這是它比滑動視窗強的地方。",
+      "pitfalls": [
+        {
+          "wrong": "忘了 cnt[0] = 1",
+          "right": "一開始就放入空前綴",
+          "why": "從 index 0 開始的子陣列需要配對「空前綴 0」。"
+        },
+        {
+          "wrong": "先放入 pre[j] 再查詢",
+          "right": "先查詢，再放入",
+          "why": "k = 0 時會把自己和自己配成一對。"
+        },
+        {
+          "wrong": "取餘數時沒處理負數",
+          "right": "用 (x % k + k) % k（Python 的 % 本來就非負）",
+          "why": "C++ / Java 的負數取餘是負的，會把同餘的值分到不同的 key（LC 974）。"
+        },
+        {
+          "wrong": "求最長長度時，每次都覆蓋下標",
+          "right": "只記錄第一次出現的下標",
+          "why": "越早出現，子陣列越長（LC 525）。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 560,
+          "role": "example",
+          "delta": {
+            "build": "cnt：前綴和 → 出現次數",
+            "use": "ans += cnt[pre − k]",
+            "ret": "個數 ans",
+            "why": "最標準的「和為 k」：個數要累加次數。"
+          }
+        },
+        {
+          "number": 974,
+          "role": "example",
+          "delta": {
+            "build": "cnt：前綴和 % k → 出現次數",
+            "use": "ans += cnt[pre % k]",
+            "ret": "個數 ans",
+            "why": "「整除」 ↔ 「前綴和同餘」：兩個前綴和對 k 同餘，它們中間的區間和就是 k 的倍數。"
+          }
+        },
+        {
+          "number": 525,
+          "role": "example",
+          "delta": {
+            "build": "first：差值 → 第一次出現的下標；0 → 當 −1，1 → 當 +1",
+            "use": "i − first[diff]",
+            "ret": "最長長度",
+            "why": "把 0 當 −1，「0 與 1 個數相同」就是「和為 0」；求最長，只記第一次。"
+          }
+        },
+        {
+          "number": 523,
+          "role": "practice",
+          "note": "前綴和 % k 同餘、而且下標至少差 2；只記第一次出現的下標。"
+        },
+        {
+          "number": 1524,
+          "role": "practice",
+          "note": "只關心前綴和的奇偶：和為奇數，要配對一個偶數前綴；計數偶／奇前綴的個數即可。"
+        },
+        {
+          "number": 53,
+          "role": "practice",
+          "note": "用前綴和理解：以 j 結尾的最大和 = pre[j] − (j 之前最小的 pre)。"
+        },
+        {
+          "number": 1590,
+          "role": "practice",
+          "note": "要刪掉的子陣列和 % p == 總和 % p；雜湊表記餘數 → 最近的下標，求最短長度。"
+        },
+        {
+          "number": 437,
+          "role": "challenge",
+          "note": "二元樹路徑：沿著 DFS 維護前綴和與雜湊表，回溯時要把計數還原。"
+        },
+        {
+          "number": 1371,
+          "role": "challenge",
+          "note": "用位元遮罩記錄每個母音的奇偶，「同一個遮罩」的兩個位置之間，每個母音都出現偶數次。"
+        },
+        {
+          "number": 2488,
+          "role": "challenge",
+          "note": "以中位數 k 為中心：大於 k 當 +1，小於 k 當 −1，向左右各算一半，配對相加為 0 或 1。"
+        }
+      ],
+      "markers": [
+        "loop",
+        "prefix",
+        "query",
+        "store",
+        "done"
+      ]
+    },
+    {
+      "id": "difference-array",
+      "title": "差分陣列・快速做區間修改",
+      "order": 3,
+      "viz": "difference-array",
+      "oneLiner": "要對很多個區間各加上一個數：只在區間的開頭加、結尾後面減，最後做一次前綴和，就還原成真正的陣列。",
+      "signals": [
+        "有很多次「把區間 [l, r] 全部加上 v」的操作，而且最後才讀結果",
+        "要判斷同一時間最多有幾個區間重疊（座位、車輛、會議）",
+        "操作和查詢可以分開成兩個階段"
+      ],
+      "brute": {
+        "idea": "每次操作都把 l 到 r 的每個元素加上 v。",
+        "waste": "一次區間修改被拆成 r − l + 1 次單點修改，但最後我們只關心整體的結果。",
+        "cost": "每次 O(n)，q 次 O(n × q)"
+      },
+      "optimized": {
+        "idea": "只動兩個位置：diff[l] += v，diff[r + 1] −= v。全部操作完成後，對 diff 做一次前綴和，就是最終的陣列。",
+        "cost": "每次修改 O(1)，最後還原 O(n)"
+      },
+      "state": "diff[i] = arr[i] − arr[i − 1]；對 diff 做前綴和就得到 arr。",
+      "invariant": "差分和前綴和互逆：對 diff 做前綴和得到 arr；對 arr 相鄰相減得到 diff。",
+      "requires": "修改是「加法」且可以交換順序；中途需要查詢時要換成樹狀陣列或線段樹。",
+      "pitfalls": [
+        {
+          "wrong": "diff 的長度只開 n",
+          "right": "開成 n + 1（或判斷 r + 1 < n）",
+          "why": "r = n − 1 時，r + 1 會越界。"
+        },
+        {
+          "wrong": "座標從 1 開始卻用 0 開始的寫法",
+          "right": "統一座標，必要時整體偏移 1",
+          "why": "（LC 1109 的航班編號從 1 開始）最後還原要輸出 n 個，不是 n + 1 個。"
+        },
+        {
+          "wrong": "以為差分可以處理區間取最大",
+          "right": "只適用於「加法」",
+          "why": "最大值不可逆，不能用差分還原。"
+        }
+      ],
+      "problems": [
+        {
+          "number": 1094,
+          "role": "example",
+          "delta": {
+            "build": "diff：座標範圍 0..1000",
+            "use": "diff[from] += n；diff[to] −= n（乘客在 to 就下車）",
+            "ret": "前綴和是否始終 ≤ capacity",
+            "why": "最簡單的區間重疊問題：不需要還原整個陣列，邊累加邊檢查。"
+          }
+        },
+        {
+          "number": 1109,
+          "role": "example",
+          "delta": {
+            "build": "diff：長度 n + 1",
+            "use": "diff[first − 1] += seats；diff[last] −= seats",
+            "ret": "對 diff 做前綴和後的前 n 個",
+            "why": "標準模板：下標從 1 開始，要轉成 0 開始。"
+          }
+        },
+        {
+          "number": 2381,
+          "role": "example",
+          "delta": {
+            "build": "diff：長度 n + 1；方向 1 加、方向 0 減",
+            "use": "diff[start] += d；diff[end + 1] −= d",
+            "ret": "每個字母偏移量 % 26 後，還原字串",
+            "why": "差分的值是「偏移量」，最後再轉成字母；取模要處理負數。"
+          }
+        },
+        {
+          "number": 1854,
+          "role": "practice",
+          "note": "把每個人的生年 +1、死年 −1，掃一次找人口最多的年份。"
+        },
+        {
+          "number": 2406,
+          "role": "practice",
+          "note": "和 LC 1094 一樣：開始 +1，結束後面一格 −1，最大重疊數就是最少組數。"
+        },
+        {
+          "number": 2536,
+          "role": "practice",
+          "note": "二維差分：四個角各自 ±1，最後做二維前綴和。"
+        },
+        {
+          "number": 3355,
+          "role": "practice",
+          "note": "每次操作是一個區間減一，用差分判斷每個位置被減了幾次是否 ≥ nums[i]。"
+        },
+        {
+          "number": 1893,
+          "role": "practice",
+          "note": "標記每個區間覆蓋的範圍，檢查 [left, right] 內是否每個數都被覆蓋。"
+        },
+        {
+          "number": 732,
+          "role": "challenge",
+          "note": "預約日程：用有序字典做差分，每次插入都要找最大前綴和（可以改用動態開點線段樹）。"
+        },
+        {
+          "number": 2251,
+          "role": "challenge",
+          "note": "開花時間問題：開始時間排序、結束時間排序，二分查「有幾朵花已開、有幾朵已謝」。"
+        },
+        {
+          "number": 995,
+          "role": "challenge",
+          "note": "貪心＋差分：遇到 0 就必須翻轉；用差分記錄目前被翻轉的次數，避免真的去翻每個元素。"
+        }
+      ],
+      "markers": [
+        "loop",
+        "add",
+        "cancel",
+        "restore",
+        "done"
+      ]
+    }
+  ]
+}

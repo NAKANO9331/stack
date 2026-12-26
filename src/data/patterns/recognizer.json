@@ -1,0 +1,682 @@
+{
+  "start": "topic",
+  "nodes": {
+    "topic": {
+      "question": "這題大概在問什麼？",
+      "help": "先判斷題目屬於哪一大類，再往下問更細的問題。",
+      "options": [
+        {
+          "label": "在連續的子陣列或子字串上，找最長、最短或個數",
+          "next": "contiguous"
+        },
+        {
+          "label": "在陣列裡找位置、插入點、轉折點（要求 O(log n)）",
+          "next": "bs-array"
+        },
+        {
+          "label": "答案是一個數值：「最少…」、「最大值最小」、「最多能…」",
+          "next": "bs-answer"
+        },
+        {
+          "label": "在排序陣列、字串或鏈結串列上，用兩個指標處理成對、去重、原地修改",
+          "next": "tp"
+        },
+        {
+          "label": "要找每個元素左右第一個更大／更小，或「每個元素當最小值」，或刪字元求字典序最小",
+          "next": "ms"
+        },
+        {
+          "label": "要查很多次區間和、子陣列和等於 k，或大量區間加減",
+          "next": "ps"
+        },
+        {
+          "label": "要反覆取出最大／最小值：第 K 大、合併、排程、會議室",
+          "next": "hp"
+        },
+        {
+          "label": "一堆元素之間有「相連／相等／可交換」的關係，要分組或判斷連通",
+          "next": "uf"
+        },
+        {
+          "label": "要算「最多／最少／有幾種方法」，而且暴力遞迴會重複算同樣的子問題",
+          "next": "dpq"
+        },
+        {
+          "label": "每一步都想選「當下最好」的：配對、挑區間、一路走、判斷到不到得了",
+          "next": "gr"
+        },
+        {
+          "label": "要「列出所有」可能：子集、排列、擺法、路徑",
+          "next": "bt"
+        },
+        {
+          "label": "在網格或圖上走：找連通的一塊、最少幾步、依賴的先後順序",
+          "next": "gs"
+        },
+        {
+          "label": "圖上每條邊有權重（距離、時間、花費），要找最短或最便宜",
+          "next": "sp"
+        },
+        {
+          "label": "題目給的是鏈結串列或二元樹",
+          "next": "lt"
+        },
+        {
+          "label": "跟數字的二進位、位元、落單的數、質數、最大公因數有關",
+          "next": "bm"
+        },
+        {
+          "label": "在字串裡找片段：匹配、回文、重複的子字串、單詞的前綴",
+          "next": "sb"
+        }
+      ]
+    },
+    "contiguous": {
+      "question": "題目要處理的是「連續」的子陣列或子字串嗎？",
+      "help": "連續的意思是區段中間不能跳過元素。如果可以挑任意位置的元素組成子序列，通常不是視窗題。",
+      "options": [
+        {
+          "label": "是，要連續的",
+          "next": "fixedlen"
+        },
+        {
+          "label": "不是，可以跳著選",
+          "result": {
+            "kind": "none",
+            "title": "這不是視窗題",
+            "body": "可以跳著選元素的是「子序列」問題，視窗沒辦法處理。常見的方向是動態規劃（例如最長遞增子序列）、貪心，或用雜湊表、排序來處理成對的元素。"
+          }
+        }
+      ]
+    },
+    "fixedlen": {
+      "question": "視窗的長度，是題目直接給定的固定值 k 嗎？",
+      "help": "例如「長度為 k 的子陣列」、「大小為 k 的視窗」。",
+      "options": [
+        {
+          "label": "是，長度固定為 k",
+          "result": {
+            "kind": "pattern",
+            "pattern": "fixed-window",
+            "why": "長度固定，視窗每次右移一格，只需要進一個、出一個。"
+          }
+        },
+        {
+          "label": "不是，長度由條件決定",
+          "next": "goal"
+        }
+      ]
+    },
+    "goal": {
+      "question": "題目要求的是什麼？",
+      "options": [
+        {
+          "label": "最長 或 最大長度",
+          "next": "mono-longest"
+        },
+        {
+          "label": "最短 或 最小長度",
+          "next": "mono-shortest"
+        },
+        {
+          "label": "符合條件的子陣列有幾個",
+          "next": "count-kind"
+        }
+      ]
+    },
+    "mono-longest": {
+      "question": "把視窗縮小，條件會只變得更容易成立嗎？",
+      "help": "例如「不超過」、「至多 K 種」、「沒有重複」、「最多翻轉 K 個」：視窗越小越容易滿足。若元素可能是負數，或條件是「恰好」，就不是。",
+      "options": [
+        {
+          "label": "會，縮小一定更容易成立",
+          "result": {
+            "kind": "pattern",
+            "pattern": "longest-window",
+            "why": "條件有單調性：不合法就縮左端，縮到合法為止，再更新最長長度。"
+          }
+        },
+        {
+          "label": "不一定（有負數，或是「恰好」）",
+          "result": {
+            "kind": "none",
+            "title": "視窗法不適用",
+            "body": "沒有單調性時，縮小視窗不保證能恢復合法，視窗的前提就不成立。可以考慮：前綴和搭配雜湊表（找「和恰好為 K」的區段）、單調佇列，或動態規劃。"
+          }
+        }
+      ]
+    },
+    "mono-shortest": {
+      "question": "把視窗擴大，條件會只變得更容易成立嗎？",
+      "help": "例如元素皆為非負數時的「和至少 target」，或「包含 t 的所有字元」：視窗越大越容易滿足。",
+      "options": [
+        {
+          "label": "會，擴大一定更容易成立",
+          "result": {
+            "kind": "pattern",
+            "pattern": "shortest-window",
+            "why": "條件有單調性：合法就盡量縮，並且在縮之前先記錄最短長度。"
+          }
+        },
+        {
+          "label": "不一定（有負數）",
+          "result": {
+            "kind": "none",
+            "title": "視窗法不適用",
+            "body": "元素含負數時，視窗擴大不保證和變大，視窗的前提就不成立。常見的做法是前綴和搭配單調佇列（例如 LC 862）。"
+          }
+        }
+      ]
+    },
+    "count-kind": {
+      "question": "計數的條件是哪一種？",
+      "options": [
+        {
+          "label": "「至多」、「小於」、「不超過」",
+          "result": {
+            "kind": "pattern",
+            "pattern": "count-window",
+            "why": "至多型有單調性：固定右端點，合法的左端點是連續的一段，一次數 right − left + 1 個。"
+          }
+        },
+        {
+          "label": "「恰好 K」",
+          "result": {
+            "kind": "pattern",
+            "pattern": "count-window",
+            "anchor": "exactly",
+            "why": "恰好沒有單調性，要拆成「至多 K 個」減去「至多 K−1 個」。"
+          }
+        },
+        {
+          "label": "「至少」",
+          "result": {
+            "kind": "none",
+            "title": "本課還沒涵蓋「至少」型計數",
+            "body": "「至少」型也能用視窗，但數法不同：合法的左端點在視窗「左邊」而不是「右邊」，所以不能直接套用「至多」型的 right − left + 1。這類題目之後會單獨成課，目前可以先參考完整文章。"
+          }
+        }
+      ]
+    },
+    "bs-array": {
+      "question": "陣列有排序嗎？",
+      "help": "二分需要的是「先假後真」的判斷；陣列有序是最常見的來源，但不是唯一的。",
+      "options": [
+        {
+          "label": "已經排序，要找第一個 ≥ x、插入位置、出現範圍",
+          "result": {
+            "kind": "pattern",
+            "pattern": "lower-bound",
+            "why": "有序陣列上，「nums[i] ≥ target」先假後真，找第一個成立的位置就是 lower bound。"
+          }
+        },
+        {
+          "label": "整體沒排序，但局部有結構（旋轉過、山脈、成對出現）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "monotone-judgment",
+            "why": "雖然陣列不是升序，但轉折點的左右兩邊有明確差異，可以設計一個先假後真的判斷。"
+          }
+        },
+        {
+          "label": "完全沒有結構，只是一堆亂數",
+          "result": {
+            "kind": "none",
+            "title": "這不適合二分",
+            "body": "沒有排序、也找不到先假後真的判斷時，二分沒有依據。常見做法是先排序（如果順序不重要）、改用雜湊表，或重新檢查題目有沒有被忽略的限制。"
+          }
+        }
+      ]
+    },
+    "bs-answer": {
+      "question": "如果「答案是 x」，x 越大越容易做到，還是越難做到？",
+      "help": "想像把答案調大一點：題目的限制會變鬆還是變緊？這決定了判斷的方向。",
+      "options": [
+        {
+          "label": "越大越容易：求最小的可行值（最少天數、最小速度、最大值最小）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "answer-min",
+            "why": "可行性對 x 先假後真，找第一個可行的 x。"
+          }
+        },
+        {
+          "label": "越大越難：求最大的可行值（最多能分幾顆、最小值最大）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "answer-max",
+            "why": "把「做不到」當成 True，找第一個做不到的 x，答案是它減 1。"
+          }
+        },
+        {
+          "label": "x 變大時，有時容易、有時困難（沒有單調性）",
+          "result": {
+            "kind": "none",
+            "title": "二分答案行不通",
+            "body": "二分答案的前提是可行性單調。如果答案調大或調小都不保證結果單向變化，就不能二分；常見的替代是動態規劃、貪心，或直接枚舉。"
+          }
+        }
+      ]
+    },
+    "tp": {
+      "question": "兩個指標是怎麼走的？",
+      "help": "相向：一個在頭、一個在尾；同向：一個讀、一個寫（或一快一慢）。",
+      "options": [
+        {
+          "label": "從兩端往中間走",
+          "next": "tp-opp"
+        },
+        {
+          "label": "同一個方向，一個負責讀、一個負責寫（去重、移除、合併、快慢指標）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "same-direction",
+            "why": "兩個指標同向走：快指標讀，慢指標維護「已處理好」的部分。"
+          }
+        }
+      ]
+    },
+    "tp-opp": {
+      "question": "兩端往中間走的時候，是在做什麼？",
+      "options": [
+        {
+          "label": "在有序陣列上找兩數、三數的和（和太大移右、太小移左）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "opposite-sum",
+            "why": "有序之後，和與目標比較能決定該丟掉哪一端，每次排除一個元素。"
+          }
+        },
+        {
+          "label": "面積、積水、回文這類，每次排除比較差的那一端",
+          "result": {
+            "kind": "pattern",
+            "pattern": "opposite-shrink",
+            "why": "每次丟掉「不可能更好」的那一端，直到兩指標相遇。"
+          }
+        }
+      ]
+    },
+    "ms": {
+      "question": "你要找的是哪一種？",
+      "options": [
+        {
+          "label": "每個元素右邊（或左邊）第一個更大／更小的位置",
+          "result": {
+            "kind": "pattern",
+            "pattern": "next-greater",
+            "why": "堆疊存還在等答案的位置，新元素一來就結算被它超過的元素。"
+          }
+        },
+        {
+          "label": "每個元素當最小值（最大值）能管轄的區間：柱狀圖、子陣列最小值總和",
+          "result": {
+            "kind": "pattern",
+            "pattern": "rectangle",
+            "why": "彈出的瞬間左右邊界確定，就能算出它當最小值的區間。"
+          }
+        },
+        {
+          "label": "刪掉 k 個字元（或只留 k 個），讓結果字典序最小／最大",
+          "result": {
+            "kind": "pattern",
+            "pattern": "lexicographic",
+            "why": "前面的位置影響最大：新字元比堆疊頂端小就彈出堆疊頂端。"
+          }
+        },
+        {
+          "label": "滑動視窗裡隨時要知道最大值或最小值",
+          "result": {
+            "kind": "pattern",
+            "pattern": "monotone-queue",
+            "why": "雙端佇列只留還有機會成為最大值的位置，隊首就是答案。"
+          }
+        }
+      ]
+    },
+    "ps": {
+      "question": "題目要做的是哪一種？",
+      "options": [
+        {
+          "label": "資料不變，查詢很多次區間和，或比較某位置左右兩邊的和",
+          "result": {
+            "kind": "pattern",
+            "pattern": "prefix-range",
+            "why": "區間和 = 兩個前綴和相減，預處理 O(n)，每次查詢 O(1)。"
+          }
+        },
+        {
+          "label": "求和等於 k／整除 k／0 與 1 個數相同的子陣列（可能有負數）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "prefix-hash",
+            "why": "pre[j] − pre[i] = k，用雜湊表記住出現過的前綴和。"
+          }
+        },
+        {
+          "label": "很多次「區間全部加上 v」，最後才讀結果",
+          "result": {
+            "kind": "pattern",
+            "pattern": "difference-array",
+            "why": "只在區間兩端各動一次，最後做前綴和還原。"
+          }
+        }
+      ]
+    },
+    "hp": {
+      "question": "堆要用來做什麼？",
+      "options": [
+        {
+          "label": "只要第 K 大／前 K 個（含資料流）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "top-k",
+            "why": "大小為 K 的小根堆，堆頂就是第 K 大。"
+          }
+        },
+        {
+          "label": "每一輪都取出最大（或最小）的來合併、減半、操作，結果再放回",
+          "result": {
+            "kind": "pattern",
+            "pattern": "greedy-heap",
+            "why": "堆代替每次重新排序，取極值、處理、放回。"
+          }
+        },
+        {
+          "label": "一堆有開始與結束的區間（會議、任務），要知道同時有幾個或能安排幾個",
+          "result": {
+            "kind": "pattern",
+            "pattern": "sweep-heap",
+            "why": "依開始時間掃描，堆裡放還在進行的結束時間。"
+          }
+        }
+      ]
+    },
+    "uf": {
+      "question": "你要的是哪一種結果？",
+      "options": [
+        {
+          "label": "有幾組、哪條邊多餘、還要連幾條線",
+          "result": {
+            "kind": "pattern",
+            "pattern": "uf-count",
+            "why": "每條邊看兩端的根，根不同就合併並讓組數減 1。"
+          }
+        },
+        {
+          "label": "同一組的東西可以任意交換／視為相同，要依組處理",
+          "result": {
+            "kind": "pattern",
+            "pattern": "uf-group",
+            "why": "先合併關係，再依根分組，每組一起處理。"
+          }
+        },
+        {
+          "label": "最大的那一組、最長連續、有共同因數或同行同列就相連",
+          "result": {
+            "kind": "pattern",
+            "pattern": "uf-size",
+            "why": "根上多記一份大小，合併時順便更新。"
+          }
+        }
+      ]
+    },
+    "dpq": {
+      "question": "題目給你的是什麼？",
+      "options": [
+        {
+          "label": "一排東西，每個位置只有少數幾種選擇（選或不選、走一步或兩步）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "dp-linear",
+            "why": "dp[i] = 只考慮前 i 個的答案，由前面幾格推出來。"
+          }
+        },
+        {
+          "label": "一堆物品挑一些，湊出某個和或容量（能不能、幾種、最少幾個）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "knapsack",
+            "why": "dp[j] = 容量為 j 的答案；0/1 由大到小、完全由小到大。"
+          }
+        },
+        {
+          "label": "兩個字串（陣列）互相比較：最長公共、最少編輯、交錯",
+          "result": {
+            "kind": "pattern",
+            "pattern": "seq-dp",
+            "why": "dp[i][j] = 兩邊各取前 i、前 j 個的答案，看最後一個字是否一樣。"
+          }
+        }
+      ]
+    },
+    "gr": {
+      "question": "題目是哪一種？",
+      "options": [
+        {
+          "label": "兩邊的東西要配對（需求與資源、兩兩一組），要最多對或總和最小",
+          "result": {
+            "kind": "pattern",
+            "pattern": "sort-match",
+            "why": "兩邊都排序，用最小夠用的資源配給最小的需求。"
+          }
+        },
+        {
+          "label": "一堆區間，要最多不重疊、最少幾支箭或幾次",
+          "result": {
+            "kind": "pattern",
+            "pattern": "greedy-interval",
+            "why": "依結束時間排序，結束越早越不擋後面。"
+          }
+        },
+        {
+          "label": "由左到右一路走，能不能到、最少幾步、環形起點",
+          "result": {
+            "kind": "pattern",
+            "pattern": "greedy-reach",
+            "why": "只維護「目前最遠／油箱剩多少」，夠用就繼續。"
+          }
+        }
+      ]
+    },
+    "bt": {
+      "question": "每一層在做什麼選擇？",
+      "options": [
+        {
+          "label": "從後面挑一些數（選哪些，順序不重要）：子集、組合",
+          "result": {
+            "kind": "pattern",
+            "pattern": "bt-subset",
+            "why": "每一層從 start 往後挑一個，下一層從 i + 1 開始。"
+          }
+        },
+        {
+          "label": "把每個數都排一遍（順序不同算不同）：排列",
+          "result": {
+            "kind": "pattern",
+            "pattern": "bt-permutation",
+            "why": "每一層從還沒用過的數挑一個，用 used 標記。"
+          }
+        },
+        {
+          "label": "一個位置一個位置放，而且放的時候有規則（皇后、括號、走格子）",
+          "result": {
+            "kind": "pattern",
+            "pattern": "bt-constraint",
+            "why": "放之前先檢查規則，衝突就立刻放棄這條路。"
+          }
+        }
+      ]
+    },
+    "gs": {
+      "question": "你要的是什麼？",
+      "options": [
+        {
+          "label": "網格上相連的一塊（島嶼、區域）：有幾塊、多大",
+          "result": {
+            "kind": "pattern",
+            "pattern": "grid-dfs",
+            "why": "逐格掃描，遇到陸地就 DFS 把整塊沉掉。"
+          }
+        },
+        {
+          "label": "最少要幾步（每一步代價相同），或每格離最近起點多遠",
+          "result": {
+            "kind": "pattern",
+            "pattern": "bfs-shortest",
+            "why": "用佇列一層一層往外走，第一次走到就是最短。"
+          }
+        },
+        {
+          "label": "事情之間有先後依賴：能不能完成、排出順序、最少幾輪",
+          "result": {
+            "kind": "pattern",
+            "pattern": "topo-sort",
+            "why": "入度為 0 的先做，做完就讓依賴它的減一個前置。"
+          }
+        }
+      ]
+    },
+    "sp": {
+      "question": "題目的限制是什麼？",
+      "options": [
+        {
+          "label": "邊權不是負的，要一個起點到各點的最短距離",
+          "result": {
+            "kind": "pattern",
+            "pattern": "dijkstra",
+            "why": "小根堆永遠先處理離起點最近的點，並用它鬆弛鄰居。"
+          }
+        },
+        {
+          "label": "限制「最多經過幾站／幾條邊」，或要一輪一輪推進",
+          "result": {
+            "kind": "pattern",
+            "pattern": "bellman-ford",
+            "why": "做 K + 1 輪，每輪用上一輪的結果鬆弛所有邊。"
+          }
+        },
+        {
+          "label": "點很少，要「任意兩點」之間的最短距離，或傳遞閉包",
+          "result": {
+            "kind": "pattern",
+            "pattern": "floyd",
+            "why": "中轉站放最外層，逐個加入，問「經過它會更近嗎」。"
+          }
+        }
+      ]
+    },
+    "lt": {
+      "question": "題目給的是鏈結串列，還是二元樹？",
+      "options": [
+        {
+          "label": "鏈結串列：要反轉、合併、刪除、插入、重新接",
+          "result": {
+            "kind": "pattern",
+            "pattern": "list-pointer",
+            "why": "先把 nxt 記起來再改箭頭；結果的開頭不確定，就放一個虛擬頭節點。"
+          }
+        },
+        {
+          "label": "二元樹",
+          "next": "tree"
+        }
+      ]
+    },
+    "tree": {
+      "question": "題目要的是整棵樹的資訊，還是「每一層」的資訊？",
+      "options": [
+        {
+          "label": "整棵樹：深度、直徑、路徑和、公共祖先、是否對稱或平衡",
+          "result": {
+            "kind": "pattern",
+            "pattern": "tree-dfs",
+            "why": "把問題交給左右子樹，各自回報答案，自己負責合併。"
+          }
+        },
+        {
+          "label": "每一層：層序遍歷、右視圖、每層平均、最淺的葉節點",
+          "result": {
+            "kind": "pattern",
+            "pattern": "tree-bfs",
+            "why": "用佇列一層一層走，每一輪剛好處理完一整層。"
+          }
+        }
+      ]
+    },
+    "bm": {
+      "question": "題目比較像哪一種？",
+      "options": [
+        {
+          "label": "二進位裡有幾個 1、是不是 2 的冪、逐位元的規律",
+          "result": {
+            "kind": "pattern",
+            "pattern": "bit-basic",
+            "why": "n & (n − 1) 剛好清掉最右邊的 1。"
+          }
+        },
+        {
+          "label": "其他數都成對出現，只有一個（或兩個）落單；或要查區間的異或值",
+          "result": {
+            "kind": "pattern",
+            "pattern": "bit-xor",
+            "why": "異或讓成對的數抵消，剩下的就是落單的；前綴異或可以查區間。"
+          }
+        },
+        {
+          "label": "最大公因數、分成相同大小的組、能同時整除",
+          "result": {
+            "kind": "pattern",
+            "pattern": "math-gcd",
+            "why": "輾轉相除：gcd(a, b) = gcd(b, a % b)。"
+          }
+        },
+        {
+          "label": "範圍內有幾個質數、要找很多個質數",
+          "result": {
+            "kind": "pattern",
+            "pattern": "math-sieve",
+            "why": "埃氏篩：找到質數，就把它的倍數整串劃掉。"
+          }
+        }
+      ]
+    },
+    "sb": {
+      "question": "題目比較像哪一種？",
+      "options": [
+        {
+          "label": "在長字串裡找短字串、最長相同前後綴、重複的單位",
+          "result": {
+            "kind": "pattern",
+            "pattern": "str-kmp",
+            "why": "失配表讓失配時不用從頭比，text 的指標永遠不回頭。"
+          }
+        },
+        {
+          "label": "回文子字串：最長、有幾個、能不能切成回文",
+          "result": {
+            "kind": "pattern",
+            "pattern": "str-palindrome",
+            "why": "回文的中心有 2n − 1 個，每個中心往兩邊長。"
+          }
+        },
+        {
+          "label": "重複出現的子字串、長度固定的子字串的出現次數、異位詞分組",
+          "result": {
+            "kind": "pattern",
+            "pattern": "str-hash",
+            "why": "視窗一格一格往右滑，用集合（或計數器）記住看過的子字串。"
+          }
+        },
+        {
+          "label": "一堆單詞：查前綴、找詞根、自動補全",
+          "result": {
+            "kind": "pattern",
+            "pattern": "str-trie",
+            "why": "把單詞存成前綴樹，開頭相同的共用同一條路。"
+          }
+        }
+      ]
+    }
+  }
+}
