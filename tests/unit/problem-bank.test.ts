@@ -32,6 +32,39 @@ describe('題庫資料', () => {
     expect(rows.filter(({ p, topic, chapter, subsection }) =>
       p.topicId !== topic || p.chapterId !== chapter || p.subsectionId !== subsection).length).toBe(0);
   });
+  it('同一個主題裡每題只列一次', () => {
+    const keys = rows.map(({ p, topic }) => `${topic}/${p.number}`);
+    expect(keys.filter((k, i) => keys.indexOf(k) !== i)).toEqual([]);
+  });
+  it.each([
+    [1, 3, '不定長滑動視窗', '求最長或最大'],
+    [1, 15, '雙指標', '相向雙指標'],
+    [2, 33, '特殊結構上的二分', '峰值與旋轉陣列'],
+    [3, 84, '單調堆疊基礎', '矩形面積'],
+    [5, 136, '技巧與思維', '只出現一次的數字'],
+    [6, 207, '拓撲排序', '拓撲排序'],
+    [6, 743, '最短路徑', '單源最短路徑'],
+    [7, 198, '入門 DP', '打家劫舍'],
+    [7, 322, '背包 DP', '完全背包'],
+    [7, 1143, '經典線性 DP', '最長共同子序列'],
+    [8, 208, '字典樹', '基礎'],
+    [8, 295, '堆積', '對頂堆積'],
+    [9, 204, '數論', '質數'],
+    [10, 435, '區間貪心', '區間排程與分組'],
+    [11, 206, '鏈結串列', '反轉'],
+    [11, 102, '二元樹', '層序遍歷'],
+    [11, 98, '二元搜尋樹', '性質與查詢'],
+    [11, 46, '回溯', '排列型'],
+    [11, 51, '回溯', '排列型'],
+    [11, 78, '回溯', '子集型'],
+    [12, 28, '字串匹配', 'KMP'],
+  ])('主題 %i 的第 %i 題歸在「%s／%s」', (topic, number, chapter, section) => {
+    const titles = bank[topic - 1].flatMap((c) =>
+      c.subsections.filter((s) => s.problems.some((p) => p.number === number)).map((s) => [c.title, s.title]));
+    expect(titles).toHaveLength(1);
+    expect(titles[0][0]).toContain(`、${chapter} (`);
+    expect(titles[0][1].replace(/^§\S+ /, '')).toBe(section);
+  });
   it('同一章的小節 id 不重複', () => {
     for (const c of bank.flat()) {
       const ids = c.subsections.map((s) => s.id);
