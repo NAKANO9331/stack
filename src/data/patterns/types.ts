@@ -22,7 +22,7 @@ export interface Pattern {
   order: number;
   /** 視覺化情境 id（對應主題 viz 種類下的 scenarios）；沒有就不顯示演示 */
   viz?: string;
-  /** 一句話關鍵 */
+  /** 核心概念 */
   oneLiner: string;
   /** 觸發訊號：題目出現什麼，就該想到這個技巧 */
   signals: string[];

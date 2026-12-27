@@ -62,7 +62,7 @@ def dp_knapsack(weights=(1, 3, 4, 2), values=(15, 20, 30, 18), cap=6):
 
 @scenario
 def dp_lcs(a='ABCBDAB', b='BDCABA'):
-    r = Rec('dp-lcs', '序列 DP：最長公共子序列', 'dp[i][j] = a 的前 i 個字和 b 的前 j 個字的 LCS 長度',
+    r = Rec('dp-lcs', '序列 DP：最長共同子序列', 'dp[i][j] = a 的前 i 個字和 b 的前 j 個字的 LCS 長度',
             rows=['∅'] + list(a), cols=['∅'] + list(b))
     n, m = len(a), len(b)
     dp = [[0] * (m + 1) for _ in range(n + 1)]

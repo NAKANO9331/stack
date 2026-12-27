@@ -42,7 +42,7 @@ def binary_answer(piles=(3, 6, 7, 11), h=8):
         return sum((p + k - 1) // k for p in piles)
 
     lo, hi = 1, top
-    r.snap(f'香蕉堆 {list(piles)}，{h} 小時內要吃完。速度越快越容易吃完：速度 k 可行，比 k 快的也一定可行。', cells, {}, {'lo': lo - 1, 'hi': hi - 1})
+    r.snap(f'香蕉堆積 {list(piles)}，{h} 小時內要吃完。速度越快越容易吃完：速度 k 可行，比 k 快的也一定可行。', cells, {}, {'lo': lo - 1, 'hi': hi - 1})
     while lo < hi:
         mid = (lo + hi) // 2
         need = hours(mid)

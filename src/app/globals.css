@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "./reset.css";
 
 /*
  * 設計規範：白色為主、留白充足、大標題、淡灰分隔、單一藍色強調色。

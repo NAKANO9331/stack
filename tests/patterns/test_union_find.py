@@ -95,7 +95,7 @@ def test_uf_group():
                     st.append(v)
         want = min(seen)
         assert t.smallest_string_with_swaps(s, pairs) == want == a.smallest_string_with_swaps(s, pairs)
-        # LC 990：枚舉所有「變數 → 數值」的指派
+        # LC 990：列舉所有「變數 → 數值」的指派
         eq = ["%s%s=%s" % (rng.choice("abc"), rng.choice("=!"), rng.choice("abc")) for _ in range(rng.randint(1, 5))]
         eq = [e[0] + e[1] + "=" + e[3] if e[1] == "=" else e[0] + "!=" + e[3] for e in eq]
         eq = [x if x[1] == "=" else x for x in eq]
@@ -140,7 +140,7 @@ def test_uf_size():
                 lab[x] = lab[y] = m
         assert a.are_connected(N, th, qs) == [lab[x] == lab[y] for x, y in qs]
         stones = list({(rng.randrange(4), rng.randrange(4)) for _ in range(rng.randint(1, 7))})
-        # 暴力：連通塊 = 同行或同列的石頭圖
+        # 暴力：連通分量 = 同行或同列的石頭圖
         idx = list(range(len(stones)))
         e = [(i, j) for i in idx for j in idx if i < j and (stones[i][0] == stones[j][0] or stones[i][1] == stones[j][1])]
         assert b.remove_stones([list(x) for x in stones]) == len(stones) - components(len(stones), e)

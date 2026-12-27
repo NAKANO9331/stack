@@ -40,7 +40,7 @@ export interface SearchScenario {
   cells: (number | string)[];
   /** 格子 i 的候選值 = base + i */
   base: number;
-  /** 格子的意義，例如「下標」或「速度」 */
+  /** 格子的意義，例如「索引」或「速度」 */
   cellLabel: string;
   /** 判斷（必須先 false 後 true） */
   probe(value: number): Probe;
@@ -116,12 +116,12 @@ export const scenarios: Record<string, SearchScenario> = {
     statement: '已排序陣列 [1, 3, 5, 5, 5, 8, 13]，找第一個 ≥ 5 的位置。',
     cells: lowerItems,
     base: 0,
-    cellLabel: '下標',
+    cellLabel: '索引',
     probe: (i) => ({
       ok: lowerItems[i] >= 5,
       text: `nums[${i}] = ${lowerItems[i]}，${lowerItems[i]} ≥ 5 嗎？`,
     }),
-    answer: (v) => `第一個 ≥ 5 的位置是下標 ${v}`,
+    answer: (v) => `第一個 ≥ 5 的位置是索引 ${v}`,
   },
   monotone: {
     id: 'monotone',
@@ -129,12 +129,12 @@ export const scenarios: Record<string, SearchScenario> = {
     statement: '陣列 [4, 5, 6, 7, 0, 1, 2] 整體不是升序，但「是否 ≤ 最後一個數」先假後真。',
     cells: rotated,
     base: 0,
-    cellLabel: '下標',
+    cellLabel: '索引',
     probe: (i) => ({
       ok: rotated[i] <= rotated[rotated.length - 1],
       text: `nums[${i}] = ${rotated[i]}，${rotated[i]} ≤ 最後一個數 ${rotated[rotated.length - 1]} 嗎？`,
     }),
-    answer: (v) => `最小值在下標 ${v}，等於 ${rotated[v]}`,
+    answer: (v) => `最小值在索引 ${v}，等於 ${rotated[v]}`,
   },
   'answer-min': {
     id: 'answer-min',

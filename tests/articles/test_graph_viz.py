@@ -2,7 +2,7 @@
 圖演算法演示資料的驗證（python3 tests/articles/test_graph_viz.py）。
 
 做法：演示資料是 scripts/generate/gen_graph_viz.py 真的執行演算法後存下來的快照；這裡用「完全不同的做法」
-重新算一次答案（暴力枚舉、Floyd、可達性），和快照最後的結果對照，並檢查每張快照的格式沒壞。
+重新算一次答案（暴力列舉、Floyd、可達性），和快照最後的結果對照，並檢查每張快照的格式沒壞。
 """
 import itertools
 from collections import deque

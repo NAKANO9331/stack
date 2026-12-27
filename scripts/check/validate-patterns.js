@@ -88,7 +88,7 @@ for (const data of topics) {
 
     if (p.article) {
       const m = /^\/articles\/([^/]+)\/([^/]+)$/.exec(p.article.href);
-      if (!m || !exists(`articles/${m[1]}/${m[2]}.md`)) err(`${at} 文章連結失效：${p.article.href}`);
+      if (!m || !exists(`src/content/articles/${m[1]}/${m[2]}.md`)) err(`${at} 文章連結失效：${p.article.href}`);
     }
 
     const examples = p.problems.filter((x) => x.role === 'example');
@@ -145,7 +145,7 @@ for (const stage of pathData.stages) {
     }
     if (node.fallback) {
       const m = /^\/articles\/([^/]+)\/([^/]+)$/.exec(node.fallback.href);
-      if (!m || !exists(`articles/${m[1]}/${m[2]}.md`)) err(`${at} fallback 文章連結失效：${node.fallback.href}`);
+      if (!m || !exists(`src/content/articles/${m[1]}/${m[2]}.md`)) err(`${at} fallback 文章連結失效：${node.fallback.href}`);
     }
   }
 }

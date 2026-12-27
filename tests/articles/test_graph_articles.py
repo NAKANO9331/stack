@@ -3,7 +3,7 @@
 
 做法：
 1. 把每篇文章裡的 ```python 區塊依序執行（整篇共用一個命名空間），確保文章裡的程式碼真的跑得起來。
-2. 對文章裡定義的函式，用「和文章寫法不同」的參考解（暴力枚舉、定義直接翻譯）在隨機小測資上對照。
+2. 對文章裡定義的函式，用「和文章寫法不同」的參考解（暴力列舉、定義直接翻譯）在隨機小測資上對照。
 3. 檢查文章格式：前置資料、站內連結、<graph-viz> 的 id 是否存在。
 4. 有 g++ 時，把 ```cpp 區塊逐一編譯（有對照測試的另外跑）。
 
@@ -23,7 +23,7 @@ from collections import Counter, deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-ART = os.environ.get('ARTICLES_DIR') or os.path.join(ROOT, 'articles', '08')
+ART = os.environ.get('ARTICLES_DIR') or os.path.join(ROOT, 'src', 'content', 'articles', '08')
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'generate'))
 INF = float('inf')
 RNG = random.Random(8080)
@@ -300,8 +300,8 @@ class A01(unittest.TestCase):
             n = RNG.randint(1, 7)
             edges = rand_edges(n, RNG.randint(0, n + 1), allow_dup=False)
             c = components_ref(n, edges)
-            want = c == 1 and len(edges) == n - 1  # 連通且無環（無環 ⇔ 邊數 = n − 連通塊數）
-            # 另一種獨立判斷：每拿掉一條邊，連通塊數都會多一個（沒有環）且原本連通
+            want = c == 1 and len(edges) == n - 1  # 連通且無環（無環 ⇔ 邊數 = n − 連通分量數）
+            # 另一種獨立判斷：每拿掉一條邊，連通分量數都會多一個（沒有環）且原本連通
             acyclic = all(components_ref(n, edges[:i] + edges[i + 1:]) == c + 1 for i in range(len(edges)))
             self.assertEqual(want, c == 1 and acyclic)
             self.assertEqual(e['valid_tree'](n, edges), want)
@@ -595,7 +595,7 @@ class A03(unittest.TestCase):
             self.assertEqual(sorted(got), sorted(used), words)
             keyed = sorted(words, key=lambda w: [got.index(c) for c in w])
             self.assertEqual(keyed, words, (words, got))
-        # 矛盾輸入：用暴力枚舉所有字母排列確認「無解」
+        # 矛盾輸入：用暴力列舉所有字母排列確認「無解」
         for _ in range(600):
             words = [''.join(RNG.choice('abc') for _ in range(RNG.randint(1, 3))) for _ in range(RNG.randint(2, 5))]
             letters_used = sorted({c for w in words for c in w})
@@ -839,7 +839,7 @@ class A05(unittest.TestCase):
             k = RNG.randint(0, 4)
             best = INF
 
-            def dfs(u, edges_used, cost):          # 允許重複走點（最優解不會重複，但不影響正確性）
+            def dfs(u, edges_used, cost):          # 允許重複走點（最佳解不會重複，但不影響正確性）
                 nonlocal best
                 if u == dst:
                     best = min(best, cost)
@@ -1258,7 +1258,7 @@ int main() {
 
 # ───────────────────────── 10 最小生成樹 ─────────────────────────
 def mst_brute(n, wedges):
-    """列舉所有 n-1 條邊的子集，找連通的最小總權重。不連通回傳 None。"""
+    """列舉所有 n-1 條邊的子集合，找連通的最小總權重。不連通回傳 None。"""
     best = None
     for sub in itertools.combinations(wedges, n - 1):
         if components_ref(n, [(u, v) for u, v, w in sub]) == 1:
@@ -1419,7 +1419,7 @@ class A11(unittest.TestCase):
             blocked = {(r, c) for r in range(n) for c in range(n) if RNG.random() < 0.25}
             free = [(r, c) for r in range(n) for c in range(n) if (r, c) not in blocked]
 
-            def best(cells):                      # 獨立寫法：直接枚舉第一個空格怎麼放
+            def best(cells):                      # 獨立寫法：直接列舉第一個空格怎麼放
                 if not cells:
                     return 0
                 first, rest = cells[0], cells[1:]

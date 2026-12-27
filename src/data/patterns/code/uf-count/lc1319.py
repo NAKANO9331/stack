@@ -15,4 +15,4 @@ def make_connected(n, connections):
         if ra != rb:
             parent[ra] = rb
             count -= 1
-    return count - 1                              # c 個連通塊，需要 c - 1 條線去連它們
+    return count - 1                              # c 個連通分量，需要 c - 1 條線去連它們

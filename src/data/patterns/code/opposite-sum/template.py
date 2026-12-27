@@ -1,5 +1,5 @@
 def two_sum_sorted(nums, target):
-    """有序陣列中找兩數和等於 target，回傳兩個下標；找不到回傳 [-1, -1]。"""
+    """有序陣列中找兩數和等於 target，回傳兩個索引；找不到回傳 [-1, -1]。"""
     left, right = 0, len(nums) - 1
     while left < right:                       # @loop 兩端還沒碰頭
         s = nums[left] + nums[right]          # @calc 兩端的和

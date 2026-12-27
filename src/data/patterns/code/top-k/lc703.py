@@ -12,5 +12,5 @@ class KthLargest:
         if len(self.heap) < self.k:
             heapq.heappush(self.heap, val)
         else:
-            heapq.heappushpop(self.heap, val)     # 每次新增，堆頂就是目前的第 k 大
+            heapq.heappushpop(self.heap, val)     # 每次新增，堆積頂端就是目前的第 k 大
         return self.heap[0]

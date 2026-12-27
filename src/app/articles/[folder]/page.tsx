@@ -15,7 +15,7 @@ interface FolderPageProps {
 }
 
 function folderInfo(folder: string) {
-  const configPath = path.join(process.cwd(), 'articles', folder, 'Config.md');
+  const configPath = path.join(process.cwd(), 'src', 'content', 'articles', folder, 'Config.md');
   if (!/^[\w-]+$/.test(folder) || !fs.existsSync(configPath)) return { title: folder, description: '' };
   const { metadata } = parseMarkdownFile(configPath);
   return { title: metadata.title || folder, description: metadata.description || '' };
@@ -32,7 +32,7 @@ export default async function FolderPage({ params }: FolderPageProps) {
 
   // 檢查資料夾是否存在
   if (!/^[\w-]+$/.test(folder)) notFound();
-  const folderPath = path.join(process.cwd(), 'articles', folder);
+  const folderPath = path.join(process.cwd(), 'src', 'content', 'articles', folder);
   if (!fs.existsSync(folderPath) || !fs.statSync(folderPath).isDirectory()) {
     notFound();
   }

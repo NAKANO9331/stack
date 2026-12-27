@@ -198,21 +198,21 @@
         },
         {
           "id": "heap",
-          "title": "堆",
+          "title": "堆積",
           "topic": "heap",
           "fallback": null,
           "lessons": [
             {
               "id": "top-k",
-              "title": "堆・前 K 大與第 K 大"
+              "title": "堆積・前 K 大與第 K 大"
             },
             {
               "id": "greedy-heap",
-              "title": "堆・反覆取極值的貪心"
+              "title": "堆積・反覆取極值的貪心"
             },
             {
               "id": "sweep-heap",
-              "title": "堆・掃描時間線"
+              "title": "堆積・掃描時間線"
             }
           ]
         },
@@ -224,7 +224,7 @@
           "lessons": [
             {
               "id": "uf-count",
-              "title": "並查集・連通塊個數"
+              "title": "並查集・連通分量個數"
             },
             {
               "id": "uf-group",
@@ -244,21 +244,21 @@
       "nodes": [
         {
           "id": "graph-search",
-          "title": "網格與圖遍歷",
+          "title": "網格與圖走訪",
           "topic": "graph-search",
           "fallback": null,
           "lessons": [
             {
               "id": "grid-dfs",
-              "title": "圖遍歷・網格 DFS（連通區塊）"
+              "title": "圖走訪・網格 DFS（連通區塊）"
             },
             {
               "id": "bfs-shortest",
-              "title": "圖遍歷・BFS 最短步數"
+              "title": "圖走訪・BFS 最短步數"
             },
             {
               "id": "topo-sort",
-              "title": "圖遍歷・拓撲排序"
+              "title": "圖走訪・拓撲排序"
             }
           ]
         },
@@ -316,7 +316,7 @@
           "lessons": [
             {
               "id": "bt-subset",
-              "title": "回溯・子集與組合"
+              "title": "回溯・子集合與組合"
             },
             {
               "id": "bt-permutation",

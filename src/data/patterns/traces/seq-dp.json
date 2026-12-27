@@ -1,7 +1,7 @@
 {
  "id": "seq-dp",
- "problem": "LC 1143 · 最長公共子序列",
- "statement": "a = \"abcde\"，b = \"ace\"，求最長公共子序列的長度。",
+ "problem": "LC 1143 · 最長共同子序列",
+ "statement": "a = \"abcde\"，b = \"ace\"，求最長共同子序列的長度。",
  "cells": [
   "∅",
   "a",

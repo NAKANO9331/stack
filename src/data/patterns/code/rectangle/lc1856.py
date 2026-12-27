@@ -10,4 +10,4 @@ def max_sum_min_product(nums):
             left = stack[-1] if stack else -1
             best = max(best, nums[j] * (pre[i] - pre[left + 1]))   # nums[j] 當最小值，區間 (left, i)
         stack.append(i)
-    return best % (10**9 + 7)                     # 取模要放到最後，不然比較大小會出錯
+    return best % (10**9 + 7)                     # 取餘數要放到最後，不然比較大小會出錯

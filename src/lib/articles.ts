@@ -43,7 +43,7 @@ export interface ArticleNode {
   isFolder?: boolean;
 }
 
-const articlesDirectory = path.join(process.cwd(), 'articles');
+const articlesDirectory = path.join(process.cwd(), 'src', 'content', 'articles');
 
 /**
  * 讀取單一 markdown 檔案並解析 frontmatter

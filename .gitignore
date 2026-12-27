@@ -1,64 +1,26 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# 相依套件
+/node_modules/
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
+# 建置與測試輸出
+/.next/
+/coverage/
 /test-results/
 /playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+*.pyc
 
-# 建置前由 scripts/build/generate-search-index.js 產生
+# 自動產生
+/src/generated/
 /public/search-index.json
 /public/article-tree.json
 /public/problem-index.json
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
+# 環境與本機檔案
 .env*
-!.env.example
-
-# database
-*.db
-*.sqlite
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# python
-__pycache__/
-*.pyc
-
-# editors
+.vercel/
+.DS_Store
 .vscode/
 .idea/
-
-# 由 prisma generate 產生
-/src/generated/
+*.log

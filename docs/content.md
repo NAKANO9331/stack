@@ -1,53 +1,65 @@
-# 新增文章與課程
+# 內容維護
 
 ## 文章
 
-在 `articles/<章節>/` 新增 Markdown 檔，範本見 `articles/_template.md`；`Config.md` 是章節設定。
+文章位於 `src/content/articles/<章節>/`，範本為 `src/content/articles/_template.md`，章節名稱與說明設定於各章的 `Config.md`。
 
 ```yaml
 ---
-title: 01-1. 文章標題
-order: 1
-description: 一句話說明
-tags: [基礎]
+title: 08-3. 拓撲排序
+order: 3
+description: 一句完整的內容摘要
+tags: [graph, DAG]
 draft: false
 ---
 ```
 
-## 課程
+### 撰寫規範
 
-一個技巧是一堂課，題目與程式碼都掛在課程底下，再依學習路線排序。
+- 標題直接描述主題，不使用問句或比喻。
+- 依序包含：問題定義、原理、實作、正確性或前提、例題、複雜度、常見錯誤。
+- 複雜度以「項目、時間、空間」表格呈現，並註明平均、均攤或最壞情況。
+- 程式碼必須可執行，並由 `tests/articles/` 與暴力解對照驗證。
+- 術語依下表統一，由 `tests/unit/articles.test.ts` 檢查。
+
+| 使用 | 不使用 |
+|---|---|
+| 列舉、最佳化、走訪 | 枚舉、優化、遍歷 |
+| 堆積、最小堆積、最大堆積 | 堆、小根堆、大根堆 |
+| 最長共同子序列、最近共同祖先 | 最長公共子序列、最近公共祖先 |
+| 最佳子結構、排容原理 | 最優子結構、容斥原理 |
+| 子集合、連通分量、索引 | 子集、連通塊、下標 |
+| 對照測試 | 對拍 |
+
+## 課程
 
 ```
 src/data/patterns/
-├── path.json             學習路線：階段、節點、先修關係
-├── <主題>.json           主題設定與各技巧：關鍵、觸發訊號、暴力解與瓶頸、題單
-├── recognizer.json       題型辨識器的問答流程
-├── nav.json              側邊欄導覽（自動產生）
-├── traces/               演示軌跡（自動產生）
-└── code/<技巧 id>/       template.py（模板）、lc<題號>.py（例題）、選用的 .cpp
+├── path.json           學習路線與先修關係
+├── <主題>.json         技巧說明、適用訊號、暴力解與最佳化、題單
+├── recognizer.json     題型辨識流程
+├── nav.json            導覽資料（自動產生）
+├── traces/             演示軌跡（自動產生）
+└── code/<技巧>/        template.py、lc<題號>.py 與選用的 .cpp
 ```
 
-規則：
+- 題目僅記錄題號，標題、連結與難度由題庫提供；同一題不得重複出現在不同技巧。
+- 模板以 `# @標記` 指定演示時標示的程式行，標記須於 `markers` 宣告。
+- 例題需提供 `delta` 與對應的程式碼；練習題與挑戰題需提供 `note`。
 
-- 題目只存題號，標題、連結與難度從題庫取得；同一題不能出現在兩個技巧。
-- 模板用 `# @標記` 標出演示時要亮起的行，主題或技巧要在 `markers` 宣告這些標記。顯示給使用者時會拿掉。
-- 例題要有 `delta`（欄位照 `deltaColumns`）與 `lc<題號>.py`；練習與挑戰題要有一句 `note`。
-- 新增主題：加一個課程 JSON、在 `index.ts` 的 `raw` 登記、放進 `path.json`、補上辨識器節點。
+## 產生與驗證
 
-## 重新產生與驗證
+自動產生的檔案不應手動修改。
 
-自動產生的檔案不要手改。
-
-| 修改了什麼 | 執行 |
+| 變更內容 | 執行 |
 |---|---|
-| 課程或路線 | `node scripts/generate/gen-pattern-nav.js` |
+| 課程或學習路線 | `node scripts/generate/gen-pattern-nav.js` |
 | 課程演示 | `python3 scripts/generate/gen_traces.py` |
 | 文章的圖論演示 | `python3 scripts/generate/gen_graph_viz.py` |
 | 文章的陣列演示 | `python3 scripts/generate/gen_array_viz.py` |
-| 標誌與圖示 | `npm run generate:icons` |
+| 圖示 | `npm run generate:icons` |
 
 ```bash
-npm run test:patterns   # 資料檢查、Python 範例對照暴力解、演示步驟（需要 Python 3）
-npm run smoke:patterns  # 逐頁檢查，需先啟動網站；可傳入網址
+npm run test:content   # 資料一致性、程式碼對照測試與演示步驟
+npm run test:pages     # 逐頁檢查，需先啟動網站
 ```

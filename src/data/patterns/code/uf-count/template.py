@@ -1,5 +1,5 @@
 def count_components(n, edges):
-    """n 個點、一些邊：有幾個連通塊？"""
+    """n 個點、一些邊：有幾個連通分量？"""
     parent = list(range(n))                       # parent[x]：x 的上一層；根的 parent 是自己
 
     def find(x):

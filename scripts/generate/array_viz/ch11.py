@@ -1,4 +1,4 @@
-"""第 11 章：進階資料結構（前綴和、差分、堆的陣列表示、樹狀陣列）。"""
+"""第 11 章：進階資料結構（前綴和、差分、堆積的陣列表示、樹狀陣列）。"""
 import heapq
 
 from .core import Rec, idx, lst, scenario
@@ -53,7 +53,7 @@ def diff_array(n=8, updates=((1, 4, 3), (3, 6, 2), (0, 2, -1))):
 
 @scenario
 def heap_ops(pushes=(5, 3, 8, 1, 9, 2), pops=2):
-    r = Rec('heap-array', '最小堆：用陣列存的完全二元樹', '索引 i 的子節點是 2i+1、2i+2，父節點是 (i−1)//2；每個父節點都 ≤ 子節點',
+    r = Rec('heap-array', '最小堆積：用陣列存的完全二元樹', '索引 i 的子節點是 2i+1、2i+2，父節點是 (i−1)//2；每個父節點都 ≤ 子節點',
             cols=idx(len(pushes)))
     h = []
 
@@ -91,10 +91,10 @@ def heap_ops(pushes=(5, 3, 8, 1, 9, 2), pops=2):
                 h[c], h[i] = h[i], h[c]
                 i = c
                 path.append(i)
-        r.snap(f'pop：取走堆頂 {top}，把最後一個數 {last} 移到頂端，再和較小的子節點交換（下沉），經過索引 {path}。', cells(),
+        r.snap(f'pop：取走堆積頂端 {top}，把最後一個數 {last} 移到頂端，再和較小的子節點交換（下沉），經過索引 {path}。', cells(),
                {j: 'win' for j in path}, {}, [lst('已取出', out)])
     r.result = {'popped': out, 'heap': list(h)}
-    r.snap(f'取出的順序 {out} 一定由小到大；剩下的陣列 {h} 仍然滿足堆的性質。', cells(), {0: 'hit'} if h else {}, {}, [lst('已取出', out)])
+    r.snap(f'取出的順序 {out} 一定由小到大；剩下的陣列 {h} 仍然滿足堆積的性質。', cells(), {0: 'hit'} if h else {}, {}, [lst('已取出', out)])
     return r
 
 

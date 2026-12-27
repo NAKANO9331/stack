@@ -1,4 +1,4 @@
-"""第 15 章：子集枚舉（逐步擴增、Gray code）。"""
+"""第 15 章：子集合列舉（逐步擴增、Gray code）。"""
 from .core import Rec, lst, scenario
 
 
@@ -10,7 +10,7 @@ def fmt(sub):
 def subsets_cascade(nums=(1, 2, 3)):
     n = len(nums)
     total = 1 << n
-    r = Rec('subsets-cascade', '逐步擴增：每多一個數，子集數量加倍', '舊的子集原封不動保留；新的子集 = 每個舊子集再加上這個數',
+    r = Rec('subsets-cascade', '逐步擴增：每多一個數，子集合數量加倍', '舊的子集合原封不動保留；新的子集合 = 每個舊子集合再加上這個數',
             cols=[str(i) for i in range(total)])
     res = [[]]
 
@@ -20,18 +20,18 @@ def subsets_cascade(nums=(1, 2, 3)):
     for x in nums:
         old = len(res)
         res += [s + [x] for s in res]
-        r.snap(f'加入 {x}：複製前 {old} 個子集、各自加上 {x}，變成 {len(res)} 個。', cells(),
+        r.snap(f'加入 {x}：複製前 {old} 個子集合、各自加上 {x}，變成 {len(res)} 個。', cells(),
                {i: 'done' for i in range(old)} | {i: 'win' for i in range(old, len(res))})
     r.result = {'subsets': res}
-    r.snap(f'共 2^{n} = {total} 個子集。總共複製的元素數是 n·2^(n−1)，所以時間 O(n·2^n)。', cells(), {i: 'hit' for i in range(total)})
+    r.snap(f'共 2^{n} = {total} 個子集合。總共複製的元素數是 n·2^(n−1)，所以時間 O(n·2^n)。', cells(), {i: 'hit' for i in range(total)})
     return r
 
 
 @scenario
 def gray_code(n=3):
     total = 1 << n
-    r = Rec('gray-code', 'Gray code：相鄰的子集只差一個元素', f'第 i 個子集的遮罩是 i ^ (i >> 1)；每一步只加入或移除一個數',
-            rows=[f'第 {i} 個' for i in range(total)], cols=[f'元素 {n - 1 - b}' for b in range(n)] + ['子集'])
+    r = Rec('gray-code', 'Gray code：相鄰的子集合只差一個元素', f'第 i 個子集合的遮罩是 i ^ (i >> 1)；每一步只加入或移除一個數',
+            rows=[f'第 {i} 個' for i in range(total)], cols=[f'元素 {n - 1 - b}' for b in range(n)] + ['子集合'])
     grid = [[''] * (n + 1) for _ in range(total)]
     codes = []
     prev = 0
@@ -50,5 +50,5 @@ def gray_code(n=3):
         r.snap(msg, [row[:] for row in grid], cls)
         prev = g
     r.result = {'codes': codes}
-    r.snap('所有 2^n 個子集各出現一次，每一步只改變一個元素：可以 O(1) 更新「目前子集的和」等資訊。', grid, {(i, n): 'hit' for i in range(total)})
+    r.snap('所有 2^n 個子集合各出現一次，每一步只改變一個元素：可以 O(1) 更新「目前子集合的和」等資訊。', grid, {(i, n): 'hit' for i in range(total)})
     return r

@@ -3,7 +3,7 @@
 
 做法和 test_graph_articles.py 相同：
 1. 文章裡的 ```python 區塊依序執行（整篇共用命名空間）。
-2. 每個函式用「寫法不同」的參考解（暴力枚舉、逐步鬆弛、遞迴）在隨機小網格上對照。
+2. 每個函式用「寫法不同」的參考解（暴力列舉、逐步鬆弛、遞迴）在隨機小網格上對照。
 3. 檢查前置資料、站內連結、<graph-viz> id。
 4. 有 g++ 時編譯 ```cpp 區塊，並對照測試關鍵模板。
 
@@ -23,8 +23,8 @@ from collections import deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-ART = os.environ.get('ARTICLES_DIR') or os.path.join(ROOT, 'articles', '07')
-ART08 = os.environ.get('ARTICLES_DIR_08') or os.path.join(ROOT, 'articles', '08')
+ART = os.environ.get('ARTICLES_DIR') or os.path.join(ROOT, 'src', 'content', 'articles', '07')
+ART08 = os.environ.get('ARTICLES_DIR_08') or os.path.join(ROOT, 'src', 'content', 'articles', '08')
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'generate'))
 INF = float('inf')
 RNG = random.Random(7070)

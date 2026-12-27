@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 
-const articlesDir = path.join(process.cwd(), 'articles');
+const articlesDir = path.join(process.cwd(), 'src', 'content', 'articles');
 const searchIndexPath = path.join(process.cwd(), 'public', 'search-index.json');
 const articleTreePath = path.join(process.cwd(), 'public', 'article-tree.json');
 

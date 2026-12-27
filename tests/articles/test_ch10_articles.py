@@ -1,5 +1,5 @@
 """第 10 章（動態規劃）文章程式碼的驗證：python3 tests/articles/test_ch10_articles.py
-參考解大多是「直接枚舉所有選法」，和文章的 DP 寫法完全不同。"""
+參考解大多是「直接列舉所有選法」，和文章的 DP 寫法完全不同。"""
 import bisect
 import itertools
 import math
@@ -143,7 +143,7 @@ class A02(unittest.TestCase):
             def tri(poly):
                 if len(poly) < 3:
                     return 0
-                # 邊 (poly[0], poly[-1]) 屬於某個三角形，枚舉第三點
+                # 邊 (poly[0], poly[-1]) 屬於某個三角形，列舉第三點
                 return min(poly[0] * poly[k] * poly[-1] + tri(poly[:k + 1]) + tri(poly[k:]) for k in range(1, len(poly) - 1))
             self.assertEqual(N['min_score_triangulation'](v), tri(tuple(v)), v)
             n = RNG.randint(2, 12)
@@ -492,7 +492,7 @@ class A07(unittest.TestCase):
                 if b not in g[a]:
                     g[a].append(b)
                     g[b].append(a)
-            # 參考：所有點對最短距離，再枚舉拜訪順序（最短路徑在相鄰拜訪之間走最短路）
+            # 參考：所有點對最短距離，再列舉拜訪順序（最短路徑在相鄰拜訪之間走最短路）
             dist = [[0] * n for _ in range(n)]
             for s in range(n):
                 dd, q = {s: 0}, deque([s])

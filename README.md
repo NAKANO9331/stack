@@ -1,57 +1,98 @@
-# Stack
+<h1 align="center">Stack</h1>
 
-[![CI](https://github.com/NAKANO9331/stack/actions/workflows/ci.yml/badge.svg)](https://github.com/NAKANO9331/stack/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<p align="center">LeetCode 練習的排程、記錄與學習平台</p>
 
-在 LeetCode 寫題，用 Stack 決定**今天做什麼**、記住**哪些該複習**。
+<p align="center">
+  <a href="https://github.com/NAKANO9331/stack/actions/workflows/ci.yml"><img src="https://github.com/NAKANO9331/stack/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178c6" alt="TypeScript strict">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></a>
+</p>
 
-**線上版本**：<https://algorithm-learning-two.vercel.app>
+<p align="center">
+  <a href="https://algorithm-learning-two.vercel.app"><b>線上版本</b></a> ·
+  <a href="docs/architecture.md">架構</a> ·
+  <a href="docs/deployment.md">部署</a> ·
+  <a href="docs/content.md">內容維護</a>
+</p>
 
-![今日頁：到期的複習、新題與今天完成的題目](docs/images/today.png)
+<p align="center"><img src="docs/images/practice.gif" alt="由今日清單記錄結果、撰寫筆記、篩選題庫並檢視分析" width="820"></p>
 
 ## 功能
 
-- **今日**：依間隔複習（FSRS）排出到期的題目，再補上新題，每天固定份量
-- **一鍵記錄**：選「自己寫出來／看了提示／沒寫出來」，自動安排下次複習；每題可寫筆記
-- **題庫**：12 個主題、2369 題，可依難度與 Hot 100、LeetCode 75 等題單篩選
-- **公開歷程**：選擇開啟後有自己的公開頁，並可把進度卡片放在 GitHub 首頁
-- **課程與文章**：50 堂技巧課、115 篇文章，附可逐步播放的演示
-- **不登入也能用**：進度存在瀏覽器；授權帳號登入後可跨裝置同步
-- **PWA**：可安裝到桌面或手機，看過的頁面離線可用
+| 模組 | 說明 |
+|---|---|
+| **今日** | 以 FSRS 間隔重複演算法排定複習，並補充固定數量的新題 |
+| **刷題** | 12 個主題、2369 題，支援難度與題單篩選；一次操作即可記錄結果並排定下次複習 |
+| **學習** | 50 堂技巧課程與 115 篇文章，附逐步演示與經測試的程式碼 |
+| **進度** | 主題與題單完成度、每日題數、連續天數 |
+| **同步** | 離線可用，登入後跨裝置自動合併 |
+| **公開歷程** | 選擇性啟用的公開頁，以及可嵌入 GitHub README 的進度卡片 |
 
-![刷題頁：依主題與小節列出題目和作答結果](docs/images/practice.png)
+<p align="center"><img src="docs/images/lesson.gif" alt="單調堆疊的逐步演示，同步標示執行中的程式碼" width="520"></p>
+
+## 架構
+
+```mermaid
+flowchart LR
+  subgraph Client[瀏覽器]
+    UI[React 介面] <--> Journal[(作答日誌)]
+  end
+  subgraph Server[Next.js on Vercel]
+    Static[靜態頁面與索引]
+    API["/api/journal"]
+    Public["/u/handle"]
+  end
+  Content[Markdown 與題庫 JSON] -->|建置| Static --> UI
+  Journal <-->|增量同步| API <--> DB[(PostgreSQL)]
+  DB --> Public
+```
+
+- **本地優先**：所有操作先寫入瀏覽器，網路與登入狀態不影響使用。
+- **事件日誌**：只儲存不可變的作答紀錄，完成度與複習日期皆由紀錄推算。
+- **無衝突合併**：合併為集合聯集，滿足交換律、結合律與冪等律，並以性質測試驗證。
+- **靜態優先**：文章、數學式與語法標示於建置時完成，題庫僅在需要時載入。
+
+設計取捨與同步協定見 [docs/architecture.md](docs/architecture.md)。
 
 ## 技術
 
-Next.js 16 · React 19 · TypeScript · MUI · PostgreSQL（Neon）· Prisma 7 · NextAuth · Vitest · Playwright · GitHub Actions · Vercel
+| 層級 | 採用 |
+|---|---|
+| 前端 | Next.js 16（App Router）、React 19、TypeScript、MUI |
+| 後端 | Next.js Route Handlers、NextAuth、Zod |
+| 資料 | PostgreSQL（Neon）、Prisma 7 |
+| 測試 | Vitest、fast-check、Playwright、GitHub Actions |
 
-## 快速開始
+## 開發
 
-需要 Node.js 22.18 以上。
+需要 Node.js 22.18 以上。本機練習不需要資料庫。
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
 ```
 
-開啟 <http://localhost:3000>。只在本機刷題不需要資料庫；登入與同步請把 `.env.example` 複製成 `.env.local` 並填寫。
+| 指令 | 內容 |
+|---|---|
+| `npm test` | 單元測試與內容驗證（需要 Python 3） |
+| `npm run test:db` | 資料庫測試（需要 `TEST_DATABASE_URL`） |
+| `npm run test:e2e` | 瀏覽器測試（先執行 `npm run build`） |
+| `npm run typecheck`、`npm run lint` | 型別與程式碼規範 |
 
-## 測試
-
-```bash
-npm test             # 單元測試與課程內容驗證（需要 Python 3）
-npm run test:db      # 資料庫測試，需要 TEST_DATABASE_URL
-npm run test:e2e     # 瀏覽器測試，先執行 npm run build
 ```
-
-## 文件
-
-- [架構與設計取捨](docs/architecture.md)
-- [部署與環境變數](docs/deployment.md)
-- [新增文章與課程](docs/content.md)
+src/
+├── app/          頁面與 API
+├── features/     作答日誌、複習排程、練習、題庫進度、公開歷程
+├── components/   介面元件
+├── content/      文章
+├── data/         題庫、課程與演示資料
+└── lib/          共用函式
+tests/            單元、資料庫、瀏覽器與內容測試
+scripts/          建置、資料產生與檢查
+prisma/           資料庫結構
+```
 
 ## 授權
 
-程式碼採用 [MIT License](LICENSE)。
-
-題號、題名與難度來自 [LeetCode](https://leetcode.com)，題名改寫為臺灣用語，只提供連結、不收錄題目敘述。LeetCode 為其所有者的商標，本專案與其無關。
+[MIT](LICENSE)。題目資訊來自 [LeetCode](https://leetcode.com)，本專案僅提供連結，與 LeetCode 無隸屬關係。

@@ -75,7 +75,7 @@ for (const [id, expected] of Object.entries(EXPECTED)) {
     all.filter((l) => l.phase).map((l) => l.phase),
     `${id}: 移除 docstring 不能影響標記`
   );
-  assert.ok(!stripMarkers(src).includes('@'), `${id}: stripMarkers 不應留下標記`);
+  assert.ok(!stripMarkers(src).includes('@'), `${id}: stripMarkers 不應留索引記`);
 
   // 拿掉標記後仍是合法的 Python 語意：縮排與程式碼本身不能被改動
   const orig = src.split('\n').filter((l) => /# @/.test(l));

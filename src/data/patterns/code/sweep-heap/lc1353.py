@@ -3,7 +3,7 @@ import heapq
 
 def max_events(events):
     events = sorted(events)
-    heap = []                                     # 小根堆：目前能參加的會議的結束日
+    heap = []                                     # 最小堆積：目前能參加的會議的結束日
     i, day, ans, n = 0, 0, 0, len(events)
     while i < n or heap:
         if not heap:

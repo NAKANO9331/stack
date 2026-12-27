@@ -59,11 +59,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-TW">
-      <body
-        suppressHydrationWarning
-        className={`${inter.variable} antialiased`}
-      >
+    <html lang="zh-TW" className={inter.variable}>
+      <body suppressHydrationWarning>
         <ThemeRegistry>
           <AuthProvider>
             <LayoutProvider>

@@ -161,7 +161,7 @@ def test_tree_dfs():
             pp, pq = path(p), path(q)
             common = [x for x, y in zip(pp, pq) if x is y]
             assert got is common[-1]
-        # 路徑和：枚舉所有根到葉
+        # 路徑和：列舉所有根到葉
         sums = []
 
         def go(n, acc):

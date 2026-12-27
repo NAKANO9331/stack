@@ -1,4 +1,4 @@
-"""圖遍歷範例的正確性測試：隨機小測資對照暴力解。
+"""圖走訪範例的正確性測試：隨機小測資對照暴力解。
 
 執行：python3 tests/patterns/test_graph_search.py
 """

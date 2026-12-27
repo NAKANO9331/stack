@@ -44,8 +44,7 @@ export default function PatternsPage() {
           <p className="pt-kicker">學習</p>
           <h1 className="pt-title">先學會辨認，再學解法</h1>
           <p className="pt-lede">
-            看完整篇解法卻換一題就不會，通常是因為沒學到「為什麼想得到」。每一課都從題目的條件出發：看到什麼訊號、
-            為什麼暴力解在浪費、優化抓住了哪個關鍵，再用逐步演示和例題對照把它固定下來。
+            每一課由題目的條件出發，說明辨識題型的依據、暴力解的瓶頸與最佳化的原理，再以逐步演示與例題對照驗證。
           </p>
         </header>
 

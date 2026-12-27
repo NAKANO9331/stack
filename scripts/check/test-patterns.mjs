@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 學習模組的完整測試（npm run test:patterns）。
+ * 學習模組的完整測試（npm run test:content）。
  * 跨平台：自動找 python3 或 python（Windows 通常只有 python），並強制 UTF-8 輸出，
  * 避免 Windows 中文主控台（cp950／GBK）印不出「✓」而中斷。
  */

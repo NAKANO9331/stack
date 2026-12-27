@@ -49,7 +49,7 @@
         "pattern": "lower-bound",
         "cells": {
           "judge": "nums[mid] ≥ target（陣列本身有序）",
-          "range": "下標 [0, n]",
+          "range": "索引 [0, n]",
           "ret": "lo：第一個成立的位置"
         }
       },
@@ -57,7 +57,7 @@
         "pattern": "monotone-judgment",
         "cells": {
           "judge": "自己設計一個先假後真的判斷，例如 nums[mid] ≤ nums[-1]",
-          "range": "下標（陣列整體不必有序）",
+          "range": "索引（陣列整體不必有序）",
           "ret": "lo，或 nums[lo]"
         }
       },
@@ -135,7 +135,7 @@
           "number": 35,
           "role": "example",
           "delta": {
-            "range": "下標 [0, n)；hi = n 代表要插在最後",
+            "range": "索引 [0, n)；hi = n 代表要插在最後",
             "pred": "nums[mid] ≥ target",
             "ret": "lo",
             "edge": "不用檢查是否相等；找不到時 lo 就是插入位置",
@@ -146,7 +146,7 @@
           "number": 34,
           "role": "example",
           "delta": {
-            "range": "下標 [0, n)",
+            "range": "索引 [0, n)",
             "pred": "nums[mid] ≥ target（找左端）；右端改問 ≥ target + 1",
             "ret": "first，與 lower_bound(target + 1) − 1",
             "edge": "first == n 或 nums[first] != target 代表不存在",
@@ -157,7 +157,7 @@
           "number": 744,
           "role": "example",
           "delta": {
-            "range": "下標 [0, n)",
+            "range": "索引 [0, n)",
             "pred": "letters[mid] > target（嚴格大於）",
             "ret": "letters[lo % n]",
             "edge": "lo == n 時繞回第一個",
@@ -270,7 +270,7 @@
           "number": 153,
           "role": "example",
           "delta": {
-            "range": "下標 [0, n)",
+            "range": "索引 [0, n)",
             "pred": "nums[mid] ≤ nums[-1]",
             "ret": "nums[lo]",
             "edge": "最後一格一定成立，所以答案不會是 n",
@@ -281,7 +281,7 @@
           "number": 162,
           "role": "example",
           "delta": {
-            "range": "下標 [0, n − 1)",
+            "range": "索引 [0, n − 1)",
             "pred": "nums[mid] > nums[mid + 1]",
             "ret": "lo",
             "edge": "hi = n − 1：最後一格沒有右鄰居，視為成立，mid + 1 不會越界",
@@ -592,7 +592,7 @@
         {
           "number": 1642,
           "role": "challenge",
-          "note": "可以二分「能走到第幾棟」，用堆維持最大的幾次爬升用梯子；也有直接用堆的貪心解法。"
+          "note": "可以二分「能走到第幾棟」，用堆積維持最大的幾次爬升用梯子；也有直接用堆積的貪心解法。"
         },
         {
           "number": 2528,

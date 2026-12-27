@@ -6,7 +6,7 @@
  * 會把整包課程 JSON 都打進每個頁面的 bundle。這裡只留「階段 → 主題 → 課程」的名稱與 id。
  *
  *   node scripts/generate/gen-pattern-nav.js          產生
- *   node scripts/generate/gen-pattern-nav.js --check  檢查檔案是否是最新的（npm run test:patterns 會跑）
+ *   node scripts/generate/gen-pattern-nav.js --check  檢查檔案是否是最新的（npm run test:content 會跑）
  */
 const fs = require('fs');
 const path = require('path');

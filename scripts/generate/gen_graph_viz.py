@@ -292,9 +292,9 @@ def dijkstra(nodes=DJ_NODES, edges=DJ_EDGES, directed=False):
     final, pred = set(), {}
 
     def hp():
-        return [lst('堆（距離,點）', [f'({d},{n})' for d, n in sorted(heap)]), lst('已確定', sorted(final))]
+        return [lst('堆積（距離,點）', [f'({d},{n})' for d, n in sorted(heap)]), lst('已確定', sorted(final))]
 
-    r.snap(f'起點 {src} 距離 0，其他都是 ∞。堆裡放 (0, {src})。', hp())
+    r.snap(f'起點 {src} 距離 0，其他都是 ∞。堆積裡放 (0, {src})。', hp())
     while heap:
         d, u = heapq.heappop(heap)
         if d > dist[u]:
@@ -327,7 +327,7 @@ def dijkstra(nodes=DJ_NODES, edges=DJ_EDGES, directed=False):
     for v, u in pred.items():
         r.ecls[r.eid(u, v)] = 'tree'
     r.result = {'dist': dist}
-    r.snap('堆空了。粗線是每個點「最後一次被更新」的來源，連起來就是最短路徑樹。', hp())
+    r.snap('堆積空了。粗線是每個點「最後一次被更新」的來源，連起來就是最短路徑樹。', hp())
     return r
 
 
@@ -549,7 +549,7 @@ def prim(nodes=MST_NODES, edges=MST_EDGES):
     first = next(iter(nodes))
     add(first)
     frontier()
-    r.snap(f'從 {first} 開始，把 {first} 的所有邊放進堆（橘色是候選邊）。', pan())
+    r.snap(f'從 {first} 開始，把 {first} 的所有邊放進堆積（橘色是候選邊）。', pan())
     while heap and len(intree) < len(nodes):
         w, u, v = heapq.heappop(heap)
         if v in intree:
@@ -560,7 +560,7 @@ def prim(nodes=MST_NODES, edges=MST_EDGES):
         picked.append(f'{u}{v}')
         add(v)
         frontier()
-        r.snap(f'堆裡最小的有效邊是 {u}-{v}（{w}）→ 收進來，{v} 加入樹，總權重 {total}。', pan())
+        r.snap(f'堆積裡最小的有效邊是 {u}-{v}（{w}）→ 收進來，{v} 加入樹，總權重 {total}。', pan())
     r.result = {'weight': total, 'edges': sorted(picked)}
     r.ecls = {k: v for k, v in r.ecls.items() if v == 'tree'}
     r.snap('所有點都在樹裡了。', pan())
@@ -914,7 +914,7 @@ def grid_multibfs(grid=ROT_GRID, id='grid-multibfs'):
     return r
 
 
-# ───────────────────────── 二元樹：中序走訪與最近公共祖先 ─────────────────────────
+# ───────────────────────── 二元樹：中序走訪與最近共同祖先 ─────────────────────────
 def tree_layout(parent_child):
     """parent_child: {節點: (左子, 右子)}，根是第一個鍵。回傳 (nodes 座標, edges)。用中序位置當 x、深度當 y。"""
     root = next(iter(parent_child))
@@ -979,7 +979,7 @@ LCA_SHAPE = {'3': ('5', '1'), '5': ('6', '2'), '2': ('7', '4'), '1': ('0', '8')}
 
 def tree_lca(shape=LCA_SHAPE, p='7', q='4', id='tree-lca'):
     nodes, edges = tree_layout(shape)
-    r = Rec(id, f'最近公共祖先：{p} 和 {q}', False, nodes, edges,
+    r = Rec(id, f'最近共同祖先：{p} 和 {q}', False, nodes, edges,
             '每個節點回傳「子樹裡找到 p 或 q 的話，回傳那個節點」；左右都找到的就是答案')
     root = next(iter(shape))
     ret = {}
@@ -1001,7 +1001,7 @@ def tree_lca(shape=LCA_SHAPE, p='7', q='4', id='tree-lca'):
             res = u
             r.ncls[u] = 'g2'
             r.lab[u] = f'→{u}'
-            r.snap(f'{u} 的左子樹回傳 {a}、右子樹回傳 {b}：p、q 分在兩邊，{u} 就是最近公共祖先。', [])
+            r.snap(f'{u} 的左子樹回傳 {a}、右子樹回傳 {b}：p、q 分在兩邊，{u} 就是最近共同祖先。', [])
         else:
             res = a or b
             r.ncls[u] = 'done' if res is None else 'seen'
@@ -1012,7 +1012,7 @@ def tree_lca(shape=LCA_SHAPE, p='7', q='4', id='tree-lca'):
     ans = go(root)
     r.result = {'lca': ans}
     r.ncls[ans] = 'g2'
-    r.snap(f'根回傳 {ans}：{p} 和 {q} 的最近公共祖先是 {ans}。', [])
+    r.snap(f'根回傳 {ans}：{p} 和 {q} 的最近共同祖先是 {ans}。', [])
     return r
 
 

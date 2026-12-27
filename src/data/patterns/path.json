@@ -77,7 +77,7 @@
           "after": [
             "two-pointers"
           ],
-          "why": "節點用指標連起來的結構：鏈結串列練「先存 nxt 再改箭頭」，樹練「把問題交給左右子樹」與「一層一層走」；樹的 DFS、BFS 也是圖遍歷的基礎。"
+          "why": "節點用指標連起來的結構：鏈結串列練「先存 nxt 再改箭頭」，樹練「把問題交給左右子樹」與「一層一層走」；樹的 DFS、BFS 也是圖走訪的基礎。"
         },
         {
           "id": "monotonic-stack",
@@ -90,7 +90,7 @@
         },
         {
           "id": "heap",
-          "title": "堆",
+          "title": "堆積",
           "after": [
             "binary-search"
           ],
@@ -115,7 +115,7 @@
       "nodes": [
         {
           "id": "graph-search",
-          "title": "網格與圖遍歷",
+          "title": "網格與圖走訪",
           "after": [
             "union-find",
             "linked-tree"
@@ -154,7 +154,7 @@
           "after": [
             "graph-search"
           ],
-          "why": "用 DFS 枚舉所有可能，並在途中剪枝。",
+          "why": "用 DFS 列舉所有可能，並在途中剪枝。",
           "topic": "backtracking"
         },
         {

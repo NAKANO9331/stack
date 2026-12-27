@@ -1,32 +1,38 @@
-# 部署（Vercel ＋ Neon）
+# 部署
 
-個人使用完全免費，不需要信用卡。
+適用於 Vercel 與 Neon 的免費方案。
 
-1. **建立網站**：用 GitHub 帳號登入 <https://vercel.com>，Add New → Project，匯入這個倉庫，專案名稱決定網址，按 Deploy。
-2. **資料庫**：Vercel 專案 → Storage → Create Database → Neon（Free）→ Connect。會自動加上 `DATABASE_URL` 等環境變數，之後每次部署會自動建立資料表（`scripts/build/db-sync.js`）。
-3. **Google 登入**：<https://console.cloud.google.com> → API 和服務：
-   - OAuth 同意畫面：使用者類型選「外部」，發布狀態保持「測試」，測試使用者加入自己的 Gmail。
-   - 憑證 → 建立 OAuth 用戶端 ID → 網頁應用程式，已授權的重新導向 URI 填
-     `https://<你的網址>/api/auth/callback/google`。
-4. **環境變數**：Vercel 專案 → Settings → Environment Variables，填入 `NEXTAUTH_URL`、`NEXTAUTH_SECRET`、`GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`ADMIN_EMAIL`（可整份貼上 `.env` 格式的內容）。
-5. **重新部署**：Deployments → 最新一筆 → Redeploy。之後 push 到 `main` 就會自動更新。
+## 步驟
 
-裝成 App：用 Chrome／Edge 開網站，點網址列的「安裝」；iPhone 用 Safari 的「分享 → 加入主畫面」。
+1. **建立專案**：於 [Vercel](https://vercel.com) 匯入此儲存庫並部署。
+2. **連接資料庫**：Storage → Create Database → Neon。`DATABASE_URL` 會自動加入環境變數。
+3. **設定 Google OAuth**：於 [Google Cloud Console](https://console.cloud.google.com) 建立網頁應用程式的 OAuth 用戶端，重新導向 URI 為 `https://<網域>/api/auth/callback/google`。
+4. **設定環境變數**：於 Settings → Environment Variables 填入下表的值。
+5. **重新部署**：環境變數於下次部署時生效。之後推送至 `main` 會自動部署。
 
 ## 環境變數
 
-| 變數 | 用途 |
-|---|---|
-| `NEXTAUTH_URL` | 網站網址，例如 `http://localhost:3000` |
-| `NEXTAUTH_SECRET` | 隨機字串，用來加密 session |
-| `NEXT_PUBLIC_SITE_URL` | 正式網址，用於 sitemap 與分享圖；預設為線上版本 |
-| `DATABASE_URL` | PostgreSQL 連線字串（雲端同步） |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google 登入 |
-| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub 登入 |
-| `ADMIN_EMAIL` | 管理員帳號 |
-| `CERTIFICATE_EMAILS` | 可使用雲端同步的帳號，以逗號分隔 |
-| `NEXT_PUBLIC_GISCUS_REPO` 等 | 文章留言（Giscus），未設定時不顯示 |
+本機開發時，將 `.config/env.example` 複製為根目錄的 `.env.local`。
+
+| 變數 | 必要性 | 說明 |
+|---|---|---|
+| `NEXTAUTH_URL` | 登入 | 網站網址 |
+| `NEXTAUTH_SECRET` | 登入 | 隨機字串，可用 `openssl rand -base64 32` 產生 |
+| `DATABASE_URL` | 登入、同步 | PostgreSQL 連線字串 |
+| `DATABASE_URL_UNPOOLED` | 選用 | 直連網址，變更資料庫結構時優先使用 |
+| `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET` | 登入（擇一） | Google OAuth |
+| `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET` | 登入（擇一） | GitHub OAuth |
+| `ADMIN_EMAIL` | 同步 | 管理員帳號，具有同步權限 |
+| `CERTIFICATE_EMAILS` | 選用 | 其他具有同步權限的帳號，以逗號分隔 |
+| `NEXT_PUBLIC_SITE_URL` | 選用 | 正式網址，用於 sitemap 與分享圖 |
+| `NEXT_PUBLIC_GISCUS_*` | 選用 | 文章留言；未設定時不顯示 |
+
+未設定資料庫與 OAuth 時，網站仍可使用，僅停用登入與同步。
 
 ## 資料庫結構
 
-部署時會自動執行 `prisma db push`。如果變更會刪除資料，部署會失敗，不會默默刪除。本機第一次設定時執行 `DATABASE_URL=… npx prisma db push`。
+部署時由 `scripts/build/db-sync.js` 執行 `prisma db push`。若變更會造成資料遺失，部署將中止。手動執行：
+
+```bash
+DATABASE_URL=<連線字串> npx prisma db push
+```

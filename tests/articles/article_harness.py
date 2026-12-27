@@ -3,11 +3,11 @@
 
 做法：
 1. 把文章裡的 ```python 區塊依序執行（整篇共用一個命名空間），確保文章裡的程式碼真的跑得起來。
-2. 各章的測試用「和文章寫法不同」的參考解（暴力枚舉、定義直接翻譯）在隨機小測資上對照。
+2. 各章的測試用「和文章寫法不同」的參考解（暴力列舉、定義直接翻譯）在隨機小測資上對照。
 3. 格式檢查：前置資料、站內連結（文章、技巧課程）、<graph-viz>／<array-viz> 的 id 是否存在。
 4. 有 g++ 時，把 ```cpp 區塊逐一做語法檢查；關鍵模板另外編譯執行對照。
 
-環境變數 ARTICLES_ROOT 可以把 articles/ 指到別的資料夾（開發時用）。
+環境變數 ARTICLES_ROOT 可以把 src/content/articles/ 指到別的資料夾（開發時用）。
 """
 import json
 import os
@@ -21,7 +21,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-ARTICLES = os.environ.get('ARTICLES_ROOT') or os.path.join(ROOT, 'articles')
+ARTICLES = os.environ.get('ARTICLES_ROOT') or os.path.join(ROOT, 'src', 'content', 'articles')
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'generate'))
 INF = float('inf')
 GXX = shutil.which('g++')

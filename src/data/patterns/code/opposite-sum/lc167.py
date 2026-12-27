@@ -3,7 +3,7 @@ def two_sum(numbers, target):
     while left < right:
         s = numbers[left] + numbers[right]
         if s == target:
-            return [left + 1, right + 1]      # 題目的下標從 1 開始
+            return [left + 1, right + 1]      # 題目的索引從 1 開始
         if s < target:
             left += 1
         else:

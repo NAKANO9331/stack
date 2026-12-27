@@ -16,7 +16,7 @@ import PatternViz from '@/components/patterns/PatternViz';
 
 /** 課程頁分三個區：先理解、再實作、最後練習；本課目錄與頁面上的分區標題用同一份名稱 */
 const ZONES = {
-  understand: { no: 1, label: '理解', hint: '這個技巧在解決什麼' },
+  understand: { no: 1, label: '理解', hint: '適用問題與原理' },
   build: { no: 2, label: '實作', hint: '怎麼寫、換題怎麼改' },
   practice: { no: 3, label: '練習', hint: '做題與避開陷阱' },
 } as const;
@@ -77,12 +77,12 @@ export default async function PatternLessonPage({ params }: PageProps) {
   };
 
   const toc: TocItem[] = [
-    { id: 'key', label: '一句話關鍵', zone: ZONES.understand.label },
-    { id: 'brute', label: '從暴力解到優化', zone: ZONES.understand.label },
-    ...(pattern.viz ? [{ id: 'viz', label: '看它怎麼跑', zone: ZONES.understand.label }] : []),
+    { id: 'key', label: '核心概念', zone: ZONES.understand.label },
+    { id: 'brute', label: '從暴力解到最佳化', zone: ZONES.understand.label },
+    ...(pattern.viz ? [{ id: 'viz', label: '逐步演示', zone: ZONES.understand.label }] : []),
     { id: 'code', label: '程式碼', zone: ZONES.build.label },
     ...(examples.length >= 2 ? [{ id: 'delta', label: '例題差異', zone: ZONES.build.label }] : []),
-    { id: 'compare', label: '跟其他寫法的差別', zone: ZONES.build.label },
+    { id: 'compare', label: '與其他寫法的比較', zone: ZONES.build.label },
     { id: 'problems', label: '題單', zone: ZONES.practice.label },
     { id: 'pitfalls', label: '常見陷阱', zone: ZONES.practice.label },
   ];
@@ -124,8 +124,8 @@ export default async function PatternLessonPage({ params }: PageProps) {
         </div>
 
         <section className="pt-section" id="brute" aria-labelledby="brute-title">
-          <h2 id="brute-title">從暴力解到優化</h2>
-          <p className="pt-sub">先看暴力解哪裡在浪費；優化，就是把浪費的地方拿掉。</p>
+          <h2 id="brute-title">從暴力解到最佳化</h2>
+          <p className="pt-sub">分析暴力解的重複計算，並說明如何消除。</p>
           <div className="pt-section-body pt-steps">
             <div className="pt-step">
               <h3>暴力解</h3>
@@ -133,11 +133,11 @@ export default async function PatternLessonPage({ params }: PageProps) {
               <p className="pt-cost">{pattern.brute.cost}</p>
             </div>
             <div className="pt-step">
-              <h3>浪費在哪</h3>
+              <h3>效率瓶頸</h3>
               <p>{pattern.brute.waste}</p>
             </div>
             <div className="pt-step is-good">
-              <h3>優化</h3>
+              <h3>最佳化解法</h3>
               <p>{pattern.optimized.idea}</p>
               <p className="pt-cost">{pattern.optimized.cost}</p>
             </div>
@@ -146,7 +146,7 @@ export default async function PatternLessonPage({ params }: PageProps) {
 
         {pattern.viz && (
           <section className="pt-section" id="viz" aria-labelledby="viz-title">
-            <h2 id="viz-title">看它怎麼跑</h2>
+            <h2 id="viz-title">逐步演示</h2>
             <p className="pt-sub">{topic.copy.vizHint}</p>
             <div className="pt-section-body">
               <PatternViz kind={topic.viz} scenario={pattern.viz} code={vizCode} />
@@ -183,7 +183,7 @@ export default async function PatternLessonPage({ params }: PageProps) {
         )}
 
         <section className="pt-section" id="compare" aria-labelledby="compare-title">
-          <h2 id="compare-title">跟其他寫法的差別</h2>
+          <h2 id="compare-title">與其他寫法的比較</h2>
           <p className="pt-sub">{topic.copy.compare}</p>
           <div className="pt-section-body">
             <CompareTable topic={topic} currentId={pattern.id} />

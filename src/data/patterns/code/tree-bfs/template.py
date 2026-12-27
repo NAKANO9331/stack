@@ -2,7 +2,7 @@ from collections import deque
 
 
 def level_order(root):
-    """二元樹的層序遍歷。（TreeNode 由 LeetCode 提供：val、left、right）"""
+    """二元樹的層序走訪。（TreeNode 由 LeetCode 提供：val、left、right）"""
     if root is None:
         return []
     res, queue = [], deque([root])

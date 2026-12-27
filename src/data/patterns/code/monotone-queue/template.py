@@ -4,7 +4,7 @@ from collections import deque
 def max_sliding_window(nums, k):
     """每個長度 k 的視窗的最大值（LC 239）。
 
-    佇列存下標，對應的值由隊首到隊尾遞減：隊首永遠是視窗最大值。
+    佇列存索引，對應的值由隊首到隊尾遞減：隊首永遠是視窗最大值。
     """
     dq = deque()
     ans = []

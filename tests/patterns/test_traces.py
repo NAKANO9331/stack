@@ -57,7 +57,7 @@ def test_format():
                 assert 0 <= m["at"] < n, f"{where}：指標 {m} 超出範圍"
                 assert m.get("pos", "bottom") in ("top", "bottom")
             for i, c in s["cls"].items():
-                assert 0 <= int(i) < n, f"{where}：樣式下標 {i} 超出範圍"
+                assert 0 <= int(i) < n, f"{where}：樣式索引 {i} 超出範圍"
                 assert c in ("a", "b", "x", "hot"), f"{where}：樣式 {c} 不合法"
             if "row2" in s:
                 row2_len = row2_len or len(s["row2"])

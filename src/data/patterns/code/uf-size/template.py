@@ -1,5 +1,5 @@
 def largest_component(n, edges):
-    """n 個點、一些邊：最大的連通塊有幾個點？"""
+    """n 個點、一些邊：最大的連通分量有幾個點？"""
     parent = list(range(n))
     size = [1] * n                                # size[r]：以 r 為根的這一組有幾個點
 

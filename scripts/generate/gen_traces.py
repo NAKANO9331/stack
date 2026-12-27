@@ -78,7 +78,7 @@ def opposite_sum():
         t.step("calc", f"兩端的和：{nums[left]} + {nums[right]} = {s}，和 target = {target} 比。", f"和 = {s}", "尚未找到", marks, cls(left, right))
         if s == target:
             result = [left, right]
-            t.step("found", f"{s} == {target}，找到了：下標 {left} 和 {right}。", f"和 = {s}", f"答案 = [{left}, {right}]", marks,
+            t.step("found", f"{s} == {target}，找到了：索引 {left} 和 {right}。", f"和 = {s}", f"答案 = [{left}, {right}]", marks,
                    cls(left, right, {left: "b", right: "b"}))
             break
         if s < target:
@@ -161,11 +161,11 @@ def same_direction():
 # ---------------------------------------------------------------- 單調堆疊
 def next_greater():
     nums = [3, 1, 4, 2, 5]
-    t = Trace("next-greater", "LC 739 · 每日溫度（下一個更大元素）", f"陣列 {nums}，對每個位置找右邊第一個比它大的數的下標。", nums,
+    t = Trace("next-greater", "LC 739 · 每日溫度（下一個更大元素）", f"陣列 {nums}，對每個位置找右邊第一個比它大的數的索引。", nums,
               "藍色是還在堆疊裡等待答案的位置，粗框是目前的 i，綠色是剛找到答案的位置。",
               {"loop": ("看下一個數", "gray"), "check": ("比較堆疊頂端", "orange"), "pop": ("彈出堆疊頂端", "red"), "record": ("記下答案", "green"),
                "push": ("推入堆疊", "blue"), "done": ("完成", "dark")},
-              row2_label="答案 ans（右邊第一個更大數的下標，沒有是 −1）")
+              row2_label="答案 ans（右邊第一個更大數的索引，沒有是 −1）")
     ans = [-1] * len(nums)
     known = [False] * len(nums)
     stack = []
@@ -174,7 +174,7 @@ def next_greater():
         return [str(ans[i]) if known[i] else "" for i in range(len(nums))]
 
     def aux():
-        return "stack（下標）= [" + ", ".join(map(str, stack)) + "]　對應的值 = [" + ", ".join(str(nums[j]) for j in stack) + "]"
+        return "stack（索引）= [" + ", ".join(map(str, stack)) + "]　對應的值 = [" + ", ".join(str(nums[j]) for j in stack) + "]"
 
     def cls(i, extra=None):
         c = {j: "a" for j in stack}
@@ -214,7 +214,7 @@ def rectangle():
     stack, best = [], 0
 
     def aux():
-        return "stack（下標）= [" + ", ".join(map(str, stack)) + "]　對應的高度 = [" + ", ".join(str(seq[j]) for j in stack) + "]"
+        return "stack（索引）= [" + ", ".join(map(str, stack)) + "]　對應的高度 = [" + ", ".join(str(seq[j]) for j in stack) + "]"
 
     def cls(i, extra=None):
         c = {j: "a" for j in stack}
@@ -253,7 +253,7 @@ def lexicographic():
               {"loop": ("看下一個數字", "gray"), "check": ("比較堆疊頂端", "orange"), "pop": ("刪掉堆疊頂端", "red"), "push": ("推入堆疊", "blue"), "done": ("完成", "dark")})
     stack, k = [], k0
     removed = set()
-    idx = []                                        # 堆疊裡每個字元對應的原始下標
+    idx = []                                        # 堆疊裡每個字元對應的原始索引
 
     def aux():
         return "stack = " + "".join(stack) + f"　還能刪 k = {k}"
@@ -300,7 +300,7 @@ def monotone_queue():
     dq, ans = deque(), []
 
     def aux():
-        return "queue（下標）= [" + ", ".join(map(str, dq)) + "]　對應的值 = [" + ", ".join(str(nums[j]) for j in dq) + "]"
+        return "queue（索引）= [" + ", ".join(map(str, dq)) + "]　對應的值 = [" + ", ".join(str(nums[j]) for j in dq) + "]"
 
     def cls(i, extra=None):
         c = {j: "a" for j in dq}
@@ -411,17 +411,17 @@ def difference_array():
     return t.finish(res)
 
 
-# ---------------------------------------------------------------- 堆
+# ---------------------------------------------------------------- 堆積
 def top_k():
     nums, k = [3, 2, 1, 5, 6, 4], 2
     t = Trace("top-k", "LC 215 · 陣列中的第 K 個最大元素", f"陣列 {nums}，找第 {k} 大的數。", nums,
-              "藍色是目前還留在堆裡的數，粗框是正在看的數，紅色是剛被丟掉的數。",
-              {"loop": ("看下一個數", "gray"), "push": ("放進堆", "blue"), "check": ("檢查堆的大小", "orange"),
+              "藍色是目前還留在堆積裡的數，粗框是正在看的數，紅色是剛被丟掉的數。",
+              {"loop": ("看下一個數", "gray"), "push": ("放進堆積", "blue"), "check": ("檢查堆積的大小", "orange"),
                "pop": ("丟掉最小的", "red"), "done": ("完成", "dark")})
-    heap = []  # (值, 下標)
+    heap = []  # (值, 索引)
 
     def aux():
-        return f"小根堆（大小上限 {k}）= [" + ", ".join(str(v) for v, _ in heap) + "]　堆頂（最小）= " + (str(heap[0][0]) if heap else "—")
+        return f"最小堆積（大小上限 {k}）= [" + ", ".join(str(v) for v, _ in heap) + "]　堆積頂端（最小）= " + (str(heap[0][0]) if heap else "—")
 
     def cls(i, extra=None):
         c = {j: "a" for _, j in heap}
@@ -432,15 +432,15 @@ def top_k():
     for i, x in enumerate(nums):
         t.step("loop", f"i = {i}，x = {x}。", f"i = {i}", "進行中", [(i, "i", "top")], cls(i), aux=aux())
         heapq.heappush(heap, (x, i))
-        t.step("push", f"{x} 先放進堆。", f"堆大小 = {len(heap)}", "進行中", [(i, "i", "top")], cls(i), aux=aux())
+        t.step("push", f"{x} 先放進堆積。", f"堆積大小 = {len(heap)}", "進行中", [(i, "i", "top")], cls(i), aux=aux())
         if len(heap) > k:
-            t.step("check", f"堆有 {len(heap)} 個，超過 k = {k}：最小的一定不在前 {k} 大裡。", f"堆大小 = {len(heap)}", "進行中", [(i, "i", "top")], cls(i), aux=aux())
+            t.step("check", f"堆積有 {len(heap)} 個，超過 k = {k}：最小的一定不在前 {k} 大裡。", f"堆積大小 = {len(heap)}", "進行中", [(i, "i", "top")], cls(i), aux=aux())
             v, j = heapq.heappop(heap)
-            t.step("pop", f"丟掉堆頂 {v}。", f"堆大小 = {len(heap)}", "進行中", [(i, "i", "top")], cls(i, {j: "x"}), aux=aux())
+            t.step("pop", f"丟掉堆積頂端 {v}。", f"堆積大小 = {len(heap)}", "進行中", [(i, "i", "top")], cls(i, {j: "x"}), aux=aux())
         else:
-            t.step("check", f"堆有 {len(heap)} 個，還沒超過 k = {k}，不用丟。", f"堆大小 = {len(heap)}", "進行中", [(i, "i", "top")], cls(i), aux=aux())
+            t.step("check", f"堆積有 {len(heap)} 個，還沒超過 k = {k}，不用丟。", f"堆積大小 = {len(heap)}", "進行中", [(i, "i", "top")], cls(i), aux=aux())
     ans = heap[0][0]
-    t.step("done", f"堆裡留著最大的 {k} 個數，堆頂 {ans} 就是第 {k} 大。", "結束", f"答案 = {ans}", [], {j: "b" for _, j in heap}, aux=aux())
+    t.step("done", f"堆積裡留著最大的 {k} 個數，堆積頂端 {ans} 就是第 {k} 大。", "結束", f"答案 = {ans}", [], {j: "b" for _, j in heap}, aux=aux())
     return t.finish(ans)
 
 
@@ -448,7 +448,7 @@ def greedy_heap():
     stones = [2, 7, 4, 1, 8, 1]
     n = len(stones)
     t = Trace("greedy-heap", "LC 1046 · 最後一塊石頭的重量", f"石頭 {stones}，每次取最重的兩塊互相撞擊，剩下的放回去。", stones,
-              "格子裡是目前堆裡的石頭（由重到輕排好方便看），紅色是這一輪取出的兩塊，綠色是剛放回的。",
+              "格子裡是目前堆積裡的石頭（由重到輕排好方便看），紅色是這一輪取出的兩塊，綠色是剛放回的。",
               {"loop": ("還有兩塊以上", "gray"), "pop": ("取出最重的兩塊", "red"), "check": ("比較兩塊", "orange"),
                "push": ("把剩下的放回", "blue"), "done": ("完成", "dark")})
     pool = sorted(stones, reverse=True)
@@ -457,17 +457,17 @@ def greedy_heap():
         return list(p) + [""] * (n - len(p))
 
     def aux(p):
-        return "大根堆（取負數實作）內容 = [" + ", ".join(map(str, sorted(p, reverse=True))) + "]"
+        return "最大堆積（取負數實作）內容 = [" + ", ".join(map(str, sorted(p, reverse=True))) + "]"
 
     while len(pool) > 1:
-        t.step("loop", f"堆裡還有 {len(pool)} 塊，可以再撞一次。", f"剩 {len(pool)} 塊", "進行中", [], {}, cells=show(pool), aux=aux(pool))
+        t.step("loop", f"堆積裡還有 {len(pool)} 塊，可以再撞一次。", f"剩 {len(pool)} 塊", "進行中", [], {}, cells=show(pool), aux=aux(pool))
         a, b = pool[0], pool[1]
         t.step("pop", f"取出最重的 {a} 和次重的 {b}。", f"剩 {len(pool)} 塊", "進行中", [], {0: "x", 1: "x"}, cells=show(pool), aux=aux(pool))
         pool = pool[2:]
         if a != b:
             t.step("check", f"{a} ≠ {b}：撞完會剩下 {a - b}。", f"剩 {len(pool)} 塊", "進行中", [], {}, cells=show(pool), aux=aux(pool))
             pool = sorted(pool + [a - b], reverse=True)
-            t.step("push", f"把 {a - b} 放回堆裡。", f"剩 {len(pool)} 塊", "進行中", [], {pool.index(a - b): "b"}, cells=show(pool), aux=aux(pool))
+            t.step("push", f"把 {a - b} 放回堆積裡。", f"剩 {len(pool)} 塊", "進行中", [], {pool.index(a - b): "b"}, cells=show(pool), aux=aux(pool))
         else:
             t.step("check", f"{a} = {b}：兩塊都碎光，什麼也不用放回。", f"剩 {len(pool)} 塊", "進行中", [], {}, cells=show(pool), aux=aux(pool))
     ans = pool[0] if pool else 0
@@ -488,7 +488,7 @@ def sweep_heap():
     r2 = [""] * n
 
     def aux():
-        return "小根堆（使用中會議室的結束時間）= [" + ", ".join(map(str, sorted(ends))) + "]"
+        return "最小堆積（使用中會議室的結束時間）= [" + ", ".join(map(str, sorted(ends))) + "]"
 
     for i, (s, e) in enumerate(iv):
         c = {j: "a" for j in range(i)}
@@ -504,8 +504,8 @@ def sweep_heap():
             t.step("check", f"{why}，要再開一間。", f"i = {i}", "進行中", [(i, "i", "top")], c, list(r2), aux())
         ends.append(e)
         r2[i] = str(len(ends))
-        t.step("push", f"這場會議結束時間 {e} 放進堆。現在有 {len(ends)} 間在使用。", f"i = {i}", "進行中", [(i, "i", "top")], c, list(r2), aux())
-    t.step("done", f"堆裡剩 {len(ends)} 個結束時間，就是需要的會議室數：{len(ends)}。", "結束", f"答案 = {len(ends)}", [], {j: "b" for j in range(n)}, list(r2), aux())
+        t.step("push", f"這場會議結束時間 {e} 放進堆積。現在有 {len(ends)} 間在使用。", f"i = {i}", "進行中", [(i, "i", "top")], c, list(r2), aux())
+    t.step("done", f"堆積裡剩 {len(ends)} 個結束時間，就是需要的會議室數：{len(ends)}。", "結束", f"答案 = {len(ends)}", [], {j: "b" for j in range(n)}, list(r2), aux())
     return t.finish(len(ends))
 
 
@@ -529,7 +529,7 @@ def _uf_state(n):
 
 def uf_count():
     n, edges = 6, [(0, 1), (1, 2), (3, 4), (2, 0)]
-    t = Trace("uf-count", "LC 547 · 省份數量（連通塊個數）", f"{n} 個點（編號 0 到 {n - 1}），邊 {edges}，有幾個連通塊？", list(range(n)),
+    t = Trace("uf-count", "LC 547 · 省份數量（連通分量個數）", f"{n} 個點（編號 0 到 {n - 1}），邊 {edges}，有幾個連通分量？", list(range(n)),
               "下面一列是每個點的 parent（指向自己的就是根）。粗框是正在處理的邊兩端，藍色是已經被合併過的點。",
               {"loop": ("看下一條邊", "gray"), "find": ("各自找根", "orange"), "check": ("比較兩個根", "blue"),
                "union": ("合併", "green"), "done": ("完成", "dark")},
@@ -560,7 +560,7 @@ def uf_count():
             t.step("union", f"parent[{ra}] = {rb}，合併成一組。剩 {count} 組。", f"count = {count}", "進行中", mk, cls(a, b), r2())
         else:
             t.step("check", f"根相同（都是 {ra}）：早就連通了，什麼也不用做。", f"count = {count}", "進行中", mk, cls(a, b), r2())
-    t.step("done", f"所有邊都看完，共 {count} 個連通塊。", "結束", f"答案 = {count}", [], {x: "b" for x in range(n)}, r2())
+    t.step("done", f"所有邊都看完，共 {count} 個連通分量。", "結束", f"答案 = {count}", [], {x: "b" for x in range(n)}, r2())
     return t.finish(count)
 
 
@@ -598,7 +598,7 @@ def uf_group():
 
 def uf_size():
     n, edges = 7, [(0, 1), (2, 3), (1, 3), (4, 5), (5, 6), (4, 6)]
-    t = Trace("uf-size", "按大小合併（最大連通塊）", f"{n} 個點，邊 {edges}，最大的連通塊有幾個點？", list(range(n)),
+    t = Trace("uf-size", "按大小合併（最大連通分量）", f"{n} 個點，邊 {edges}，最大的連通分量有幾個點？", list(range(n)),
               "下面一列是每個點所在那一組的大小。粗框是正在處理的邊兩端，藍色是已經合併過的點。",
               {"loop": ("看下一條邊", "gray"), "find": ("各自找根", "orange"), "check": ("比較兩個根", "blue"),
                "union": ("小的掛到大的下面", "green"), "size": ("更新大小", "green"), "done": ("完成", "dark")},
@@ -635,7 +635,7 @@ def uf_size():
             t.step("size", f"size[{ra}] = {size[ra]}。目前最大的組有 {best} 個點。", f"最大 = {best}", "進行中", mk, cls(a, b), r2())
         else:
             t.step("check", f"根相同（都是 {ra}）：早就在同一組，不用合併。", st, "進行中", mk, cls(a, b), r2())
-    t.step("done", f"最大的連通塊有 {best} 個點。", "結束", f"答案 = {best}", [], {x: "b" for x in range(n)}, r2())
+    t.step("done", f"最大的連通分量有 {best} 個點。", "結束", f"答案 = {best}", [], {x: "b" for x in range(n)}, r2())
     return t.finish(best)
 
 
@@ -674,7 +674,7 @@ def dp_linear():
 def knapsack():
     nums = [1, 5, 11, 5]
     target = 11
-    t = Trace("knapsack", "LC 416 · 分割等和子集（0/1 背包）", f"{nums} 的總和是 {sum(nums)}，能不能分成和各為 {target} 的兩堆？即：能不能挑一些數湊出 {target}。", list(range(target + 1)),
+    t = Trace("knapsack", "LC 416 · 分割等和子集合（0/1 背包）", f"{nums} 的總和是 {sum(nums)}，能不能分成和各為 {target} 的兩堆？即：能不能挑一些數湊出 {target}。", list(range(target + 1)),
               "第一列是「要湊的和」0 到 11；下面一列 T 表示湊得出。藍色是目前湊得出的和，綠色是這一輪新增的。",
               {"init": ("起點", "gray"), "loop": ("放入下一個物品", "orange"), "update": ("更新 dp（由大到小）", "green"), "done": ("完成", "dark")},
               row2_label="dp[j]：湊得出和 j 嗎？（T = 可以）")
@@ -706,7 +706,7 @@ def knapsack():
 def seq_dp():
     a, b = "abcde", "ace"
     n, m = len(a), len(b)
-    t = Trace("seq-dp", "LC 1143 · 最長公共子序列", f"a = \"{a}\"，b = \"{b}\"，求最長公共子序列的長度。", ["∅"] + list(b),
+    t = Trace("seq-dp", "LC 1143 · 最長共同子序列", f"a = \"{a}\"，b = \"{b}\"，求最長共同子序列的長度。", ["∅"] + list(b),
               "第一列是 b 的每個字（∅ 是空字串）；下面一列是目前這一列 i 的 dp 值，dp[i][j] = a 的前 i 個字、b 的前 j 個字的答案。粗框是正在算的格子。",
               {"loop": ("換下一個字", "gray"), "check": ("比較兩個字", "orange"), "match": ("一樣：左上角 + 1", "green"), "skip": ("不一樣：取上方或左方較大的", "blue"), "done": ("完成", "dark")},
               row2_label="目前這一列 dp[i][j]")
@@ -836,7 +836,7 @@ def greedy_reach():
 def bt_subset():
     nums = [1, 2, 3]
     n = len(nums)
-    t = Trace("bt-subset", "LC 78 · 子集", f"陣列 {nums}，列出所有子集。", nums,
+    t = Trace("bt-subset", "LC 78 · 子集合", f"陣列 {nums}，列出所有子集合。", nums,
               "藍色是目前路徑（path）裡已經選的數，粗框是這一步正在考慮的數，紅色是剛被拿掉的數。",
               {"record": ("收集目前的路徑", "green"), "loop": ("考慮下一個數", "gray"), "choose": ("選它", "blue"),
                "recurse": ("往下一層", "orange"), "undo": ("回溯：拿掉它", "red"), "done": ("完成", "dark")})
@@ -854,7 +854,7 @@ def bt_subset():
 
     def dfs(start):
         res.append(list(path))
-        t.step("record", f"收集目前的路徑 {path}（空的也是一個子集）。", f"深度 {len(path)}", "進行中", [(start, "start", "top")] if start < n else [], cls(), aux=aux())
+        t.step("record", f"收集目前的路徑 {path}（空的也是一個子集合）。", f"深度 {len(path)}", "進行中", [(start, "start", "top")] if start < n else [], cls(), aux=aux())
         for i in range(start, n):
             t.step("loop", f"從 start = {start} 往後，考慮第 {i} 個數 {nums[i]}。", f"深度 {len(path)}", "進行中", [(i, "i", "top")], cls(i), aux=aux())
             path.append(nums[i])
@@ -867,7 +867,7 @@ def bt_subset():
             t.step("undo", f"回到這一層：把 {nums[i]} 拿掉，path = {path}。", f"深度 {len(path)}", "進行中", [(i, "i", "top")], cls(None, {i: "x"}), aux=aux())
 
     dfs(0)
-    t.step("done", f"全部走完，共 {len(res)} 個子集（2ⁿ = {2 ** n}）。", "結束", f"答案 = {len(res)} 個子集", [], {}, aux=aux())
+    t.step("done", f"全部走完，共 {len(res)} 個子集合（2ⁿ = {2 ** n}）。", "結束", f"答案 = {len(res)} 個子集合", [], {}, aux=aux())
     return t.finish(res)
 
 
@@ -962,7 +962,7 @@ def bt_constraint():
     return t.finish(count[0])
 
 
-# ---------------------------------------------------------------- 圖遍歷
+# ---------------------------------------------------------------- 圖走訪
 def grid_dfs():
     grid = [["1", "1", "0", "0"], ["0", "1", "0", "1"], ["0", "0", "0", "1"]]
     m, n = 3, 4
@@ -1093,8 +1093,8 @@ def dijkstra_trace():
     edges = [(0, 1, 4), (0, 2, 1), (2, 1, 2), (1, 3, 1), (2, 3, 5), (3, 4, 3)]
     t = Trace("dijkstra", "LC 743 · 網路延遲時間（Dijkstra）", f"5 個點（0 到 4），有向邊 (起點, 終點, 權重)：{edges}。從 0 出發，到每個點的最短距離？", list(range(n)),
               "格子是每個點；下面一列是目前已知的最短距離（∞ 是還沒到過）。粗框是剛取出的點，藍色是已經確定的點。",
-              {"loop": ("堆裡還有候選", "gray"), "pop": ("取出離起點最近的", "orange"), "stale": ("舊紀錄，略過", "red"),
-               "relax": ("試著鬆弛鄰居", "blue"), "push": ("更近了，放進堆", "green"), "done": ("完成", "dark")},
+              {"loop": ("堆積裡還有候選", "gray"), "pop": ("取出離起點最近的", "orange"), "stale": ("舊紀錄，略過", "red"),
+               "relax": ("試著鬆弛鄰居", "blue"), "push": ("更近了，放進堆積", "green"), "done": ("完成", "dark")},
               row2_label="目前已知的最短距離 dist")
     import heapq as hq
     graph = [[] for _ in range(n)]
@@ -1110,7 +1110,7 @@ def dijkstra_trace():
         return ["∞" if d == INF else str(d) for d in dist]
 
     def aux():
-        return "堆 = [" + ", ".join(f"({d},{u})" for d, u in sorted(heap)) + "]　（距離, 點）"
+        return "堆積 = [" + ", ".join(f"({d},{u})" for d, u in sorted(heap)) + "]　（距離, 點）"
 
     def cls(u=None, extra=None):
         c = {x: "a" for x in fixed}
@@ -1120,7 +1120,7 @@ def dijkstra_trace():
         return c
 
     while heap:
-        t.step("loop", f"堆裡還有 {len(heap)} 筆候選。", f"堆 {len(heap)} 筆", "進行中", [], cls(), r2(), aux())
+        t.step("loop", f"堆積裡還有 {len(heap)} 筆候選。", f"堆積 {len(heap)} 筆", "進行中", [], cls(), r2(), aux())
         d, u = hq.heappop(heap)
         t.step("pop", f"取出最近的 ({d}, 點 {u})。", f"取出點 {u}", "進行中", [(u, "u", "top")], cls(u), r2(), aux())
         if d > dist[u]:
@@ -1133,9 +1133,9 @@ def dijkstra_trace():
             if better:
                 dist[v] = d + w
                 hq.heappush(heap, (dist[v], v))
-                t.step("push", f"dist[{v}] = {dist[v]}，把 ({dist[v]}, {v}) 放進堆。", f"取出點 {u}", "進行中", [(u, "u", "top"), (v, "v", "bottom")], cls(u, {v: "hot"}), r2(), aux())
+                t.step("push", f"dist[{v}] = {dist[v]}，把 ({dist[v]}, {v}) 放進堆積。", f"取出點 {u}", "進行中", [(u, "u", "top"), (v, "v", "bottom")], cls(u, {v: "hot"}), r2(), aux())
     res = [None if d == INF else d for d in dist]
-    t.step("done", f"堆空了。最短距離 = {r2()}。", "結束", f"答案 = {res}", [], {x: "b" for x in range(n)}, r2(), aux())
+    t.step("done", f"堆積空了。最短距離 = {r2()}。", "結束", f"答案 = {res}", [], {x: "b" for x in range(n)}, r2(), aux())
     return t.finish(res)
 
 
@@ -1507,7 +1507,7 @@ def tree_dfs():
 
 def tree_bfs():
     n = len(TREE)
-    t = Trace("tree-bfs", "LC 102 · 二元樹的層序遍歷", "同一棵樹（層序排成一排，∅ 表示沒有節點）。用佇列一層一層走，每一輪剛好處理完一整層。", _tree_cells(),
+    t = Trace("tree-bfs", "LC 102 · 二元樹的層序走訪", "同一棵樹（層序排成一排，∅ 表示沒有節點）。用佇列一層一層走，每一輪剛好處理完一整層。", _tree_cells(),
               "粗框是目前取出的節點，藍色是已經處理過的節點；下面一列是它所在的層。",
               {"loop": ("佇列還有節點", "gray"), "level": ("這一輪處理一整層", "blue"), "visit": ("取出一個節點", "orange"), "push": ("子節點放進佇列", "green"), "done": ("完成", "dark")},
               row2_label="所在的層（從 0 開始）")

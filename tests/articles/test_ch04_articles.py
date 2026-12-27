@@ -133,7 +133,7 @@ class A02(unittest.TestCase):
         return count
 
     def best_split(self, a, k):
-        # 參考：枚舉所有切點組合（k 段）
+        # 參考：列舉所有切點組合（k 段）
         import itertools
         n = len(a)
         best = math.inf

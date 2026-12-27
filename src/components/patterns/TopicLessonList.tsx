@@ -13,7 +13,7 @@ export interface TopicLessonView {
   keys: string[];
 }
 
-/** 主題頁的課程卡片：每課的一句話關鍵、題數，以及自己的完成進度 */
+/** 主題頁的課程卡片：每課的核心概念、題數，以及自己的完成進度 */
 export default function TopicLessonList({ lessons }: { lessons: TopicLessonView[] }) {
   const { isClient } = useLayout();
   const records = useProblemRecords();

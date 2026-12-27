@@ -404,7 +404,7 @@
         {
           "number": 1201,
           "role": "challenge",
-          "note": "醜數 III：用二分答案，判斷時用容斥原理（需要 gcd、lcm）數「不超過 x 的醜數有幾個」。"
+          "note": "醜數 III：用二分答案，判斷時用排容原理（需要 gcd、lcm）數「不超過 x 的醜數有幾個」。"
         }
       ],
       "markers": [
@@ -478,7 +478,7 @@
           "number": 2761,
           "role": "example",
           "delta": {
-            "trick": "篩出 n 以內的質數，枚舉 x 與 n − x 是否都是質數",
+            "trick": "篩出 n 以內的質數，列舉 x 與 n − x 是否都是質數",
             "state": "is_prime[0 .. n]",
             "ret": "所有 [x, n − x]（x ≤ n − x）",
             "why": "篩一次，之後每個數查表 O(1)。"
@@ -497,7 +497,7 @@
         {
           "number": 507,
           "role": "practice",
-          "note": "完美數：枚舉到 √n，每找到一個因數 d 就同時加上 d 與 n / d。"
+          "note": "完美數：列舉到 √n，每找到一個因數 d 就同時加上 d 與 n / d。"
         },
         {
           "number": 172,

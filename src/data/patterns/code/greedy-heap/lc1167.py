@@ -2,7 +2,7 @@ import heapq
 
 
 def connect_sticks(sticks):
-    heap = list(sticks)                           # 小根堆：每次合併最短的兩根
+    heap = list(sticks)                           # 最小堆積：每次合併最短的兩根
     heapq.heapify(heap)
     cost = 0
     while len(heap) > 1:
