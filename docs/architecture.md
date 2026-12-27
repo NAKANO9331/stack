@@ -49,12 +49,21 @@ sequenceDiagram
 
 相關程式：`src/features/journal/`；測試：`tests/unit/journal*.test.ts`、`tests/db/`、`tests/e2e/sync.spec.ts`。
 
+## 公開歷程
+
+`/u/<名稱>` 是公開頁，`/u/<名稱>/card.svg` 是放在 GitHub README 的卡片，從帳號選單開啟。
+
+- **預設不公開**：`PublicProfile` 有資料列才公開，停止公開時直接刪除。
+- **只輸出彙整結果**：完成與複習次數、每日題數、主題進度、最近完成的題目。筆記、信箱、看了提示與沒寫出來的紀錄都不會輸出；沒寫出來的在查詢資料庫時就排除。
+- **日期**：伺服器在 UTC，所以開啟時記下使用者的時區，用來計算日期與連續天數。
+- **快取**：卡片在 CDN 保留 10 分鐘；GitHub 另有自己的圖片快取。公開頁不讓搜尋引擎收錄。
+
 ## 程式碼位置
 
 | 路徑 | 內容 |
 |---|---|
 | `src/app/` | 頁面、API、sitemap、分享圖 |
-| `src/features/` | 依功能分組：`journal` 作答日誌與同步、`review` 複習與今日、`practice` 記錄與筆記、`catalog` 題庫進度 |
+| `src/features/` | 依功能分組：`journal` 作答日誌與同步、`review` 複習與今日、`practice` 記錄與筆記、`catalog` 題庫進度、`profile` 公開歷程 |
 | `src/components/` | 介面元件：`layout` 外框與導覽、`practice` 刷題、`progress` 進度、`articles` 文章、`patterns` 課程、`brand` 標誌 |
 | `src/contexts/`、`src/hooks/` | 分頁與側邊欄狀態、登入狀態 |
 | `src/data/` | 題庫、題單、難度、課程與演示資料 |

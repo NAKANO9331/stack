@@ -22,6 +22,7 @@ model User {
   progress      UserProgress[]
   attempts      Attempt[]
   notes         Note[]
+  publicProfile PublicProfile?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
@@ -120,4 +121,15 @@ model Note {
 
   @@id([userId, problemId])
   @@index([userId, syncedAt])
+}
+
+// 公開歷程（/u/<handle>）：有這一列才公開，停止公開時直接刪除
+model PublicProfile {
+  userId    String   @id
+  handle    String   @unique
+  // 伺服器在 UTC，要用使用者的時區才能算對日期與連續天數
+  timeZone  String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

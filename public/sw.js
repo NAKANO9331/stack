@@ -4,7 +4,7 @@
  * - 頁面：先連網，失敗時用快取（看過的頁面離線也能開）
  * - /_next/static/*：檔名含版本雜湊、內容不變，直接用快取
  * - 其他靜態檔（題庫、搜尋索引、圖示）：先回快取，背景更新
- * - /api/*：登入與同步，一律走網路、不快取
+ * - /api/*、/u/*：登入、同步與公開歷程，一律走網路、不快取
  *
  * 更新網站時修改 VERSION，舊快取會在啟用時清掉。
  */
@@ -75,7 +75,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/u/')) return;
 
   if (url.pathname.startsWith('/_next/static/')) {
     event.respondWith(cacheFirst(request));

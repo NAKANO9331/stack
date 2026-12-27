@@ -3,14 +3,18 @@
 import React, { useState } from 'react';
 import { Avatar, Box, Chip, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import { AccountCircle } from '@mui/icons-material';
+import dynamic from 'next/dynamic';
 import { useAuth } from '@/hooks/useAuth';
+
+const PublicProfileDialog = dynamic(() => import('@/features/profile/PublicProfileDialog'), { ssr: false });
 
 /**
  * 帳號按鈕：未登入顯示「登入」，登入後顯示頭像，點開有帳號資訊與登出。
  * 頂欄與首頁共用。
  */
 export default function UserMenu() {
-  const { user, isAuthenticated, isLoading, login, logout } = useAuth();
+  const { user, isAuthenticated, isLoading, canSync, login, logout } = useAuth();
+  const [profileOpen, setProfileOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const close = () => setAnchorEl(null);
 
@@ -58,6 +62,16 @@ export default function UserMenu() {
             </Typography>
           </Box>
         </MenuItem>
+        {canSync && (
+          <MenuItem
+            onClick={() => {
+              setProfileOpen(true);
+              close();
+            }}
+          >
+            公開歷程
+          </MenuItem>
+        )}
         <MenuItem
           onClick={() => {
             logout();
@@ -67,6 +81,7 @@ export default function UserMenu() {
           <Typography color="error">登出</Typography>
         </MenuItem>
       </Menu>
+      {profileOpen && <PublicProfileDialog onClose={() => setProfileOpen(false)} />}
     </>
   );
 }

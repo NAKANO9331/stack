@@ -36,7 +36,7 @@ export default defineConfig({
       NEXTAUTH_SECRET: 'e2e-only',
       // 有測試資料庫時，同步測試會走真的登入 session 與資料庫；沒有時略過
       DATABASE_URL: process.env.TEST_DATABASE_URL ?? '',
-      CERTIFICATE_EMAILS: 'e2e@example.com',
+      CERTIFICATE_EMAILS: 'e2e@example.com,e2e-profile@example.com',
     },
   },
 });
